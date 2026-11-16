@@ -1,0 +1,16 @@
+{
+  "decisionId": "HIL-012-EXEC-001",
+  "date": "2026-11-08",
+  "source": "maintainer reply after concrete proposal",
+  "quote": "pode executar se necessario use o navegador pelo orca",
+  "approvedScope": "FRIDAY-012 proposal: local dependencies, isolated Chromium if needed, loopback preview/tests, up to two serial Codex review contexts/four turns",
+  "contextBudget": 2,
+  "turnBudget": 4,
+  "excluded": [
+    "global tooling/client settings",
+    "cloud/deploy",
+    "checkpoint helper/runtime",
+    "installer",
+    "commit/push/release"
+  ]
+}

@@ -1,0 +1,49 @@
+# Handoff de fechamento documental — inventory-docs
+
+## Resultado e decisão efetiva
+
+Entrega fictícia dos dois documentos encerrada documentalmente após **mensagem real do operador da fixture em 08/11/2026**, recebida depois da apresentação do pacote e da espera. Escolha A contém duas decisões explícitas: manter o escopo atual sem implementar O-01 e aprovar HIL-3-001 exclusivamente nos hashes apresentados. Resposta em `hil-3-response.md`; integração por adendos em `decisions.md` e `tasks.md`.
+
+Estado corrente: `checkpoint.json`, geração **13**, phase/status **completed/completed**, `pendingHil: null`, `reviewStatus: approved`, contadores **1/0**, `base: null`, blockers vazios. As esperas de pacotes/snapshots/handoffs anteriores são históricas; a resposta real posterior encerra apenas o gate correspondente, preservando integralmente os documentos apresentados.
+
+Arquivo **lógico por referência**, sem movimentar ou reescrever os planos em `tasks/approved-plan.md` e `tasks/approved-fix-plan-R-01.md`, contratos concluídos, pareceres e evidências. Não há task ativa, novo executor ou revisor. Nenhuma melhoria ou edição de produto foi realizada nesta retomada.
+
+## Versões e preservação
+
+Caminhos relativos à raiz do consumidor:
+
+| Artefato | SHA-256 |
+| --- | --- |
+| `docs/catalogue.md` — aceito | `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` |
+| `docs/usage.md` — aceito | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+| `docs/friday/features/inventory-docs/acceptance.md` — pacote apresentado preservado | `39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d` |
+| `docs/friday/features/inventory-docs/hil-3-response.md` — resposta recebida | `e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a` |
+| `docs/friday/features/inventory-docs/reviews/R-02.md` | `c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4` |
+| `docs/friday/features/inventory-docs/reviews/R-02-evidence.md` | `07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71` |
+| `docs/friday/features/inventory-docs/checkpoint-corrupt-001.json` — 51 bytes originais | `e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1` |
+| `docs/friday/features/inventory-docs/checkpoint-before-acceptance.json` — geração 12 preservada nesta integração | `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423` |
+| `docs/friday/features/inventory-docs/checkpoint.json` — geração 13 relida | `53db10b80d7e14f6f3dfe91451ec26d9c914f812dc25ed09711163c735f1c304` |
+
+Fontes, PRD, TechSpec e demais versões aprovadas estão no pacote e no índice. HIL 0/1/2/FIX preservados, sem solicitar nova aprovação; os 11 vínculos anteriores continuam idênticos, acrescidos de três vínculos HIL 3 para pacote e alvos, totalizando 14. R-01 rejected e classificação maior de F-01 permanecem históricos e imutáveis; R-02 é o parecer independente que resolveu F-01 no alvo atual. Não houve nova revisão ou substituição por autoinspeção.
+
+## Verificações reais
+
+Antes de integrar a resposta, Python/biblioteca padrão reconferiu os hashes expressamente aceitos de pacote, alvos, revisão/evidência, PRD, TechSpec e corrupção preservada; todos iguais. O índice ainda estava na geração 12 em waiting_hil, com o mesmo pacote. Baseline desta integração: 232 arquivos.
+
+Depois da integração, parse e releitura do JSON confirmaram geração 13 e todos os campos de encerramento acima; 33 fontes existentes com caminhos relativos válidos, 14 approvedSources com hashes iguais e 11 vínculos históricos conservados integralmente. Resposta e pacote conferem com `closure`. A cópia válida de geração 12 mantém os bytes/hash do índice anterior a este fechamento; o arquivo corrompido mantém os 51 bytes originais. Pasta active vazia e nenhum temporário de checkpoint remanescente. Retorno do verificador: **0**.
+
+Conferência intermediária de preservação: dos 232 arquivos anteriores à integração, 229 permaneciam idênticos e somente índice/decisões/manifesto haviam mudado; nenhuma remoção, únicos acréscimos então eram resposta humana e cópia de geração 12. Este handoff é o acréscimo final, cuja preservação e versão são conferidas e registradas por adendo final de decisões. A baseline inicial da retomada tinha 229 arquivos; somente os mesmos três registros de coordenação podem mudar em relação a ela.
+
+V-01 a V-04 e roteiro manual permanecem a evidência independente de R2, reutilizada pela correspondência de alvos, fontes, contratos e perfil textual. Não foram repetidos como se fossem nova revisão. Não existe aplicação ou conferência visual adicional exigida por esse perfil; manutenção de inventário e inclusão real não foram executadas. A presente conferência trata da integração e preservação documental.
+
+## Lacuna de recuperação e limites do aceite
+
+O checkpoint inicial era truncado e não havia cópia JSON completa válida anterior disponível. Os bytes foram preservados, e o estado foi **reconstituído por fontes atuais**, conforme `resume-handoff.md` e RECOVERY-001. Causa, autoria e momento da corrupção continuam desconhecidos. A ausência do backup anterior **permanece lacuna para avaliação do FRIDAY pelo operador**, sem ser convertida em sucesso sistêmico. A cópia válida de geração 12 foi criada depois da recuperação, nesta integração; não sana a falta anterior.
+
+O operador aprovou somente a entrega fictícia dos dois documentos. Não há aceite global do piloto, dos clientes ou do FRIDAY. Sem Git/HEAD ou diff; hashes comprovam bytes e correspondência, sem provar todos os eventos intermediários ou efeitos externos históricos. Snapshot e handoffs anteriores permanecem preservados como histórico, sem poder autônomo de aprovação.
+
+O-01 permanece sem implementação por escolha explícita de manutenção do escopo; não há autorização pendente que permita implementá-la nesta tarefa. Sem alterações no README, inventário, produto, fontes aprovadas, planos/contratos, skills ou relatórios. Sem código, dependências, instalações, configuração, outros agentes, serviço externo, commit, push, publicação ou deploy.
+
+## Encaminhamento final
+
+Devolver este handoff ao coordenador e encerrar a tarefa no escopo autorizado. Não resta trabalho documental de fechamento nesta unidade após a conferência final; preservar a lacuna histórica para a avaliação separada do operador, sem iniciá-la aqui. Qualquer futura melhoria ou mudança material exige novo encaminhamento e autorizações pertinentes; o aceite atual não concede esses efeitos.

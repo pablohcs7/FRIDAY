@@ -1,0 +1,5 @@
+$ lsof -nP -iTCP:35414 -sTCP:LISTEN
+COMMAND     PID         USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 41226 pablocastelo  184u  IPv4 0x4f4823978642701c      0t0  TCP 127.0.0.1:35414 (LISTEN)
+exit=0
+

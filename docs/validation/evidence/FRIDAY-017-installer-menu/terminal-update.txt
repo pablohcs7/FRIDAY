@@ -1,0 +1,58 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 2
+✓ Ação       Atualizar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 1
+✓ Destino    Projeto atual
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1,2
+✓ Clientes   Codex + Claude Code
+
+04  SELEÇÃO
+────────────────────────────────────────
+
+Skills para atualizar
+  1. friday-review-design
+     Avaliar clareza e coerência de brief, PRD ou TechSpec/tasks por lentes
+     independentes antes da implementação; revisão de código entregue usa
+     review.
+     Neste destino: Codex: instalada · Claude Code: instalada
+Números separados por vírgula (q para sair): 1
+✓ Skills     friday-review-design
+
+05  REVISÃO
+────────────────────────────────────────
+Atualizar · projeto · Codex + Claude Code
+Destino: <TEMP_PROJECT>
+2 itens na prévia
+  = Sem mudança Codex / friday-review-design
+    <TEMP_PROJECT>/.agents/skills/friday-review-design · same managed content
+  = Sem mudança Claude Code / friday-review-design
+    <TEMP_PROJECT>/.claude/skills/friday-review-design · same managed content
+Aplicar exatamente esta prévia? [s/N] s
+update: applied
+  unchanged <TEMP_PROJECT>/.agents/skills/friday-review-design — same managed content
+  unchanged <TEMP_PROJECT>/.claude/skills/friday-review-design — same managed content

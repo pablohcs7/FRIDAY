@@ -1,0 +1,3 @@
+$ docker compose -p friday014-mongodb --file compose.yaml config --quiet
+
+exit=0

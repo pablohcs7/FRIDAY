@@ -1,0 +1,5 @@
+# Pedido de revisão independente — menu FRIDAY-017
+
+Revise em contexto independente a extensão do CLI local que abre um wizard sem argumentos em TTY. Leia `AGENTS.md`, `README.md`, `docs/plans/EXECUTION-STATE.md`, `docs/plans/active/FRIDAY-017-interactive-menu.md`, `docs/validation/FRIDAY-017-interactive-menu.md`, `installer/src/cli.ts`, `installer/src/wizard.ts` e `installer/test/wizard-pty.py`. Considere o CLI anterior já aceito apenas em macOS/temporários.
+
+Priorize integridade da prévia e confirmação, ausência de escrita em cancelamento, seleção de escopo/agentes/skills, tratamento de erro/sinal/EOF, regressão de flags/JSON e honestidade das transcrições em `docs/validation/evidence/FRIDAY-017-installer-menu/`. Pode executar testes em temporários; não instale em clientes reais, não edite código ou documentos de produto, não faça commit/push/publicação. Registre achados priorizados e parecer em `review-independent-01.md` nesta pasta, com checks e limites próprios. Um resultado não zero de cenário negativo é evidência, se interpretado corretamente.

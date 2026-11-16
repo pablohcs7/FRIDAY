@@ -1,0 +1,40 @@
+# Ownership verification before second scoped teardown
+$ docker inspect --format {{index .Config.Labels "com.docker.compose.project"}} {{index .Config.Labels "com.docker.compose.service"}} {{json .NetworkSettings.Ports}} {{json .Mounts}} friday014-mongodb-db-1
+friday014-mongodb db {"27017/tcp":[{"HostIp":"127.0.0.1","HostPort":"35414"}]} [{"Type":"volume","Name":"friday014-mongodb_mongo-data","Source":"<docker-volume:friday014-mongodb_mongo-data>","Destination":"/data/db","Driver":"local","Mode":"rw","RW":true,"Propagation":""},{"Type":"bind","Source":"<fixture>/database/init-app-user.js","Destination":"/docker-entrypoint-initdb.d/10-app-user.js","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"volume","Name":"57f2bb7f26bd4cc745bc571bf59611ca1c99821044e915724ca334366b6cf473","Source":"<docker-volume:57f2bb7f26bd4cc745bc571bf59611ca1c99821044e915724ca334366b6cf473>","Destination":"/data/configdb","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+exit=0
+$ docker volume inspect --format {{index .Labels "com.docker.compose.project"}} {{index .Labels "com.docker.compose.volume"}} friday014-mongodb_mongo-data
+friday014-mongodb mongo-data
+exit=0
+$ docker network inspect --format {{index .Labels "com.docker.compose.project"}} {{index .Labels "com.docker.compose.network"}} friday014-mongodb_default
+friday014-mongodb default
+exit=0
+
+# Scoped Compose teardown
+$ docker compose -p friday014-mongodb --file compose.yaml down --volumes --remove-orphans
+ Container friday014-mongodb-db-1 Stopping 
+ Container friday014-mongodb-db-1 Stopped 
+ Container friday014-mongodb-db-1 Removing 
+ Container friday014-mongodb-db-1 Removed 
+ Network friday014-mongodb_default Removing 
+ Volume friday014-mongodb_mongo-data Removing 
+ Volume friday014-mongodb_mongo-data Removed 
+ Network friday014-mongodb_default Removed 
+exit=0
+
+# Postconditions
+$ docker ps -a --filter label=com.docker.compose.project=friday014-mongodb --format {{.Names}}
+(empty)
+exit=0
+$ docker volume ls --filter label=com.docker.compose.project=friday014-mongodb --format {{.Name}}
+(empty)
+exit=0
+$ docker network ls --filter label=com.docker.compose.project=friday014-mongodb --format {{.Name}}
+(empty)
+exit=0
+$ lsof -nP -iTCP:35414 -sTCP:LISTEN
+(empty)
+exit=1
+$ docker volume inspect 57f2bb7f26bd4cc745bc571bf59611ca1c99821044e915724ca334366b6cf473 --format {{.Name}}
+
+Error response from daemon: get 57f2bb7f26bd4cc745bc571bf59611ca1c99821044e915724ca334366b6cf473: no such volume
+exit=1

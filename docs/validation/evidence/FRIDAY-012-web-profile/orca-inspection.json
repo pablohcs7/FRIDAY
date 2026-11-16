@@ -1,0 +1,31 @@
+{
+  "browser": "Orca embedded browser",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  ],
+  "observedSteps": [
+    "Opened home and modal; accessible close label confirmed after fix",
+    "Filled fictitious name, quantity 0 and maintenance; focused submit and pressed Enter",
+    "Success text and row Chave Orca / 0 / Em manutenção observed",
+    "Console capture had no entries",
+    "Owned browser tab and both owned preview terminals explicitly closed"
+  ],
+  "console": {
+    "entries": [],
+    "truncated": false
+  },
+  "pageTextAfterKeyboardSubmit": "FRIDAY / OFICINAGuia da fixture\n\nPERFIL WEB · W-012\n\n# Inventário da oficina\n\nUma bancada pequena para conferir uma integração completa. Cadastre itens fictícios e mantenha a disponibilidade explícita.\n\nDados apenas nesta página. Ao sair ou recarregar, a lista é limpa. Aparência provisória.\n\nItem adicionado nesta sessão.\n\n## Itens da sessão\n\n1\n\nNovo item\n\nItemQuantidadeDisponibilidade\n\nChave Orca0\n\nEm manutenção",
+  "limitations": [
+    "One earlier synthetic mobile click reported clicked but did not complete submission before browser wait timed out; Enter succeeded. Cause not established. Playwright mouse submissions passed separately.",
+    "Orca screenshots cover unchanged empty/modal visuals; final native table scroll/hint refinement is covered by final Playwright screenshots and keyboard/wheel assertions."
+  ],
+  "rawRuntimeReceipts": "private; page/terminal IDs and host paths omitted"
+}

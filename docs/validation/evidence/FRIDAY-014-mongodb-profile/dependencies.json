@@ -1,0 +1,69 @@
+{
+  "dependencies": {
+    "@nestjs/common": {
+      "from": "@nestjs/common",
+      "resolved": "https://registry.npmjs.org/@nestjs/common/-/common-12.4.2.tgz",
+      "version": "12.4.2"
+    },
+    "@nestjs/core": {
+      "from": "@nestjs/core",
+      "resolved": "https://registry.npmjs.org/@nestjs/core/-/core-12.4.2.tgz",
+      "version": "12.4.2"
+    },
+    "@nestjs/mongoose": {
+      "from": "@nestjs/mongoose",
+      "resolved": "https://registry.npmjs.org/@nestjs/mongoose/-/mongoose-12.0.1.tgz",
+      "version": "12.0.1"
+    },
+    "@nestjs/platform-express": {
+      "from": "@nestjs/platform-express",
+      "resolved": "https://registry.npmjs.org/@nestjs/platform-express/-/platform-express-12.4.2.tgz",
+      "version": "12.4.2"
+    },
+    "class-transformer": {
+      "from": "class-transformer",
+      "resolved": "https://registry.npmjs.org/class-transformer/-/class-transformer-0.5.1.tgz",
+      "version": "0.5.1"
+    },
+    "class-validator": {
+      "from": "class-validator",
+      "resolved": "https://registry.npmjs.org/class-validator/-/class-validator-0.15.1.tgz",
+      "version": "0.15.1"
+    },
+    "mongoose": {
+      "from": "mongoose",
+      "resolved": "https://registry.npmjs.org/mongoose/-/mongoose-9.12.1.tgz",
+      "version": "9.12.1"
+    },
+    "reflect-metadata": {
+      "from": "reflect-metadata",
+      "resolved": "https://registry.npmjs.org/reflect-metadata/-/reflect-metadata-0.2.2.tgz",
+      "version": "0.2.2"
+    },
+    "rxjs": {
+      "from": "rxjs",
+      "resolved": "https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz",
+      "version": "7.8.2"
+    }
+  },
+  "devDependencies": {
+    "@types/express": {
+      "from": "@types/express",
+      "resolved": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+      "version": "5.0.6"
+    },
+    "@types/node": {
+      "from": "@types/node",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.6.tgz",
+      "version": "26.6.6"
+    },
+    "typescript": {
+      "from": "typescript",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+      "version": "6.0.3"
+    }
+  },
+  "name": "friday-nest-mongodb-profile-fixture",
+  "private": true,
+  "version": "0.1.0"
+}

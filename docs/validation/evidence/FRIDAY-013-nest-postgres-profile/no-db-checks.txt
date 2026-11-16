@@ -1,0 +1,27 @@
+? Verifying lockfile against supply-chain policies (180 entries)...
+✓ Lockfile passes supply-chain policies (180 entries in 523ms)
+Lockfile is up to date, resolution step is skipped
+Packages: -1
+-
+
+devDependencies:
+- @nestjs/testing 12.4.2
+
+Done in 574ms using pnpm v12.4.1
+$ tsc --noEmit
+$ tsc -p tsconfig.build.json
+$ tsx --test tests/*.test.ts
+✔ trims a valid name and preserves integer quantity (1.50425ms)
+✔ accepts omitted optional quantity (0.121833ms)
+✔ rejects invalid name, fractional/out-of-range quantity, and unknown status (0.341292ms)
+✔ does not silently convert malformed quantity to an accepted number (0.15025ms)
+✔ the configured pipe transforms a valid payload and rejects unknown properties (1.348791ms)
+﹣ HTTP contract and persistence against the explicitly migrated PostgreSQL database (0.313708ms) # DATABASE_URL is unset; PostgreSQL integration not run
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 542.038375

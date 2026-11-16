@@ -1,0 +1,33 @@
+$ node --test test/*.test.mjs
+✔ catalog and portable paths are validated (6.405875ms)
+✔ JSON errors and previews do not write to target (239.593416ms)
+✔ install, idempotence, list, update and exact remove preserve other agent (344.595083ms)
+✔ manual, modified and extra files are conflicts with bytes preserved (257.283667ms)
+✔ user scope uses injected temporary home and never the real home (15.605ms)
+✔ symlink parent is rejected before write (61.259125ms)
+✔ fault after backup rolls back old bytes and state (25.153083ms)
+✔ fault after state rolls back; crash leaves journal for explicit recovery (154.905375ms)
+✔ package has no generated source maps or missing notices (0.214875ms)
+✔ remove enforces exact IDs and installed dependencies (228.772ms)
+✔ compiled package runs without dev dependencies and updates changed local payload (561.645083ms)
+✔ doctor reports selected profile without running a client or writing state (121.56875ms)
+✔ invalid state and existing lock block writes while preserving bytes (122.064875ms)
+✔ committed cleanup interruption keeps installation and recovers safely (68.59025ms)
+✔ orphaned pre-journal lock requires explicit recovery (203.0515ms)
+✔ remove rejects a managed edit made after preview revalidation (18.89525ms)
+✔ install does not replace a newly created empty manual destination (7.323125ms)
+✔ recovery refuses altered backup and preserves journal and edited bytes (94.322584ms)
+✔ last-moment edit is retained in backup and cannot be reported as successful remove (21.714459ms)
+✔ atomic directory creation preserves a manual folder made at the move boundary (7.844167ms)
+✔ crash during a new skill copy rolls back only marked partial content (65.917417ms)
+✔ external file in a marked partial copy blocks recovery without deleting it (66.104125ms)
+✔ external empty directory in a marked partial copy blocks recovery (65.168125ms)
+✔ crash during replacement copy restores the verified old skill (448.665791ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3271.264542

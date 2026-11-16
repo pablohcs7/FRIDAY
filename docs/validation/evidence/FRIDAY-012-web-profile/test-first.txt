@@ -1,0 +1,109 @@
+$ playwright test --workers=1
+[WebServer] (node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next start --hostname 127.0.0.1 --port 3012
+[WebServer] (node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/api.spec.ts:3:1 › W-04: HTTP boundary validates independently and preserves zero/maintenance (38ms)
+  ✘   2 tests/api.spec.ts:12:1 › W-04: malformed JSON and invalid direct payloads receive 400 without stack (9ms)
+(node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/schema.spec.ts:4:1 › W-04/W-05: empty form quantity becomes null; zero and status retain meaning (4ms)
+  ✓   4 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity -1 (0ms)
+  ✓   5 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity 1.5 (0ms)
+  ✓   6 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity 1000 (0ms)
+  ✓   7 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity NaN (0ms)
+  ✓   8 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity Infinity (0ms)
+  ✓   9 tests/schema.spec.ts:19:1 › W-04: rejects invalid names, status, extra fields and unconverted wire quantity (1ms)
+  ✓  10 tests/web.spec.ts:3:1 › W-01: styled HTML is usable before JavaScript (453ms)
+  ✓  11 tests/web.spec.ts:19:1 › W-02/W-07: hydration, route navigation and current desktop render (358ms)
+  ✓  12 tests/web.spec.ts:35:1 › W-03/W-05: themed portal, focus trap, blur errors and defaults/reset (818ms)
+  ✓  13 tests/web.spec.ts:63:1 › W-04/W-05: form payload converts blank to null and renders explicit status (341ms)
+  ✓  14 tests/web.spec.ts:78:1 › W-04: numeric control rejects negative/fractional, then accepts zero (674ms)
+  ✓  15 tests/web.spec.ts:97:1 › W-06: pending submit prevents duplicates and modal dismissal (767ms)
+  ✘  16 tests/web.spec.ts:114:1 › W-06/W-07: mobile network failure retains values, retry uses real endpoint (607ms)
+[WebServer] [ELIFECYCLE] Command failed with exit code 143.
+
+
+  1) tests/api.spec.ts:12:1 › W-04: malformed JSON and invalid direct payloads receive 400 without stack
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+      Object {
+    -   "error": "JSON inválido.",
+    +   "error": "Dados inválidos.",
+    +   "fields": Object {},
+      }
+
+      13 |   const malformed = await request.post('/api/items', { data: '{', headers: { 'Content-Type': 'application/json' } });
+      14 |   expect(malformed.status()).toBe(400);
+    > 15 |   expect(await malformed.json()).toEqual({ error: 'JSON inválido.' });
+         |                                  ^
+      16 |   for (const payload of [
+      17 |     { name: 'x', quantity: null, status: 'available' },
+      18 |     { name: 'Serra', quantity: -1, status: 'available' },
+        at <repo>/docs/validation/fixtures/web-profile/tests/api.spec.ts:15:34
+
+    Error Context: test-results/api-W-04-malformed-JSON-an-ea799-s-receive-400-without-stack/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/api-W-04-malformed-JSON-an-ea799-s-receive-400-without-stack/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/api-W-04-malformed-JSON-an-ea799-s-receive-400-without-stack/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/web.spec.ts:114:1 › W-06/W-07: mobile network failure retains values, retry uses real endpoint
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Seus dados foram mantidos"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" id="mantine-fz44cj2o6" class="m_66836ed3 mantine-Alert-root" aria-describedby="mantine-fz44cj2o6-body">…</div> aka getByRole('alert', { description: 'Não foi possível validar o item. Seus dados foram mantidos. Tente novamente.', exact: true })
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>
+        - unexpected value ""
+
+
+      123 |   await page.screenshot({ path: testInfo.outputPath('mobile-modal.png'), fullPage: true });
+      124 |   await page.getByRole('button', { name: 'Adicionar item', exact: true }).click();
+    > 125 |   await expect(page.getByRole('alert')).toContainText('Seus dados foram mantidos');
+          |                                         ^
+      126 |   await expect(page.getByLabel('Nome do item', { exact: false })).toHaveValue('Chave de boca');
+      127 |   await expect(page.getByLabel('Quantidade', { exact: false })).toHaveValue('2');
+      128 |   await expect(page.getByLabel('Disponibilidade')).toHaveValue('maintenance');
+        at <repo>/docs/validation/fixtures/web-profile/tests/web.spec.ts:125:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/web-W-06-W-07-mobile-netwo-2962b-es-retry-uses-real-endpoint/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/web-W-06-W-07-mobile-netwo-2962b-es-retry-uses-real-endpoint/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/web-W-06-W-07-mobile-netwo-2962b-es-retry-uses-real-endpoint/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/web-W-06-W-07-mobile-netwo-2962b-es-retry-uses-real-endpoint/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/api.spec.ts:12:1 › W-04: malformed JSON and invalid direct payloads receive 400 without stack
+    tests/web.spec.ts:114:1 › W-06/W-07: mobile network failure retains values, retry uses real endpoint
+  14 passed (6.3s)
+[ELIFECYCLE] Test failed. See above for more details.

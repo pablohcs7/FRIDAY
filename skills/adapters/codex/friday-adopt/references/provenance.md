@@ -22,3 +22,45 @@ Conteúdo da FRIDAY-004 com licença reconciliada na FRIDAY-005, revisão 2, 07/
 ## Licenças e estado
 
 [MIT — Douglas Cunha, 2025](../notices/agents-instructions-MIT.txt) e [MIT — Matheus Gomes, 2026](../notices/vibe-coding-toolkit-MIT.txt) aplicam-se às parcelas upstream identificadas. [MIT — FRIDAY, Pablo Henrique Castelo, 2026](../notices/FRIDAY-MIT.txt) aplica-se ao conteúdo próprio, conforme escolha explícita do mantenedor na FRIDAY-005. Os avisos upstream permanecem aplicáveis às parcelas identificadas. Conteúdo não comprova instalação, descoberta ou execução no host.
+
+A referência `state-and-recovery.md` inclui detalhamento próprio FRIDAY-008/PILOT-F-01 (08/11/2026): cópia independente conferida antes da substituição, temporário validado e releitura de resultado/cópia. Mesmas origens congeladas e avisos MIT; sem runtime/helper.
+
+## Perfis condicionais FRIDAY-012
+
+O contrato acrescenta somente roteamento condicional para os perfis aplicáveis. Metadata, responsabilidades, gates e avisos existentes permanecem. Estado de execução/combinação fica explícito em cada perfil.
+
+| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| --- | --- | --- |
+| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
+| [references/profiles/react-web.md](profiles/react-web.md) | `profiles/react-web.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
+| [references/profiles/typescript-base.md](profiles/typescript-base.md) | `profiles/typescript-base.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
+| [references/profiles/web-forms.md](profiles/web-forms.md) | `profiles/web-forms.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
+
+## Perfis condicionais FRIDAY-013
+
+Os dois perfis novos e o catálogo são autoria própria FRIDAY conforme HIL-003/FRIDAY-013 e as fontes oficiais listadas em cada perfil. Não há código upstream copiado. Cada adapter conserva sua árvore autocontida; notices existentes seguem byte a byte. Estado de validação factual consta nos perfis e no relatório FRIDAY-013.
+
+| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| --- | --- | --- |
+| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | Catálogo revisado FRIDAY-013, MIT; cópia integral do core. |
+| [references/profiles/nestjs-api.md](profiles/nestjs-api.md) | `profiles/nestjs-api.md` | Síntese própria FRIDAY-013 de decisões HIL e documentação oficial citada, MIT; cópia integral do core. |
+| [references/profiles/postgres-typeorm.md](profiles/postgres-typeorm.md) | `profiles/postgres-typeorm.md` | Síntese própria FRIDAY-013 de decisões HIL e documentação oficial citada, MIT; cópia integral do core. |
+
+## Perfis condicionais FRIDAY-014
+
+A fixture MongoDB/Mongoose foi implementada e exercitada no recorte local aprovado em HIL 2; HIL-014-ACCEPT-001 aceitou o recorte local observado; cliente Claude não executado. Conteúdo próprio FRIDAY sob MIT. Avisos existentes continuam byte a byte.
+
+| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| --- | --- | --- |
+| `references/contract.md` | `contracts/friday-adopt.md` | Roteamento condicional para `mongodb-mongoose`; links remapeados para esta árvore autocontida. |
+| `references/profiles/catalog.md` | `profiles/catalog.md` | Cópia integral do catálogo atualizado FRIDAY-014. |
+| `references/profiles/nestjs-api.md` | `profiles/nestjs-api.md` | Cópia integral do estado factual atualizado FRIDAY-014. |
+| `references/profiles/mongodb-mongoose.md` | `profiles/mongodb-mongoose.md` | Cópia integral do perfil novo FRIDAY-014. |
+
+## Perfil condicional FRIDAY-015
+
+`references/profiles/expo-mobile.md` e `references/profiles/catalog.md` são cópias integrais do core FRIDAY, autoria própria conforme HIL-003/FRIDAY-015, MIT. `references/contract.md` recebeu apenas roteamento condicional e remapeamento local. Fontes oficiais constam no perfil. Avisos anteriores permanecem. HIL-015-ACCEPT-001 aceitou o recorte Android observado; iOS e Claude não testados.
+
+## Perfil condicional FRIDAY-016
+
+`references/profiles/android-native.md` e `references/profiles/catalog.md` são cópias integrais do core FRIDAY, autoria própria conforme HIL-003/FRIDAY-016, MIT. `references/contract.md` recebeu roteamento condicional e remapeamento local. Fontes oficiais constam no perfil. Avisos anteriores permanecem. HIL-016-EXEC-001 autorizou a fixture local; HIL-016-ACCEPT-001 aceitou somente a combinação Kotlin/Compose observada no AVD Android local. A cópia para Claude não prova execução nesse cliente.

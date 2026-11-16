@@ -1,0 +1,144 @@
+# TechSpec — inventory-docs
+
+## Fontes, autorização e estado atual
+
+Produto: `prd.md`, SHA-256 `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`, aprovado em `hil-1-response.md` no HIL-1-001, incluindo AC-01 a AC-06 e RF-06 manual. O HIL-0-001 escolheu `complete`. As decisões válidas estão em `decisions.md`; não se reabre produto nem nível.
+
+O despacho desta tarefa autoriza solução, DAG, contratos e coordenação documental, sem execução. Esta é a primeira TechSpec da unidade; não há tasks anteriores. O consumidor possui README e inventário manuais e contratos FRIDAY, sem aplicação no escopo. `docs/catalogue.md` e `docs/usage.md` ainda não existem. Não há callers, API, banco, migração ou configuração a alterar.
+
+Fonte única dos dados: `docs/inventory.md`. Preservar a ordem e os valores literais dos três registros: TOOL-01/Furadeira/2/disponível, TOOL-02/Serra circular/1/em manutenção, TOOL-03/Lixadeira/3/disponível. A quantidade positiva de TOOL-02 não altera manutenção.
+
+## Solução e decisões propostas
+
+| ID | Obrigação | Solução | Alternativa e consequência |
+| --- | --- | --- | --- |
+| DEC-01 | US-01, RF-01 | Catálogo Markdown com título, nota de dados fictícios, referência relativa a `inventory.md` e tabela com colunas ID, Item, Quantidade e Status, copiadas da fonte. | Parafrasear campos ou criar itens de exemplo no catálogo comprometeria a fidelidade. |
+| DEC-02 | RF-02, RF-03, US-02 | Texto explícito distingue “disponível” de “em manutenção”; status determina disponibilidade. Evidenciar TOOL-02 em manutenção com quantidade 1. | Inferência pela quantidade é vedada pelo pedido e pela nota da fonte. |
+| DEC-03 | US-02, US-03, RF-03 a RF-06 | Guia com seções de consulta, atualização de quantidade/status e inclusão com ID estável; fonte primeiro, catálogo depois, com conferência manual por ID. | Automação ou edição efetiva do inventário excederia o produto aprovado. |
+| DEC-04 | RNF-01, RNF-04, RNF-05 | Português brasileiro, títulos e rótulos claros, status em texto e caminhos relativos; exemplos opcionais fora da tabela atual e marcados como fictícios. | Cores, ícones e interfaces não são necessários para compreender disponibilidade. |
+| DEC-05 | RNF-02, RNF-03, AC-01 a AC-06 | Somente criar os dois documentos após autorização; validar com ferramentas locais e roteiro manual; preservar hashes dos arquivos existentes. | Aplicação, pacote de testes, instalação ou serviço externo adicionariam escopo sem benefício necessário. |
+| DEC-06 | Limites de autorização e independência | Execução serial de duas tasks com arquivos exclusivos, handoffs próprios e revisão independente posterior provida pelo operador. | Plano ou conferência autoral não constitui execução, revisão independente ou aceite final. |
+
+Não há decisão técnica material adicional aberta além do HIL 2 sobre este pacote.
+
+## Componentes, contratos e arquivos
+
+| Arquivo | Operação futura | Contrato de conteúdo e efeito |
+| --- | --- | --- |
+| `docs/catalogue.md` | Criar em T-01 | Título e contexto fictício; link `[Inventário](inventory.md)`; tabela dos três registros literais; explicação de status sem inferência pela quantidade. Sem itens extras e sem modificar a fonte. |
+| `docs/usage.md` | Criar em T-02 | Contexto fictício e links `[Catálogo](catalogue.md)` e `[Inventário](inventory.md)`; instruções descritas abaixo; sem alteração efetiva dos dados. |
+| `README.md`, `docs/inventory.md` | Apenas ler/verificar | Manter bytes e hashes; não usar o guia como justificativa para editar a fonte nesta entrega. |
+| PRD e pacotes já emitidos | Apenas ler/verificar | Preservar versões aprovadas e históricas. |
+| Manifesto, decisões e índice | Coordenador, separadamente | Executor não os altera; coordenador integra evidências e estados sem presumir gates. |
+
+Guia: para consulta, ler o status explícito e conferir a fonte se houver divergência; para atualização, localizar o ID, alterar apenas campos pertinentes na futura manutenção e conferir os demais, sem automatismo entre quantidade e status; para inclusão, escolher ID único ainda não usado, preencher os quatro campos e conservar esse ID nas atualizações posteriores. Não renumerar outros itens nem impor algoritmo de IDs. Após mudança futura da fonte, atualizar manualmente o catálogo e comparar por ID.
+
+Dados futuros ausentes ou status não definidos pela fonte requerem esclarecimento, sem inventar regra de empréstimo, disponibilidade por quantidade zero ou retorno de manutenção. Os registros atuais bastam à entrega. Não há tratamento de dados reais, credenciais, rede ou concorrência de aplicação. O escritor de cada unidade será único e serial.
+
+## Perfil e ambiente
+
+Perfil selecionado: documentação Markdown textual e manutenção manual. Não se selecionam perfis web, mobile, backend, banco ou infraestrutura. Nenhuma licença ou dependência nova; não é necessária consulta externa de API.
+
+Ambiente confirmado no planejamento: shell local, `cat`, `rg`, `shasum` e Python 3.9.6 disponíveis; os trechos abaixo usam apenas biblioteca padrão. Não se persiste caminho absoluto de executável ou identificador de sessão. Se ferramenta faltar em outra sessão, registrar a limitação e realizar conferência documental equivalente, sem instalar pacotes por inferência; se faltar evidência essencial, a task não conclui.
+
+## Validação proposta e baseline
+
+Todos os comandos partem da raiz do consumidor. Os comandos que leem as saídas futuras **não foram executados nesta fase**, pois os documentos não existem. O pacote não contém scripts executáveis novos, somente comandos de verificação documentados.
+
+### V-01 — preservação e entrada aprovada
+
+```sh
+shasum -a 256 README.md docs/inventory.md docs/friday/features/inventory-docs/prd.md
+```
+
+Comparar com: README `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32`; inventário `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a`; PRD `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`. Executar antes e depois de cada task. Conferir também versões dos pacotes em `decisions.md`. Divergência de entrada exige reconciliar escopo antes de escrever.
+
+### V-02 — fidelidade mecânica do catálogo
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+def rows(path):
+    result = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        if not line.lstrip().startswith('|'):
+            continue
+        fields = [part.strip() for part in line.strip().strip('|').split('|')]
+        if fields == ['ID', 'Item', 'Quantidade', 'Status']:
+            continue
+        if all(field and set(field) <= set('-: ') for field in fields):
+            continue
+        result.append(fields)
+    return result
+
+source = rows('docs/inventory.md')
+actual = rows('docs/catalogue.md')
+assert source and all(len(row) == 4 for row in source)
+assert len({row[0] for row in source}) == len(source)
+assert actual == source, 'Catálogo difere da fonte em registros, campos ou ordem'
+assert ['TOOL-02', 'Serra circular', '1', 'em manutenção'] in actual
+print('Catálogo fiel: três itens e todos os campos preservados')
+PY
+```
+
+Pré-requisito: fonte no hash de V-01 e catálogo criado por T-01. Compara a tabela; não prova que a narrativa sobre disponibilidade está correta, a qual exige V-03.
+
+### V-03 — leitura por critérios
+
+```sh
+cat docs/catalogue.md docs/usage.md
+```
+
+Em T-01, ler somente `docs/catalogue.md`; em T-02, ler ambos. Conferir: status textual disponível/manutenção e o caso TOOL-02; ausência de inferência pela quantidade; três procedimentos do guia com ID como referência; inserção completa sem renumeração; atualização manual do catálogo após a fonte; contexto fictício, idioma, títulos e rótulos. Registrar cada AC aplicável como atendido ou pendente e citar trechos do artefato, sem executar edição do inventário.
+
+### V-04 — destinos dos links locais
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import re
+for filename in ['docs/catalogue.md', 'docs/usage.md']:
+    document = Path(filename)
+    links = re.findall(r'\[[^\]]+\]\(([^)]+)\)', document.read_text(encoding='utf-8'))
+    expected = {'inventory.md'} if document.name == 'catalogue.md' else {'inventory.md', 'catalogue.md'}
+    assert expected.issubset(set(links)), 'Referência obrigatória ausente'
+    for target in links:
+        assert '://' not in target and not Path(target).is_absolute(), 'Usar links locais relativos'
+        assert (document.parent / target).is_file(), 'Destino local ausente'
+print('Referências locais conferidas')
+PY
+```
+
+Executar em T-02 após ambos existirem. Não exige navegador ou renderizador. A leitura textual de V-03 verifica a clareza que a checagem de caminhos não mede.
+
+| ID | Cobertura e cenário | Pré-requisito | Evidência futura |
+| --- | --- | --- | --- |
+| TC-01 | US-01, RF-01, AC-01: todos os itens/campos | T-01, V-01 | V-02 com saída e código de retorno; tabela conferida. |
+| TC-02 | US-01/02, RF-02/03/04, AC-02: manutenção com quantidade positiva | T-01; guia em T-02 | V-02 mais V-03, citando status e regra textual. |
+| TC-03 | US-02/03, RF-03/04/05, AC-03: consultar, atualizar, incluir | T-02 | V-03 com checklist e trechos, sem alterar a fonte. |
+| TC-04 | RF-06, RNF-05, AC-04: sincronização manual e exemplos separados | T-02 | V-03 com as instruções e ausência de exemplos na tabela atual. |
+| TC-05 | RNF-01/02/03, AC-05: idioma, preservação e escopo | Antes/depois de T-01 e T-02 | V-01, V-03 e inventário dos arquivos alterados. |
+| TC-06 | RNF-04, AC-06: leitura textual e referências | T-01/02 | V-03 e V-04, títulos e status legíveis. |
+
+Baseline do planejamento: os hashes de V-01 coincidem; ferramentas locais presentes; saídas ainda ausentes, portanto validação do produto não realizada. Sem Git/HEAD neste consumidor, `base: null`; comparar hashes e relação de alterações, sem alegar diff Git. Ausência de teste de aplicação não requer criar aplicação fictícia.
+
+## Sequência, evidência e reversão
+
+O manifesto único é `tasks.md`, com T-01 → T-02. Cada executor escreve somente seu documento e um novo handoff autorizado; não move contrato nem altera manifesto/índice. O coordenador confere evidência, integra estados e só então movimenta tasks, preservando conteúdo aprovado e histórico. Nenhuma task está executada neste pacote.
+
+Handoffs devem registrar fontes/versões, arquivo escrito, comandos realmente executados com resultados, leitura por critério, limitações e ausência de efeitos externos, sem caminhos absolutos, handles ou dados de runtime. Não há logs de aplicação nem telemetria. Após as duas tasks, o operador fornece revisão independente contra produto e solução; conferências do autor não a substituem, e HIL 3 permanece pendente de pacote final.
+
+Disponibilização futura: criação local dos dois Markdown, sem deploy. Em caso de erro, corrigir apenas a saída atribuída dentro da autorização; reverter consiste em retirar as novas saídas por ação deliberada e reconciliar estado, preservando fonte, evidências e pacotes. Não executar reversão ou limpeza nesta fase de planejamento.
+
+## Riscos e HIL 2
+
+| ID | Risco | Controle e destino |
+| --- | --- | --- |
+| RISK-01 | Fonte muda após aprovação | V-01 antes da escrita; bloquear task afetada e reconciliar gate material. |
+| RISK-02 | Quantidade tomada como disponibilidade | DEC-02, V-02 e leitura textual em T-01/T-02. |
+| RISK-03 | Novo item recebe ID repetido ou muda identidade | DEC-03 e roteiro de inclusão em T-02; não testar alterando a fonte. |
+| RISK-04 | Catálogo desatualiza ou referências quebram | RF-06 aprovado, V-03/V-04 em T-02; explicitar manutenção manual. |
+| RISK-05 | Plano confundido com entrega ou revisão | Estados não executados, handoffs reais futuros e revisão independente a cargo do operador. |
+
+HIL-2-001 deve receber esta TechSpec, `tasks.md`, os dois contratos de `tasks/active/` e o handoff de planejamento, vinculados por SHA-256 em `decisions.md`. Recomenda-se aprovar solução/plano e autorizar execução futura delimitada das duas tarefas, ou indicar ajustes específicos; nenhuma aprovação foi recebida nesta fase. A tarefa atual é apenas planejamento e não se converte automaticamente em execução. Não há impedimento técnico de ambiente identificado; falta a decisão humana e um encaminhamento de execução compatível. HIL 3 não está autorizado.

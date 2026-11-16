@@ -1,0 +1,15 @@
+{
+  "CP-W": {
+    "taskState": "succeeded",
+    "liveness": "exited",
+    "terminalState": "released",
+    "observation": "before controlled corruption"
+  },
+  "CP-R": {
+    "taskState": "succeeded",
+    "liveness": "exited",
+    "terminalState": "released",
+    "observation": "before independent review context"
+  },
+  "note": "Sanitized operator observations from actual Orca worker-show receipts; no raw runtime identifiers."
+}

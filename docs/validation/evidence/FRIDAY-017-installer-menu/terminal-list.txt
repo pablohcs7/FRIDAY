@@ -1,0 +1,133 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 4
+✓ Ação       Listar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 1
+✓ Destino    Projeto atual
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1
+✓ Clientes   Codex
+
+04  CATÁLOGO DE SKILLS
+────────────────────────────────────────
+19 skills · projeto · Codex
+  1. friday-accept
+     Preparar pacote final e obter aceite humano de uma entrega revisada;
+     fechamento não autoriza commit, publicação ou deploy.
+     Neste destino: Codex: disponível
+  2. friday-adopt
+     Diagnosticar e integrar FRIDAY a projeto existente preservando stack, UI,
+     arquivos e configurações; bootstrap de produto novo pertence a bootstrap.
+     Pode usar no fluxo: friday-specify-product, friday-design-solution,
+     friday-plan-tasks
+     Neste destino: Codex: disponível
+  3. friday-apply-fixes
+     Executar correções já planejadas e autorizadas, integrar evidências e
+     encaminhar re-revisão independente; não cria ou reclassifica achados.
+     Requer: friday-run-tasks, friday-execute-task
+     Pode usar no fluxo: friday-review
+     Neste destino: Codex: disponível
+  4. friday-bootstrap
+     Implementar a fundação mínima de um produto novo após aprovação do produto
+     e plano técnico; projeto existente usa adopt e preparação da máquina tem
+     escopo separado.
+     Pode usar 4 outras skills conforme o fluxo
+     Neste destino: Codex: disponível
+  5. friday-checkpoint
+     Salvar ou carregar contexto seletivo e preparar retomada de uma unidade
+     FRIDAY; snapshot não substitui contrato, handoff ou aprovação humana.
+     Neste destino: Codex: disponível
+  6. friday-design-solution
+     Desenhar TechSpec rastreável a PRD aprovado e código atual; decomposição em
+     tasks pertence a plan-tasks e implementação exige autorização.
+     Pode usar no fluxo: friday-plan-tasks, friday-review-design
+     Neste destino: Codex: disponível
+  7. friday-discover
+     Amadurecer problema, ideia ou conceito em brief antes do PRD, incluindo
+     lentes quando o nível exigir; revisão de especificação já escrita usa
+     review-design.
+     Pode usar no fluxo: friday-plan-product, friday-specify-product
+     Neste destino: Codex: disponível
+  8. friday-execute-task
+     Implementar uma única task exata com escopo e autorização válidos,
+     registrando validação e handoff; não gerencia o DAG nem aprova a entrega.
+     Neste destino: Codex: disponível
+  9. friday-flow
+     Conduzir ou retomar uma entrega FRIDAY entre fases, usando estado e gates
+     existentes; para produzir um artefato isolado, use a skill da etapa.
+     Pode usar 17 outras skills conforme o fluxo
+     Neste destino: Codex: disponível
+  10. friday-plan-fixes
+     Converter achados de uma revisão exata em tasks de correção rastreáveis;
+     não aplica correções nem altera retroativamente o parecer.
+     Pode usar no fluxo: friday-apply-fixes
+     Neste destino: Codex: disponível
+  11. friday-plan-product
+     Decompor um resultado amplo em recortes com aceite e dependências antes dos
+     PRDs; um único PRD sem necessidade de recorte usa specify-product.
+     Pode usar no fluxo: friday-specify-product
+     Neste destino: Codex: disponível
+  12. friday-plan-refactor
+     Planejar mudança estrutural preservando comportamento com baseline, R-IDs e
+     rede de segurança; não implementa refatoração nem adiciona feature.
+     Pode usar no fluxo: friday-plan-tasks
+     Neste destino: Codex: disponível
+  13. friday-plan-remediation
+     Transformar relatório de auditoria com evidências em frentes e destinos
+     revisáveis; não exige ferramenta de auditoria específica nem implementa
+     automaticamente.
+     Pode usar no fluxo: friday-specify-product, friday-plan-refactor,
+     friday-plan-fixes
+     Neste destino: Codex: disponível
+  14. friday-plan-tasks
+     Decompor PRD e TechSpec em DAG e contratos de tasks executáveis; execução
+     do plano aprovado pertence a run-tasks.
+     Pode usar no fluxo: friday-run-tasks
+     Neste destino: Codex: disponível
+  15. friday-review
+     Revisar entrega, documentos ou diff contra contratos e evidências, com
+     independência declarada; não corrige o alvo enquanto emite parecer.
+     Neste destino: Codex: disponível
+  16. friday-review-design
+     Avaliar clareza e coerência de brief, PRD ou TechSpec/tasks por lentes
+     independentes antes da implementação; revisão de código entregue usa
+     review.
+     Neste destino: Codex: instalada
+  17. friday-run-tasks
+     Coordenar DAG e executar sequência de tasks autorizadas com um executor por
+     unidade; para uma única task exata, use execute-task.
+     Requer: friday-execute-task
+     Pode usar no fluxo: friday-review, friday-checkpoint
+     Neste destino: Codex: disponível
+  18. friday-specify-product
+     Criar ou atualizar PRD com requisitos e aceite para uma entrega delimitada;
+     arquitetura e tasks pertencem às etapas técnicas.
+     Pode usar no fluxo: friday-review-design, friday-design-solution
+     Neste destino: Codex: disponível
+  19. friday-triage
+     Recomendar e registrar o nível de processo para pedido novo de mudança,
+     correção ou refatoração; retomada com nível válido pertence ao fluxo.
+     Neste destino: Codex: disponível

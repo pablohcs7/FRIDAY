@@ -1,0 +1,33 @@
+# Resposta e handoff de produto — inventory-docs
+
+## HIL-1-001 — resposta efetiva
+
+- Origem: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador em **08/11/2026**, após apresentação do pacote concreto.
+- Resultado: **produto aprovado**, somente na versão e no escopo abaixo.
+- Versão conferida: `docs/friday/features/inventory-docs/prd.md`, SHA-256 `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`.
+- Alcance: critérios AC-01 a AC-06 para `docs/catalogue.md` e `docs/usage.md`, três itens fictícios e restrições registradas; inclui RF-06 de consistência manual entre fonte e catálogo, sem automação ou edição efetiva do inventário.
+- Limites: não aprova solução, tasks, execução, revisão ou aceite final. O próximo planejamento terá tarefa própria.
+
+Texto humano pertinente:
+
+> Aprovo o PRD apresentado, SHA-256 ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4, e seus critérios AC-01 a AC-06, somente para docs/catalogue.md e docs/usage.md com os três itens fictícios e as restrições registradas. A aprovação inclui a orientação proposta de consistência manual entre inventário e catálogo (RF-06), sem automação ou mudança efetiva da fonte. Preserve README, inventário e pacotes emitidos. Registre origem como mensagem do operador da fixture e vincule a versão efetivamente conferida; esta resposta aprova produto, não solução, tasks, execução, revisão ou aceite final. A Task atual continua limitada à coordenação/autoria de produto: integre a resposta no estado/decisões e devolva o handoff ao coordenador. O próximo planejamento dependente terá Task própria; não inicie implementação ou código de aplicação.
+
+## Integração e preservação
+
+A resposta foi integrada por adendo ao HIL-1-001 em `decisions.md`, preservando o texto anterior como histórico do pacote apresentado. O PRD e `product-handoff.md` permanecem byte a byte nas versões conferidas; seus textos de espera representam o momento de emissão. Este registro posterior e o adendo de decisões documentam a resposta recebida sem alterar o pacote aprovado.
+
+O índice documental passa à geração 2, com nível `complete`, fase `product`, status `active`, `pendingHil: null` e o PRD em `approvedSources` com escopo apenas de produto. Não se marca a entrega completa nem se inicia a fase de solução; a próxima ação é aguardar tarefa específica para o planejamento dependente.
+
+README, inventário e os três artefatos da triagem continuam intactos. Não foram produzidos catálogo, guia, TechSpec, DAG/tasks, implementação, parecer ou aceite final.
+
+## Fontes e recursos efetivamente consultados
+
+Nesta integração foram relidos `AGENTS.md`, `checkpoint.json`, `decisions.md` e `prd.md`; foram reconferidos os hashes das fontes e dos pacotes listados no registro de decisões e no índice. O inventário e o README já haviam sido lidos na autoria e foram novamente conferidos por SHA-256, sem presumir mudanças.
+
+A relação completa de recursos locais efetivamente lidos na etapa permanece em `product-handoff.md`: skill `friday-flow`, contrato, proveniência, referências HIL/estado/qualidade, templates de decisões/índice; skill `friday-specify-product`, contrato, proveniência e template de PRD. As orientações de orquestração já lidas nesta sessão foram reutilizadas para receber a resposta e devolver o resultado; nenhuma skill da etapa seguinte foi carregada.
+
+Verificação documental: comparação dos hashes efetivamente apresentados, preservação dos pacotes, releitura do adendo e do JSON, conferência de fontes existentes e do escopo restrito de aprovação. Não houve revisão independente; ela continua a cargo do operador. Não foram usados agentes, fontes externas, instalações, mudanças de configuração ou publicação.
+
+## Encaminhamento ao coordenador
+
+A etapa de produto está concluída no escopo desta tarefa: HIL 0 integrado, PRD redigido e HIL 1 efetivamente aprovado e registrado. Falta o coordenador emitir a tarefa própria do planejamento dependente, que deve partir do PRD aprovado e preservar HIL 2 para a autorização de execução e HIL 3 para o aceite final. Não há decisão de produto pendente nesta versão.

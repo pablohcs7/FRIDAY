@@ -34,6 +34,12 @@ Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre
 - Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
 - Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
 
+- Somente quando o escopo selecionar TypeScript/web/formulários/backend/dados: [catálogo de perfis](../profiles/catalog.md); carregue apenas os perfis pertinentes. Reuse a stack do consumidor e não trate as fixtures como default universal.
+- Quando o contrato selecionar API NestJS com documentos MongoDB/Mongoose: carregue também [mongodb-mongoose](../profiles/mongodb-mongoose.md) junto de `nestjs-api`; não presuma persistência ou topologia de fixture em projetos consumidores.
+
+- Quando o escopo selecionar Expo/React Native, carregue [expo-mobile](../profiles/expo-mobile.md); verifique SDK, módulos nativos e plataforma alvo sem inferir UI web ou Kotlin.
+- Quando o escopo selecionar Android nativo Kotlin/Jetpack Compose, carregue [android-native](../profiles/android-native.md); confira Gradle/AGP/Kotlin/SDK e não infira Expo ou UI web.
+
 ## Saídas de apoio
 
 Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.

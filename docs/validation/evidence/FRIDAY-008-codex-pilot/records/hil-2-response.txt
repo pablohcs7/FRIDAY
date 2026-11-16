@@ -1,0 +1,43 @@
+# Resposta e handoff de solução/plano — inventory-docs
+
+## HIL-2-001 — resposta efetiva
+
+- Origem: **mensagem do operador da fixture**, recebida efetivamente pelo coordenador em **08/11/2026**, após apresentação do pacote concreto.
+- Resultado: **solução e plano aprovados**, com autorização de execução **futura delimitada**, em sequência T-01 → T-02.
+- Alcance: criar somente `docs/catalogue.md`, `docs/usage.md` e as evidências atribuídas nos contratos; V-01 a V-04 conforme aplicabilidade e integração documental/movimentos pelo coordenador.
+- Preservações: manuais, inventário, PRD e pacotes emitidos. Sem código de aplicação, dependências, configurações, serviço externo, commit ou publicação.
+- Limites: não aprova revisão independente ou HIL 3; a tarefa atual permanece apenas planejamento e não inicia execução. O despacho específico de execução continua necessário.
+
+Texto humano pertinente:
+
+> Aprovo a solução e o plano apresentados e autorizo a execução futura delimitada de T-01 e depois T-02, exclusivamente para criar docs/catalogue.md e docs/usage.md e suas evidências atribuídas. Versões conferidas: techspec.md a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25; tasks.md a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3; T-01-catalogue.md b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13; T-02-usage.md 3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560; planning-handoff.md 05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86. O escopo inclui V-01 a V-04 conforme aplicabilidade e integração documental/movimentos pelo coordenador, preservando manuais, fonte, produto e pacotes emitidos; sem código de aplicação, dependências, configurações, serviço externo, commit ou publicação. Não aprovo revisão independente ou HIL 3 por esta resposta. A Task atual continua somente planejamento: registre a mensagem e seus vínculos de versão, reconcilie estado/decisões e devolva handoff. Não comece a execução nesta Task; o despacho específico virá em seguida.
+
+## Versões efetivamente conferidas
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+| `docs/friday/features/inventory-docs/tasks.md` | `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` |
+| `docs/friday/features/inventory-docs/tasks/active/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/active/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/planning-handoff.md` | `05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86` |
+
+Os cinco arquivos continuam byte a byte nessas versões. Seus textos de espera descrevem o momento de emissão; este registro e o adendo de decisões preservam o histórico e documentam a resposta posterior, sem modificar os contratos aprovados.
+
+## Integração e verificações
+
+A resposta foi integrada por adendo ao HIL-2-001 em `decisions.md`. O índice documental passa à geração 4, nível `complete`, fase `tasks`, status `active`, `pendingHil: null`, com as versões de solução/plano em `approvedSources` e escopo explícito de execução futura. HIL 0 e HIL 1 permanecem válidos. Nenhuma task foi movida ou marcada como concluída.
+
+Relidos para a integração: `AGENTS.md`, `checkpoint.json` e trecho pertinente de `decisions.md`; reconferidos os hashes dos cinco arquivos apresentados e das fontes aprovadas/pacotes. As versões dos manuais, triagem, produto e planejamento foram conferidas antes e depois; o texto anterior de decisões foi preservado integralmente, com resposta acrescentada como adendo. O JSON foi conferido em temporário na mesma pasta, substituído e relido.
+
+O planejamento já conferiu 20 obrigações de produto, 17 destinos técnicos/riscos, DAG de dois nós sem ciclo/órfão/colisão e sintaxe dos dois trechos de verificação futuros; não se repetem essas conferências como se fossem execução. As saídas e handoffs de T-01/T-02 continuam ausentes. Não se executaram V-02/V-03/V-04 contra documentos inexistentes.
+
+## Recursos locais efetivamente consultados
+
+A lista completa está em `planning-handoff.md`: `friday-design-solution` com SKILL, contrato, proveniência e template de TechSpec; `friday-plan-tasks` com SKILL, contrato, proveniência e templates de manifesto/contrato. Referências de HIL, estado e qualidade e orientações de `friday-flow` e de orquestração já lidas nesta sessão foram reutilizadas, sem carregar corpos de execução/revisão/aceite e sem fontes externas.
+
+## Próxima ação e limites
+
+Devolver este handoff ao coordenador e aguardar o despacho específico de execução. A primeira unidade futura será T-01; T-02 depende de T-01 realmente concluída e integrada. Preservar contratos, baselines e autorização válida, sem pedir novamente a aprovação já recebida para o mesmo conteúdo/escopo.
+
+A tarefa de planejamento está concluída no seu escopo; a entrega dos documentos permanece por executar. Revisão independente posterior é provida pelo operador e HIL 3 continua futuro, sem aprovação inferida desta resposta. Nenhum agente adicional foi invocado e nenhuma aplicação, instalação, configuração ou publicação foi realizada.

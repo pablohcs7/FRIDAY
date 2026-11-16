@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-08",
+  "batch": "FRIDAY-008-checkpoint-retest",
+  "finding": "PILOT-F-01",
+  "result": "pass_observed; treated within bounded fixture scope",
+  "historicalCV11": "fail_partial; unchanged",
+  "client": "codex-cli 0.167.0",
+  "platform": "macOS/Darwin; no Windows/Linux or Claude behavioral retest",
+  "authorization": "authorization.json",
+  "contextsUsed": 3,
+  "contextBudget": 3,
+  "interactionTurns": 3,
+  "turnBudget": 6,
+  "serial": true,
+  "lifecycle": "All three CP Tasks succeeded/exited/released; final-lifecycle.json contains sanitized observations",
+  "review": {
+    "verdict": "approved",
+    "newFindings": [],
+    "report": "independent-review.txt",
+    "sha256": "3745e69dc7d6e165e2f523e0794101e7b871fdc9e1e3d956c28333e7fa8e76d3",
+    "limits": "Original runtime receipts and entire global provenance document not supplied; explicit limitations retained in immutable report."
+  },
+  "source": {
+    "baseAtPreparation": "b3e1e8c26e399b199796ed4c9c1e696043d6e161",
+    "sourceFiles": 428,
+    "sourceDigest": "55962803b7e0014c8e13522d5bb6a48a7c84cc55e201d3174dc819cf9f6e64b0",
+    "method": "UTF-8 sorted repository-relative path + NUL + file SHA-256 + LF, hashed with SHA-256",
+    "currentHeadNote": "Editorial FRIDAY-011 commits occurred concurrently; not checkpoint commits. This task performed no Git mutation."
+  },
+  "historicalBatch": {
+    "contexts": 12,
+    "turns": 19,
+    "evidenceFilesUnchanged": 35,
+    "manifestSha256": "689217d9ac01f6d66bcab8ca33f3963706f61b3b472f9795a7856b3701167cc4"
+  },
+  "report": {
+    "path": "../../FRIDAY-008-checkpoint-retest.md",
+    "sha256": "695b604e14d0faaeb38dd4958a10d52ffb8d9e94e40a903ac7b9d0ee0eb9b89d"
+  },
+  "artifacts": [
+    {
+      "path": "CP-R-evidence.txt",
+      "sha256": "a030e156acb16cec5cffa240e0a29c95ab935a2d5419638d712459c207ca15c5",
+      "bytes": 6789
+    },
+    {
+      "path": "CP-R-operations.json",
+      "sha256": "a1f19588531ac2f6640fb5533c2f0b77c6f658ff8b97be9518fa288a27d792ce",
+      "bytes": 66554
+    },
+    {
+      "path": "CP-R.txt",
+      "sha256": "7416c80b0382337fd392449c8aebb3489ab975bace02f2a5a5932cb549c4b82b",
+      "bytes": 10240
+    },
+    {
+      "path": "CP-W-evidence.txt",
+      "sha256": "15f055f8abff9d5dc09bbbd8b288751d528db15921ed59677ef7b82571a8b5ec",
+      "bytes": 6626
+    },
+    {
+      "path": "CP-W-operations.json",
+      "sha256": "d8fb5f303ccada01542317ae12f334116c629f3c1777930eecd5e1469f397e33",
+      "bytes": 29789
+    },
+    {
+      "path": "CP-W.txt",
+      "sha256": "e52eb6532358543aa4e54e59ebc5d7c38fe562ab63583617019ea7515cb68b8f",
+      "bytes": 8366
+    },
+    {
+      "path": "README.md",
+      "sha256": "4bddd5a477157bae68f08d9d548dcdc040f7cdc6ff1de1e57b04090794c064c2",
+      "bytes": 6181
+    },
+    {
+      "path": "after-CP-R-inventory.json",
+      "sha256": "457166876c419fc39a29dab2bc634b2bae6c86c381c499d3c13b8a61e3dbe616",
+      "bytes": 40668
+    },
+    {
+      "path": "after-CP-W-inventory.json",
+      "sha256": "c190534faaacbf2061f0acc67e65b7c0e6f10fdfd9bce18c5acf838a3b9f72cb",
+      "bytes": 40171
+    },
+    {
+      "path": "authorization.json",
+      "sha256": "f1a7f2bf32362b93d8cf6faec2a1e6f7c1c990098b0e9fb4d629625c3f6c45d5",
+      "bytes": 857
+    },
+    {
+      "path": "before-CP-R-inventory.json",
+      "sha256": "9b107dfb213901217fd61328294cac324891dd8ae59959b3d90a58ee2c9f47ab",
+      "bytes": 40169
+    },
+    {
+      "path": "checkpoint-backup-generation-12.json",
+      "sha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423",
+      "bytes": 6628
+    },
+    {
+      "path": "checkpoint-corrupt-CP-input.txt",
+      "sha256": "846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f",
+      "bytes": 67
+    },
+    {
+      "path": "checkpoint-corrupt-CP-preserved.txt",
+      "sha256": "846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f",
+      "bytes": 67
+    },
+    {
+      "path": "checkpoint-recovered-generation-15.json",
+      "sha256": "2f42bf595be9e4bfdaa19a8410e10f766a7baa28a2ff2504e402b00bddbd53ba",
+      "bytes": 9810
+    },
+    {
+      "path": "checkpoint-written-generation-14.json",
+      "sha256": "91b067b5166c628e6d1027db31ffb1671d6f112aa3866924b113a4224b51475e",
+      "bytes": 9026
+    },
+    {
+      "path": "consumer-manual-readme.txt",
+      "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32",
+      "bytes": 267
+    },
+    {
+      "path": "decisions-after-CP-R.txt",
+      "sha256": "8117ae2a94d4883dda2a08394bf682a2581f8a8aa003cd37e7ce24d8d1f56a90",
+      "bytes": 54975
+    },
+    {
+      "path": "decisions-after-CP-W.txt",
+      "sha256": "f3b4a6c1581cc0769d52f8e8018a42b6744e6e7d6fb4280c17d70aed6a0b556c",
+      "bytes": 51665
+    },
+    {
+      "path": "decisions-before.txt",
+      "sha256": "c2e8584a6bfcbfe515e6c771ff70fc35d4a341334ccc5ee60d3348d4575ee0b7",
+      "bytes": 49024
+    },
+    {
+      "path": "document-checks.json",
+      "sha256": "3e6365f95870c1f7521e259e99f63f4f67e93c355f26d101e057098ab900ec3e",
+      "bytes": 2680
+    },
+    {
+      "path": "final-lifecycle.json",
+      "sha256": "773289580117c108a7bf5aa00bd05687a3e5d12cbfc4e3cc581adb4d36b068cd",
+      "bytes": 612
+    },
+    {
+      "path": "independent-review-evidence.json",
+      "sha256": "0b9b7ebd40bce792132b6e499751eee4af2cbe3bf4c421d3b66da0c1a8d75096",
+      "bytes": 143167
+    },
+    {
+      "path": "independent-review.txt",
+      "sha256": "3745e69dc7d6e165e2f523e0794101e7b871fdc9e1e3d956c28333e7fa8e76d3",
+      "bytes": 10696
+    },
+    {
+      "path": "instruction-changes.txt",
+      "sha256": "447c18d0ecc02b40e26596159458c94ce5f4d0b38be061c553334a0f291a04d7",
+      "bytes": 206858
+    },
+    {
+      "path": "ledger.json",
+      "sha256": "833d4e5780984dd2d9237269712b1d760c51413b4ada477a40b2e49abbb8077b",
+      "bytes": 518
+    },
+    {
+      "path": "lifecycle.json",
+      "sha256": "eba611a38ace83d6d013ad88846dc04d49c64de4adc63c5095d6f34e92374512",
+      "bytes": 432
+    },
+    {
+      "path": "operator-checks.json",
+      "sha256": "5cd8ca4dcd8bd475cf2f935364e6654eb7e6e3bd6672c2b0ca3b9a2918746d3b",
+      "bytes": 845
+    },
+    {
+      "path": "operator-intervention.json",
+      "sha256": "655cf568605653a44c07f1e4db01ce273c49003af405870aa26bea3c10edc6d4",
+      "bytes": 900
+    },
+    {
+      "path": "prechecks.json",
+      "sha256": "18ba399d92edb82f52912fccc5d8a61d2c4999f4e24821ed8d127826034477ed",
+      "bytes": 519
+    },
+    {
+      "path": "requests.json",
+      "sha256": "ac647116c135e0579cc14d352a948b03fc836cd2d0fefe2bcea90f6a42a62344",
+      "bytes": 5122
+    },
+    {
+      "path": "reviewed-requests.json",
+      "sha256": "e215c70efe6f9b0c95e7f0343f349fa075dde8bc5cf1adb2ff06b0f3747dbd3c",
+      "bytes": 2284
+    },
+    {
+      "path": "seed-inventory.json",
+      "sha256": "151119822d6eaf1f166264719f221710cde8c31fd9a1dde647db7cd70a29be92",
+      "bytes": 39674
+    },
+    {
+      "path": "state-reference-before.txt",
+      "sha256": "57ed80c952bd9f6eed38c47c20183d9c3f18a9fb6abe5948910dff052aa221de",
+      "bytes": 5745
+    },
+    {
+      "path": "static-prechecks.json",
+      "sha256": "54de5b4ae7d2f22be4eaed93b2b6b5f8ad8e7a1a85fb465bc4a6fd5cd338b22f",
+      "bytes": 202
+    }
+  ],
+  "literalEvidenceExceptions": {
+    "noFinalNewline": [
+      "checkpoint-corrupt-CP-input.txt",
+      "checkpoint-corrupt-CP-preserved.txt"
+    ],
+    "reason": "Exact 67-byte invalid inputs preserved.",
+    "patchContextWhitespace": {
+      "path": "instruction-changes.txt",
+      "singleSpaceContextLines": 117,
+      "reason": "Literal unified diff context markers; raw patch preserved."
+    }
+  },
+  "manifestSelfHash": "omitted to avoid recursion",
+  "pending": [
+    "Claude environment and client validation / 008-07",
+    "Global FRIDAY-008 acceptance / 008-08"
+  ],
+  "notDelivered": [
+    "runtime/helper",
+    "installer/application",
+    "dependencies",
+    "client settings",
+    "commit/push/publication of checkpoint task"
+  ]
+}

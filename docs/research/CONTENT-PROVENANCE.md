@@ -79,3 +79,25 @@ As fontes atuais foram consultadas separadamente das revisões de conteúdo cong
 ## Licença própria e evidência
 
 Avisos upstream completos: [C](../../skills/core/notices/agents-instructions-MIT.txt) e [V](../../skills/core/notices/vibe-coding-toolkit-MIT.txt). Na FRIDAY-005, o mantenedor escolheu literalmente “MIT, preservando os avisos das duas bases”. O conteúdo próprio está sob [MIT](../../LICENSE); o [aviso próprio](../../skills/core/notices/FRIDAY-MIT.txt) acompanha também as saídas autocontidas. Os avisos upstream não foram alterados. Os registros da FRIDAY-004 descrevem o pacote anterior à reconciliação de licença; JSON de pesquisa preservado.
+
+## Ajuste próprio FRIDAY-008 — PILOT-F-01
+
+Em 08/11/2026, a referência `state-and-recovery.md` detalhou a obrigação já existente: persistir/reler uma cópia independente antes da substituição, validar o temporário e reler resultado/cópia, preservando inválidos. Motivação: omissão observada em A1-T12/CV-11; não é garantia de runtime. Autoria própria FRIDAY sob MIT, sem nova incorporação upstream ou mudança das revisões/avisos. Contrato e entradas permanecem inalterados; todas as cópias locais dessa referência e seus registros individuais de proveniência foram reconciliados. Resultado comportamental deste ajuste está registrado separadamente do lote histórico na validação FRIDAY-008.
+
+## Perfis próprios FRIDAY-012
+
+Os quatro arquivos `skills/core/profiles/catalog.md`, `typescript-base.md`, `react-web.md` e `web-forms.md` são síntese própria FRIDAY sob MIT das decisões HIL-003/TECHNICAL-PROFILES e documentação oficial citada nos próprios arquivos. Nenhum scaffold/código upstream foi copiado. Contratos bootstrap/adopt/design-solution/execute-task/review recebem somente link condicional; suas dez saídas recebem cópias integrais dos quatro recursos e mapa individual. Revisões congeladas e notices permanecem. Combinações práticas só recebem tested após evidência correspondente; outros perfis permanecem documentados.
+
+A fixture FRIDAY-012 é código próprio de validação. Seu registry SSR resume/adapta a receita oficial Next.js CSS-in-JS consultada em 08/11/2026 (guia 16.4.5, atualização 06/11/2026); [aviso MIT Next](../validation/fixtures/web-profile/notices/nextjs-MIT.txt) copiado integralmente do pacote 16.4.5 preservado junto à adaptação. Nenhum scaffold das duas bases congeladas foi incorporado. Pacotes externos permanecem instalados fora das fontes versionáveis; metadata direta não é auditoria transitiva.
+
+## Perfis e fixture próprios FRIDAY-013
+
+`skills/core/profiles/nestjs-api.md` e `postgres-typeorm.md` sintetizam as decisões HIL-003/FRIDAY-013 e documentação oficial NestJS, TypeORM e PostgreSQL citada nas fontes. O catálogo e cinco contratos centrais foram atualizados para seleção condicional. As dez árvores de adapters Codex/Claude carregam cópias byte a byte dos três recursos atualizados e proveniência individual; notices permanecem inalterados. A fixture `docs/validation/fixtures/nest-postgres-profile/` é código original de validação, sem scaffold incorporado, com dependências próprias fora da raiz. Logs/lock, aceite HIL 3 e limites da combinação local testada estão no relatório, aceite e evidências FRIDAY-013. O aceite atualiza somente o status factual da combinação observada; não implica paridade de runtime Claude ou cobertura geral de outras plataformas.
+
+## Perfis e fixture próprios FRIDAY-014
+
+`skills/core/profiles/mongodb-mongoose.md` é síntese própria FRIDAY sob MIT das decisões HIL-003/014 e documentação oficial Nest/Mongoose/MongoDB citada no perfil. Catálogo e os cinco contratos centrais roteiam condicionalmente o perfil quando NestJS e armazenamento documental foram selecionados. Dez árvores de adapter Codex/Claude carregam cópias byte a byte de catálogo, `nestjs-api` e `mongodb-mongoose`, contrato atualizado e proveniência individual; notices existentes permaneceram inalterados. A fixture `docs/validation/fixtures/nest-mongodb-profile/` é código original de validação, sem scaffold upstream, com dependências e lock separados da raiz. O Community Server usado pela fixture é SSPL; essa licença não altera a MIT da FRIDAY. Relatório, logs, hashes, correção do dado residual, revisão aprovada no follow-up, aceite HIL-014-ACCEPT-001 e limites estão nos artefatos FRIDAY-014. Cópias Claude representam paridade documental, não execução no cliente Claude.
+
+## FRIDAY-015 — Expo/React Native
+
+O perfil `skills/core/profiles/expo-mobile.md` e a atualização do catálogo são autoria própria FRIDAY conforme HIL-003/HIL-015-EXEC-001, sob MIT. Síntese de fontes oficiais Expo SDK 58, Router, SQLite, Jest e development builds listadas no perfil e em `SOURCES.md`; nenhum texto ou código upstream foi incorporado. Cinco contratos core receberam roteamento condicional; dez adapters carregam cópias integrais do perfil e catálogo, links locais e nota individual de proveniência. Avisos upstream preexistentes permanecem. Fixture e evidência são artefatos de validação, sem runtime/instalador da FRIDAY. HIL-015-ACCEPT-001 aceitou o recorte Android observado; iOS e Claude não testados.

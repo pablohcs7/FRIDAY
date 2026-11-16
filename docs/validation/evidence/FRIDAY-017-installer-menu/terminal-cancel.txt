@@ -1,0 +1,59 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 1
+✓ Ação       Instalar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 1
+✓ Destino    Projeto atual
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1
+✓ Clientes   Codex
+
+04  SELEÇÃO
+────────────────────────────────────────
+
+Como escolher?
+  1. Bundles
+  2. Buscar skills individuais
+Número da opção (q para sair): 2
+Buscar por nome ou descrição (Enter mostra todas): triage
+
+Escolha as skills
+  1. friday-triage
+     Recomendar e registrar o nível de processo para pedido novo de mudança,
+     correção ou refatoração; retomada com nível válido pertence ao fluxo.
+     Neste destino: Codex: disponível
+Números separados por vírgula (q para sair): 1
+✓ Skills     friday-triage
+
+05  REVISÃO
+────────────────────────────────────────
+Instalar · projeto · Codex
+Destino: <TEMP_PROJECT>
+1 item na prévia
+  + Adicionar   Codex / friday-triage
+    <TEMP_PROJECT>/.agents/skills/friday-triage · free destination
+Aplicar exatamente esta prévia? [s/N] n
+Cancelado. Nenhum arquivo foi alterado.

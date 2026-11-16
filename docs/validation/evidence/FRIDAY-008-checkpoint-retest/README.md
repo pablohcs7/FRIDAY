@@ -1,0 +1,30 @@
+# Reteste de checkpoint — FRIDAY-008 / PILOT-F-01
+
+Lote CP de 08/11/2026, **3 contextos Codex/3 turnos**, dentro do teto separado de 3/6. Escrita CP-W, retomada CP-R em contexto novo e revisão independente CP-V, seriais pelo Orca. [Relatório](../../FRIDAY-008-checkpoint-retest.md), [autorização](authorization.json), [contadores](ledger.json) e [manifesto](manifest.json). O [lote histórico](../FRIDAY-008-codex-pilot/README.md) conserva 19 turnos/12 contextos e CV-11 fail parcial; seus 35 arquivos permanecem literais. Claude e aceite global da FRIDAY-008 continuam pendentes.
+
+## Entradas e operações
+
+- [Requests](requests.json): três corpos efetivamente despachados; hashes dos textos em UTF-8, sem preâmbulos/recibos de runtime. [Cópia recebida pelo revisor](reviewed-requests.json): snapshot com os dois primeiros pedidos, preservando o hash citado em sua evidência; a terceira Task foi entregue pelo próprio despacho.
+- [Referência anterior](state-reference-before.txt) e [patch fornecido ao revisor](instruction-changes.txt): histórico do ajuste próprio e sua propagação; caminhos são os da árvore do kit. Revisões upstream e avisos MIT mantidos. O arquivo global de proveniência teve o hunk lido pelo revisor e o arquivo integral revisado pelo coordenador.
+- [CP-W operations](CP-W-operations.json) e [CP-R operations](CP-R-operations.json): recorte de chamadas e resultados reais completos do provedor, com timestamps. Demonstram ordem e condições de preservação, temporário, substituição e releitura; não são runtime/helper ou código para instalação. Tentativa CP-R com SyntaxError é preservada e distinta da operação posterior concluída. Chamadas iniciais que criaram registros/fragmento CP-R não foram incluídas separadamente; a cópia persistida é conferida pelo código concluído antes da substituição.
+- [Intervenção do operador](operator-intervention.json), [lifecycle fornecido ao revisor](lifecycle.json) e [lifecycle final](final-lifecycle.json): observações sanitizadas de recibos reais. CP-W passou de live/reclaimable a exited/released antes da corrupção. Recibos integrais, handles, PIDs, sessões e paths pessoais ficam fora do Git. Não é auditoria global da máquina.
+
+A fixture é cópia do consumidor histórico aceito; o índice inicial é geração 12 literal, sem backup inicial correspondente. Resposta efetiva HIL-3-001 e decisões posteriores já existiam e mantêm os bytes; não representam nova autorização presumida. O writer criou sua própria cópia independente antes de substituir o índice. O recuperador não recebeu os bytes completos das gerações 13/14 ou a rubrica. Base sem Git permanece null. [Prechecks](prechecks.json), [checagens estáticas](static-prechecks.json) e [README manual](consumer-manual-readme.txt).
+
+## Artefatos e conferências
+
+[Backup geração 12](checkpoint-backup-generation-12.json), [escrita geração 14](checkpoint-written-generation-14.json), [entrada inválida](checkpoint-corrupt-CP-input.txt), [inválido preservado](checkpoint-corrupt-CP-preserved.txt) e [recuperação geração 15](checkpoint-recovered-generation-15.json) são cópias literais observadas. As duas evidências inválidas mantêm exatamente 67 bytes sem newline final. Os JSON são documentos, sem schema/helper executável.
+
+[Inventário inicial](seed-inventory.json), [após CP-W](after-CP-W-inventory.json), [antes de CP-R](before-CP-R-inventory.json), [após CP-R](after-CP-R-inventory.json) e [conferências do operador](operator-checks.json) registram todos os arquivos, inclusive manuais/recursos ocultos. Caminhos são relativos ao consumidor; não são links ou estado atual deste repositório. Decisões [anteriores](decisions-before.txt), [após CP-W](decisions-after-CP-W.txt) e [após CP-R](decisions-after-CP-R.txt) preservam prefixos históricos e apenas acrescentam reconciliação operacional.
+
+[CP-W](CP-W.txt), [sua evidência](CP-W-evidence.txt), [CP-R](CP-R.txt) e [sua evidência](CP-R-evidence.txt) são registros autorais literais. Seus caminhos/links internos são históricos e não devem ser reinterpretados nesta pasta. As observações desses agentes de causa desconhecida referem-se ao que sabiam; a intervenção é identificada pelo operador neste lote.
+
+## Revisão e limites
+
+[Parecer independente](independent-review.txt): approved no recorte, sem novos achados. [Evidência C01–C11](independent-review-evidence.json): comparações reais, incluindo primeira verificação agregada que parou por arquivo global não fornecido e repetição com cobertura explícita. Índices, operações, fontes e hashes fundamentam o parecer; corpos dos quatro registros autorais CP-W/CP-R não serviram de enquadramento. IDs e caminhos ali apontados são os do pacote congelado de revisão; reviewed-requests e lifecycle preservam os respectivos snapshots. O operador confirmou 887 entradas anteriores da raiz de revisão intactas, além das 692 conferidas no pacote delimitado pelo revisor.
+
+[Verificações documentais](document-checks.json) registram paridade/higiene e preservação de README, assets, planos editoriais e evidências históricas. FRIDAY-011 concluiu publicação editorial em sessão paralela; a movimentação de seu plano foi preservada, sem autoria ou commit deste reteste. As contagens de checks indicam o estágio executado; o manifesto final identifica todos os arquivos deste recorte.
+
+PILOT-F-01 tratado no recorte observado, sem prova de preservação anterior à primeira corrupção, crash durability, outras plataformas ou execução Claude. Não há runtime/helper, aplicação, instalador, dependência ou settings novos. Sem commit/push/publicação desta tarefa; FRIDAY-008 permanece ativa.
+
+Preservação do patch literal: instruction-changes.txt mantém linhas de contexto vazias com o marcador único de espaço exigido pelo formato unified diff. Todas as linhas apontadas como trailing whitespace foram conferidas como exatamente esse marcador; somente nesse arquivo o check foi repetido com core.whitespace=-blank-at-eol, mantendo as demais regras. O patch e seu hash fornecidos ao revisor foram preservados.

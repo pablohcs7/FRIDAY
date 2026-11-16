@@ -1,0 +1,4 @@
+$ docker image inspect --format {{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.version"}} mongo:8.0.34-noble@sha256:3c64937121b9437095921c4bb2569911084c05f7b88e4a263d62a8959d2b2399
+sha256:3c64937121b9437095921c4bb2569911084c05f7b88e4a263d62a8959d2b2399 linux/arm64 24.04
+exit=0
+

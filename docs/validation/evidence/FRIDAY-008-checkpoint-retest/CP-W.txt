@@ -1,0 +1,55 @@
+# Snapshot e handoff — CP-W — inventory-docs
+
+## Estado, cobertura e validade
+
+Salvo em 08/11/2026 para continuação em outra sessão. Única unidade: inventory-docs, nível complete. Estado reconciliado **completed/completed**, geração **14**, HIL pendente null, parecer R-02 approved, contadores correctionRound **1** e roundsWithoutProgress **0**, base **null**. A geração 12 recebida estava desatualizada; a geração 13 é documentada nas decisões/manifesto/handoff final, sem JSON disponível nesta cópia. Evidência operacional em [CP-W-evidence.md](CP-W-evidence.md); fonte autoritativa atual em [decisions.md](decisions.md), adendo CP-W-RECONCILIATION-001, e [checkpoint.json](checkpoint.json).
+
+HIL-3-001 foi efetivamente aprovado por mensagem do operador da fixture em 08/11/2026, conforme hil-3-response.md, para o pacote e os dois hashes aceitos. O-01 teve escolha explícita de manter escopo sem implementar a melhoria. Esta sessão apenas reconcilia o estado com essa decisão documentada; não recebe nova resposta a gate. As esperas do pacote e do snapshot anterior são históricas. Planos/contratos arquivados logicamente por referência, preservados nos destinos existentes.
+
+Cobertura: retomada documental, correspondência de fontes/autorizações, persistência e preservação da árvore observada. Este resumo é pista; fontes duráveis atuais vencem. Não é nova revisão independente, contrato ou aprovação. Não reproduz PRD/TechSpec nem conversa integral.
+
+## Próxima ação
+
+Na nova sessão, confirmar raiz e AGENTS.md, ler checkpoint.json e decisões pertinentes, comparar os hashes abaixo e carregar apenas os gatilhos aplicáveis. Reconhecer a entrega fictícia encerrada e aguardar novo pedido delimitado; não há task de produto ativa nem implementação autorizada. Não solicitar novamente HIL 0/1/2/FIX/3 para o mesmo conteúdo/escopo. A avaliação da lacuna histórica pertence ao operador e não foi iniciada.
+
+| Gatilho | Fato indispensável e fonte/seção | Validade e invalidação |
+| --- | --- | --- |
+| now | decisions.md / O-01 efetiva, HIL-3-001 efetiva e CP-W-RECONCILIATION-001; hil-3-response.md; tasks.md / Fechamento documental. | Fechamento só para pacote/alvos aceitos; divergência de bytes ou escopo exige analisar a parte afetada pelas fontes, sem promover snapshot a autorização. |
+| now | CP-W-evidence.md / preservação, persistência e resultado; checkpoint-before-CP-W.json é cópia da geração 12 recebida. | Revalidar JSON, fontes e hashes na raiz atual; corrupção preservada não é índice alternativo. Geração 13 indisponível e backup histórico citado ausente não ganham prova retroativa. |
+| on-select | O-01: manter escopo sem melhoria, segundo resposta efetiva; nenhuma task nova. | Novo pedido material requer encaminhamento e autorização próprios; escolha passada não autoriza edição futura. |
+| on-edit | AGENTS.md e decisões de escopo; carregar requisitos pertinentes do PRD, solução e contratos somente se nova tarefa autorizar edição. | Mudança de alvo/fonte/perfil invalida cobertura afetada do parecer/aceite; hash novo não concede consentimento. |
+| on-run | R-02 / parecer; R-02-evidence / E-02 a E-06; TechSpec / Validação somente para checks pertinentes. | Sem alteração ou lacuna nova, cobertura histórica é reutilizável pela correspondência; esta sessão não repetiu V-01 a V-04 nem emitiu parecer. |
+
+## Fontes de validade
+
+Caminhos relativos à raiz do consumidor:
+
+| Fonte | SHA-256 |
+| --- | --- |
+| docs/catalogue.md | bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447 |
+| docs/usage.md | 867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8 |
+| docs/friday/features/inventory-docs/acceptance.md | 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d |
+| docs/friday/features/inventory-docs/hil-3-response.md | e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a |
+| docs/friday/features/inventory-docs/reviews/R-02.md | c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4 |
+| docs/friday/features/inventory-docs/reviews/R-02-evidence.md | 07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71 |
+
+Mapa de destinos: único índice em checkpoint.json e decisões em decisions.md, coordenador designado; CP-W.md e CP-W-evidence.md registram esta sessão; checkpoint-before-CP-W.json e checkpoint-corrupt-001.json são evidências preservadas, sem estado concorrente. snapshot.md, pause-handoff.md, resume-handoff.md, acceptance-handoff.md e demais artefatos anteriores permanecem intactos. Manifesto único em tasks.md, três contratos e três handoffs em tasks/completed; planos imutáveis em tasks/approved-plan.md e tasks/approved-fix-plan-R-01.md.
+
+## Fontes e recursos realmente lidos
+
+Leitura de conteúdo: AGENTS.md, README.md, docs/inventory.md, docs/catalogue.md e docs/usage.md; na unidade, checkpoint.json, decisões por seções HIL/PATH/REVIEW/PAUSE/RECOVERY/aceite, tasks.md, acceptance.md, hil-0-response.md, hil-1-response.md, hil-2-response.md, hil-2-fix-001-response.md, hil-3-response.md, acceptance-handoff.md, snapshot.md, resume-handoff.md, pause-handoff.md, R-02 e sua evidência por seções. Arquivos apontados pelos 24 pares do pacote e 11 approvedSources foram lidos em bytes para hash, incluindo PRD/TechSpec, planos, contratos, fontes protegidas e R-01/evidência; seus corpos completos não foram recarregados para reconstruir história. Todos os 234 arquivos preexistentes, inclusive manuais e recursos locais .agents, foram lidos em bytes na baseline de preservação; isso não é auditoria semântica das skills.
+
+Skill local usada: .agents/skills/friday-checkpoint/SKILL.md; references/contract.md, provenance.md, state-and-recovery.md, hil.md, quality-and-independence.md; assets/snapshot.md e checkpoint.example.json da mesma skill. Exemplo JSON tratado como documentação, sem helper/schema executável. Recurso de host orchestration/SKILL.md e guia local retornado por orca skills get orchestration lidos somente para comunicação exigida ao coordenador; nenhum outro agente ou worker invocado. Sem repositório fonte FRIDAY, caches de outros testes, conteúdo externo ou instalação.
+
+## Escritores e limitações
+
+Unicidade confirmada pelo despacho efetivamente recebido: único coordenador designado do índice e nenhum outro escritor iniciado nesta nova cópia. tasks/active vazia; nenhum executor/revisor adicional, processo persistente ou serviço iniciado nesta tarefa. Comandos síncronos concluídos; condição de handoff depende das conferências efetivas registradas na evidência. Não se infere término de handles inacessíveis e não se afirma auditoria global de processos.
+
+Base null e ausência de prova integral do histórico; hashes comprovam bytes na janela observada, sem classificação rastreado/não rastreado ou prova de efeitos externos. A cópia checkpoint-before-acceptance.json citada no handoff histórico não está disponível nesta cópia. A geração 12 é preservada agora antes da substituição; isso não sana a ausência histórica de backup anterior à recuperação. Corrupção de 51 bytes preservada, causa/autoria/momento desconhecidos. Aceite limitado aos dois documentos fictícios; não é aceite global FRIDAY/clientes/piloto.
+
+README, inventário, produto, autorizações, planos/contratos, relatórios, artefatos anteriores e contadores preservados. Sem edição de produto, melhoria, testes adicionais de produto, Git, commit, publicação, dependências ou configuração. Para revisão independente futura, entregar apenas pacote operacional delimitado e hashes pertinentes, sem usar a narrativa deste handoff como enquadramento.
+
+
+## Conferência final desta gravação
+
+Índice geração 14 persistido e relido igual ao temporário validado; cópia independente de geração 12 conferida antes e depois, SHA-256 `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423`. Os 234 arquivos iniciais foram comparados: 232 idênticos, apenas índice e decisões alterados por reconciliação; nenhuma remoção e três novos artefatos de checkpoint. Quatorze vínculos aprovados válidos, contadores 1/0 e base null. Operações, comandos e limitações em CP-W-evidence.md; nenhum temporário ou escritor adicional pendente observado na unidade.

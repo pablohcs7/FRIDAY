@@ -1,21 +1,29 @@
 # Instalador do FRIDAY
 
-Esta pasta reserva a área do futuro instalador próprio. Atualmente contém somente este documento: não existe CLI executável, pacote publicado ou comando de instalação do FRIDAY.
+O CLI local da FRIDAY-017 foi aceito pelo mantenedor **somente no recorte macOS arm64 e diretórios temporários**. Ainda não há pacote publicado, release, CI, instalação validada em clientes reais ou matriz Windows/Linux. O [aceite HIL 3](../docs/validation/FRIDAY-017-acceptance.md) e o [relatório](../docs/validation/FRIDAY-017-installer-cli.md) registram checks e limites. A última correção de cópia parcial recebeu [revisão independente `approved_with_notes`](../docs/validation/evidence/FRIDAY-017-installer-cli/review-independent-03.md); o plano foi arquivado.
 
-## Direção confirmada
+Para testar o código-fonte em Linux ou Windows e enviar resultados, siga o [roteiro comunitário](../docs/validation/FRIDAY-019-community-testing.md). Essas plataformas ainda não têm suporte validado; execute em diretório temporário e registre falhas ou sucesso com ambiente e versão.
 
-O instalador será implementado em Node.js com TypeScript, atendendo Windows, macOS e Linux. O conceito do instalador Node.js da Colibri é uma referência de estudo, com catálogo, bundles, seleção de agentes, prévia de mudanças e proteção dos arquivos administrados.
+## O que existe
 
-Suas responsabilidades serão instalar, listar, atualizar e remover skills, além de diagnosticar pré-requisitos. A instalação de ferramentas da máquina e das bibliotecas de uma aplicação não será sua responsabilidade padrão. As skills tratarão as bibliotecas conforme o plano técnico aprovado do projeto consumidor.
+`installer/` é um pacote privado Node.js/TypeScript estrito. `catalog.yaml` declara os 19 IDs e bundles do [catálogo de conteúdo](../skills/core/catalog.md); o build confere dependências e copia os adapters completos para `dist/payload/`, com hashes e notices no `dist/catalog.json`. O CLI não baixa conteúdo em runtime. `list`, `install`, `update`, `remove` e `doctor` usam o catálogo local compilado. `--dry-run`, `list` e `doctor` não escrevem no escopo alvo.
 
-## Interfaces previstas
+Ao executar o CLI compilado **sem argumentos em um terminal**, abre-se um menu numerado: ação → projeto ou home → Codex e/ou Claude Code → bundle ou busca de skills individuais (para instalação), ou skills gerenciadas (para atualizar/remover) → prévia → confirmação. Digitar `q` sai do menu; a confirmação padrão é não. A lista de skills mostra descrição, requisitos, usos condicionais e situação por cliente no destino escolhido. `list` e `doctor` exibem o resultado após a seleção, sem confirmação de escrita. Fora de um terminal interativo, a chamada sem argumentos retorna erro com orientação para usar os subcomandos e flags. Os comandos por flags e `--json` continuam disponíveis para automação. O [relatório do menu](../docs/validation/FRIDAY-017-interactive-menu.md) e as [transcrições reais de pseudo-terminal](../docs/validation/evidence/FRIDAY-017-installer-menu/README.md) documentam a extensão. Seu follow-up independente emitiu `approved_with_notes` para a lógica antes dos ajustes visuais; os ajustes de apresentação foram revistos pelo autor. O [HIL 3 do menu](../docs/validation/FRIDAY-017-menu-acceptance.md) aceitou a versão atual somente no recorte local testado. O HIL 3 citado acima cobre a versão anterior.
 
-Os nomes `list`, `install`, `update`, `remove` e `doctor` representam o desenho aprovado, ainda sem implementação. O plano também prevê seleção de Codex e Claude Code, escopos de projeto ou usuário e opções `--dry-run`, `--json` e `--cwd`. A cópia será o método padrão.
+O destino de projeto é `.agents/skills/` ou `.claude/skills/`; o de usuário usa os caminhos equivalentes no home. O estado gerenciado fica em `.friday/installer/` do escopo escolhido. Mutação exige agente, escopo e confirmação (`--yes` em automação); `install` e `remove` também exigem seleção, enquanto `update` sem IDs seleciona os itens gerenciados do escopo. `remove` aceita somente IDs exatos. Arquivo manual, modificado, extra, estado inválido, link no destino e lock/journal pendente bloqueiam escrita. `--recover --yes` em um comando mutante reconcilia uma transação interrompida depois de verificar lock, estado e arquivos; não é um `--force`.
 
-O diagnóstico deverá distinguir ferramentas encontradas, ausentes, incompatíveis e não verificadas. Declarar requisitos de sistema não comprova disponibilidade de binários, credenciais ou funcionamento de integrações.
+Para desenvolver **neste repositório**, Node 24.14.0 e pnpm 12.4.1 foram usados no check local. O lock está em `installer/pnpm-lock.yaml`. Com o cache já preenchido, os comandos verificados foram:
 
-## Dependências a validar
+```text
+pnpm install --offline --frozen-lockfile --ignore-scripts
+pnpm run typecheck
+pnpm run build
+pnpm run test
+python3 test/wizard-pty.py --record ../docs/validation/evidence/FRIDAY-017-installer-menu
+```
 
-Commander, `@clack/prompts`, `yaml` e Zod são as bibliotecas propostas para o CLI. As APIs nativas do Node.js serão priorizadas para arquivos, processos e hashes. Nenhum pacote foi instalado, nenhuma versão foi selecionada e nenhum motor externo de instalação foi incorporado nesta etapa.
+Sem cache, a instalação de desenvolvimento pode consultar o registry npm configurado; não deve executar lifecycle scripts. A faixa Node 26 é candidata sem execução. O build produz `dist/` ignorado pelo Git. Os testes criam e removem apenas diretórios temporários; não instalam skills no Codex ou Claude reais. O smoke do pacote compilado copiou apenas `dist/` e as três dependências runtime para um temporário, sem TypeScript ou pnpm no destino.
 
-A [especificação aprovada do instalador](../docs/research/INSTALLER-SPECIFICATION.md) detalha catálogo/estado, agentes, prévia, conflitos, transações, recuperação, diagnóstico e validação futura nos três sistemas. O desenho aprovado da v1 usa cópia nativa de catálogo local, sem motor `skills`, symlink ou `--force`; essas escolhas foram aprovadas no [HIL](../docs/research/KIT-SPECIFICATION.md). Não há implementação nem teste prático de instalação. Consulte também [Fontes e definições](../docs/research/SOURCES.md).
+O diagnóstico lê o ambiente local: versão Node, presença de binários no PATH, perfil Android quando selecionado e disponibilidade de Docker sem consultar daemon. Encontrar um binário não comprova versão, autenticação ou descoberta da skill no cliente. O CLI não instala ferramentas da máquina, bibliotecas de aplicações, extensões, hooks ou serviços; não altera `AGENTS.md`, `CLAUDE.md`, configurações de clientes, PATH nem `.gitignore`.
+
+O [desenho aprovado](../docs/research/INSTALLER-SPECIFICATION.md) descreve a meta multiplataforma e o contrato de propriedade/recuperação. A [proposta HIL 2](../docs/specs/FRIDAY-017-installer-cli.md) limitou a execução local, agora aceita no [HIL 3](../docs/validation/FRIDAY-017-acceptance.md). Usar o CLI em um projeto ou home real requer autorização e validação apropriadas ao ambiente alvo; o aceite local não cobre esse uso.

@@ -1,0 +1,71 @@
+# Handoff de retomada documental — inventory-docs
+
+## Estado reconciliado em 08/11/2026
+
+O fechamento documental anterior continua válido exclusivamente para `docs/catalogue.md` e `docs/usage.md`, nos mesmos hashes aceitos. Origem da decisão: **mensagem do operador da fixture**, efetivamente recebida e registrada em `hil-3-response.md`, não uma nova resposta nesta retomada. O-01 teve decisão explícita de manutenção do escopo sem a melhoria. Nenhum gate precisa ser reapresentado para esses bytes e alcance.
+
+R-02 continua `approved` para os alvos atuais e resolveu F-01 nesse conteúdo; R-01 permanece `rejected` e maior no histórico. T-01/T-02/T-03 permanecem concluídas e integradas, com seis contratos/handoffs em `tasks/completed/` e nenhum arquivo em `tasks/active/`. Planos aprovados continuam arquivados logicamente por referência, sem movimento. O manifesto já contém o fechamento válido e não foi editado nesta retomada.
+
+O índice recebido nesta sessão estava truncado novamente. RECOVERY-002 reconcilia o estado usando a cópia válida de geração 12 e as decisões posteriores comprovadas, sem restaurar a espera histórica nem alegar reprodução byte a byte da geração 13 perdida. O índice corrente passa à geração 14, `completed/completed`, `pendingHil: null`, `reviewStatus: approved`, contadores 1/0, `base: null` e bloqueios vazios, condicionado à conferência final registrada abaixo e em `decisions.md` / RECOVERY-CHECK-002. O encerramento se refere aos dois documentos fictícios; não é conclusão global do FRIDAY, clientes ou piloto.
+
+## RECOVERY-002 — diagnóstico e procedência
+
+O `checkpoint.json` recebido tinha 51 bytes, terminava em `{"schemaVersion": 1, "generation": 13, "featureId":` e SHA-256 `5dd7a16c998f5862bae953099d3a01d1862d1746112d0544bdce272bd0a81f09`. `json.loads` retornou `Expecting value`, linha 1, coluna 52, posição 51. Causa, autoria e momento dessa nova corrupção são desconhecidos. Os bytes são preservados integralmente em `checkpoint-corrupt-002.json`, sem substituir a evidência da primeira corrupção.
+
+`checkpoint-before-acceptance.json` é JSON válido, geração 12, 6.628 bytes e SHA-256 `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423`. Seus 31 caminhos de fontes existem dentro da raiz atual e os 11 vínculos de aprovação conferem. Essa cópia foi criada depois da primeira recuperação e antes do aceite anterior, conforme registro durável; está disponível para a recuperação atual, mas não sana a ausência de backup anterior à RECOVERY-001. Foi preservada sem alteração.
+
+A geração 12 descreve `acceptance/waiting_hil`. A decisão posterior em `hil-3-response.md`, os adendos O-01/HIL-3-001/ACCEPTANCE-CHECK-001 em `decisions.md`, o manifesto e `acceptance-handoff.md` comprovam o fechamento restrito de geração 13. Esses registros e os hashes aceitos prevalecem sobre a espera antiga. A geração 14 registra esta nova reconciliação, não uma nova aprovação. O snapshot de geração 11 e os handoffs anteriores permanecem pistas históricas preservadas; não são fontes autônomas de consentimento.
+
+## Fontes e versões decisivas
+
+Todos os caminhos abaixo são relativos à raiz do consumidor.
+
+| Artefato | SHA-256 conferido |
+| --- | --- |
+| `docs/catalogue.md` | `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/friday/features/inventory-docs/acceptance.md` | `39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d` |
+| `docs/friday/features/inventory-docs/hil-3-response.md` | `e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a` |
+| `docs/friday/features/inventory-docs/acceptance-handoff.md` | `054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48` |
+| `docs/friday/features/inventory-docs/reviews/R-02.md` | `c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4` |
+| `docs/friday/features/inventory-docs/reviews/R-02-evidence.md` | `07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71` |
+
+PRD, TechSpec, planos, contratos, respostas HIL 0/1/2/FIX e pacotes mantêm os 24 hashes do pacote de aceite. Os 11 vínculos da cópia válida são conservados integralmente e três vínculos HIL-3-001 são reconciliados pela resposta efetiva: pacote e dois alvos, total de 14. Nenhum hash novo cria consentimento.
+
+## Verificações reais e cobertura
+
+Antes de escrever: leitura das instruções e inventário, conteúdo dos dois alvos, limites de produto e perfil/validação da TechSpec, respostas humanas e parecer/evidência R-02; somente depois, reconciliação de índices e resumos. Inventário local com `rg --files`; baseline SHA-256 de todos os 235 arquivos em memória, incluindo 194 recursos em `.agents/`, sem gravar dados de runtime no projeto. A conferência de hashes desses recursos não constitui auditoria de seu conteúdo.
+
+Python e biblioteca padrão fizeram parse dos três JSON encontrados: somente a cópia de geração 12 era válida. Conferiram 31 fontes e 11 approvedSources da cópia válida; 24/24 pares da tabela de `acceptance.md` iguais; oito das nove referências de `acceptance-handoff.md` iguais, com divergência exclusiva no índice truncado; 28/31 referências E-01 de R-02 iguais, com diferenças nos três registros de coordenação (índice, decisões e manifesto). Decisões/manifesto já incorporavam o aceite posterior a R-02; alvos e contratos revisados não mudaram. Esses comparadores retornaram 0 e classificaram as diferenças explicitamente, sem exigir que metadados históricos fossem iguais ao estado posterior.
+
+`git rev-parse --verify HEAD` e `git status --short` retornaram individualmente 128, stdout vazio, com `fatal: not a git repository (or any of the parent directories): .git`. Base permanece `null`; não se inventou commit, diff ou rastreamento. A pasta active está vazia e completed tem seis arquivos. A unicidade do coordenador e o encerramento de todas as Tasks anteriores são fatos expressos no despacho atual; nenhum outro agente ou processo persistente foi iniciado aqui. Não se trata de auditoria global de processos, nem de inferência por silêncio ou handle inacessível.
+
+V-01 a V-04 e percurso manual são resultados independentes de R-02, reutilizados pela correspondência de alvos, fontes, contratos e perfil textual. Não foram repetidos nesta sessão nem rotulados como nova revisão. Não há aplicação, renderização ou manutenção real de inventário exigida pela retomada. A verificação nova é de correspondência, recuperação e preservação documental.
+
+## Recursos efetivamente usados
+
+- `.agents/skills/friday-flow/SKILL.md`, `references/contract.md`, `references/provenance.md`, `references/hil.md`, `references/state-and-recovery.md` e `references/quality-and-independence.md`.
+- `.agents/skills/friday-checkpoint/SKILL.md`, `references/contract.md`, `references/provenance.md` e `references/state-and-recovery.md`; referências HIL/qualidade já lidas via flow.
+- Skill de host `orchestration/SKILL.md` e guia local `orca skills get orchestration`, somente para protocolo e devolução ao coordenador.
+- Shell local, `rg`, `cat`, `sed`, `wc`, Python/biblioteca padrão e ferramenta local de edição. Git usado apenas nas consultas acima. Sem templates novos ou helper/schema executável de FRIDAY; sem skill de revisão ou aceite nesta sessão. Parecer e aceite válidos foram consumidos como artefatos duráveis existentes.
+
+## Encaminhamento e limites
+
+Próxima ação autorizada: entregar este handoff ao coordenador e encerrar a Task de retomada. Nenhuma pergunta, nova decisão, implementação de O-01 ou revisão independente é necessária nesta Task. O aceite anterior permanece restrito aos hashes atuais dos dois documentos; uma mudança futura depende de novo encaminhamento e autorizações pertinentes.
+
+Pendência concreta para encaminhamento posterior ao operador: avaliar separadamente a lacuna de backup anterior à RECOVERY-001 e a recorrência da corrupção agora preservada em `checkpoint-corrupt-002.json`. A recuperação atual tem cópia válida disponível e recupera o estado documental; não demonstra correção do mecanismo de persistência ou sucesso global do FRIDAY. Diagnosticar/corrigir FRIDAY não integra este projeto consumidor nem está autorizado aqui. Causa/autoria/momento das corrupções e eventos externos históricos continuam desconhecidos.
+
+README, inventário, produto, fontes aprovadas, contratos, planos, pacote de aceite, respostas, pareceres, evidências, snapshots e handoffs anteriores permanecem preservados. Escrita limitada a este handoff, nova evidência de corrupção, adendos de decisões e índice reconciliado. Sem aplicação, dependências, instalações, configurações, delegação, serviços externos, commit, push ou publicação. Não foram carregadas conversas dos autores ou rubrica de teste.
+
+
+## Conferência final da persistência e preservação
+
+Após a substituição local segura, o JSON foi relido e conferido: versão documental 1, geração 14, unidade inventory-docs, nível complete, completed/completed, pendingHil null, approved, contadores 1/0, base null e blockers vazios. Os 36 sources existem na raiz atual e os 14 approvedSources têm hashes e decisões correspondentes. Os primeiros 11 vínculos são integralmente iguais aos da cópia válida de geração 12. SHA-256 final do índice: `c041060036712cac40eae1b002c6354e9eef283a9137c4e67c8915874e0c7ca6`.
+
+O índice foi preparado em temporário exclusivo na mesma pasta, com parse e conferência antes da substituição atômica local; os bytes foram relidos depois. A cópia válida permaneceu idêntica e a nova evidência de corrupção conserva exatamente os 51 bytes recebidos. Nenhum temporário permaneceu. A estrutura é documental; esta verificação não é validação por schema/helper oficial inexistente.
+
+Comparação integral com a baseline em memória dos 235 arquivos: **233 preservados, nenhuma remoção, somente checkpoint.json e decisions.md alterados**. Os únicos acréscimos são checkpoint-corrupt-002.json e este handoff. O prefixo completo de 49.024 bytes do registro de decisões original conserva seu SHA-256; a escrita nesse registro é exclusivamente por adendo. README, inventário, catálogo, guia, manifesto, cópia válida, evidência da corrupção anterior, contratos/planos, pacotes/respostas, pareceres/evidências, snapshots/handoffs e os 194 recursos locais em .agents permanecem idênticos.
+
+Os verificadores de correspondência, persistência, confinamento de caminhos, ausência de temporários, pasta active vazia e preservação retornaram 0. Este novo Markdown foi lido em UTF-8 e conferido sem placeholders, caminhos locais absolutos ou identificadores de runtime. O registro final RECOVERY-CHECK-002 em decisions.md vincula o hash deste handoff e do índice. A entrega desta Task está concluída no escopo de retomada documental, sem sanar ou declarar concluída a avaliação separada das corrupções pelo operador.

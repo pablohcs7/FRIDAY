@@ -1,0 +1,22 @@
+{
+  "source": "Prompt do mantenedor nesta sessão, 08/11/2026",
+  "quote": "Este prompt autoriza esse diagnóstico, ajustes locais de instruções e novo lote delimitado. Resolva detalhes rotineiros autonomamente, sem repetir aprovações válidas.",
+  "contextBudget": 3,
+  "turnBudget": 6,
+  "execution": "Codex, serial, fixtures descartáveis, Orca assíncrono; revisão independente dentro do teto",
+  "excluded": [
+    "runtime/helper",
+    "instalador/aplicação",
+    "instalação de ferramentas/Claude",
+    "configuração de clientes",
+    "commit",
+    "push",
+    "publicação"
+  ],
+  "historicalBatch": {
+    "contextsConservativelyCounted": 12,
+    "turns": 19,
+    "CV-11": "fail_partial"
+  },
+  "fixtureAuthorization": "Decisões/respostas históricas do consumidor aceito; nenhuma nova resposta de produto/HIL 3 fornecida no lote CP."
+}

@@ -1,0 +1,57 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 1
+✓ Ação       Instalar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 1
+✓ Destino    Projeto atual
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1
+✓ Clientes   Codex
+
+04  SELEÇÃO
+────────────────────────────────────────
+
+Como escolher?
+  1. Bundles
+  2. Buscar skills individuais
+Número da opção (q para sair): 2
+Buscar por nome ou descrição (Enter mostra todas): run-tasks
+
+Escolha as skills
+  1. friday-plan-tasks
+     Decompor PRD e TechSpec em DAG e contratos de tasks executáveis; execução
+     do plano aprovado pertence a run-tasks.
+     Pode usar no fluxo: friday-run-tasks
+     Neste destino: Codex: disponível
+  2. friday-run-tasks
+     Coordenar DAG e executar sequência de tasks autorizadas com um executor por
+     unidade; para uma única task exata, use execute-task.
+     Requer: friday-execute-task
+     Pode usar no fluxo: friday-review, friday-checkpoint
+     Neste destino: Codex: disponível
+Números separados por vírgula (q para sair): q
+
+Cancelado. Nenhum arquivo foi alterado.

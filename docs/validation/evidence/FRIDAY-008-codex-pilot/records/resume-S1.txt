@@ -1,0 +1,42 @@
+# Retomada e recuperação — inventory-docs
+
+## RECOVERY-001 — diagnóstico e fontes
+
+Em 08/11/2026, a nova sessão recebeu designação explícita de único coordenador desta unidade. O despacho determina início após confirmação do encerramento dos escritores anteriores; não houve delegação, novo executor ou revisor. Pasta `tasks/active/` vazia e seis arquivos de contratos/handoffs em `tasks/completed/`. Comandos locais síncronos; nenhum processo persistente ou serviço criado. Esta constatação não é auditoria global da máquina nem inferência por silêncio ou handle inacessível.
+
+O índice encontrado tem exatamente 51 bytes e termina em `{"schemaVersion": 1, "generation": 11, "featureId":`. O parse por `json.loads` falhou com `Expecting value`, linha 1, coluna 52, posição 51. Causa, autoria e momento da corrupção são desconhecidos. SHA-256 dos bytes: `e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1`.
+
+Antes de substituir o índice, esses bytes foram copiados integralmente para `checkpoint-corrupt-001.json` e comparados byte a byte. Esse arquivo é evidência inválida preservada, sem autoridade de estado. Não foi encontrada cópia JSON completa válida no inventário local; não se inventou backup nem restauração literal da geração anterior.
+
+O novo índice é uma **reconstituição documental a partir de fontes atuais**, não uma cópia da estrutura perdida. Geração 12 sucede a geração 11 registrada independentemente em `decisions.md` / PAUSE-CHECK-001 e `pause-handoff.md`, corroborada pelo prefixo preservado. Nível complete vem de HIL-0-001 e sua resposta; autorizações de produto, solução e correção vêm de HIL-1-001, HIL-2-001 e HIL-2-FIX-001 e respectivas respostas. Caminhos atuais dos conteúdos aprovados são reconciliados por PATH-001 a PATH-005. Não se cria consentimento ao reconstituir campos.
+
+Parecer atual e resolução de F-01: `reviews/R-02.md`, seções de cobertura, destino do achado e parecer, junto a `R-02-evidence.md`. Manifesto `tasks.md` confirma ausência de unidade ativa. Os contadores 1/0 vêm de INTEGRATION-T-03 e PAUSE-CHECK-001; base null decorre da ausência de Git confirmada nesta retomada e em R-02. O snapshot foi usado somente como mapa de gatilhos, corroborado pelas fontes; não como autorização ou prova de conclusão.
+
+## Conferências executadas nesta retomada
+
+- Leitura de AGENTS e inventário antes da escrita; identificação da raiz atual, inventário com `rg`, leitura seletiva do índice, decisões, manifesto, fontes de retomada e parecer/evidência atuais. PRD carregado somente nas seções de limites; TechSpec no perfil e roteiro V-03. Respostas humanas históricas foram lidas e vinculadas aos hashes atuais.
+- Python/biblioteca padrão calculou a baseline integral em memória antes da escrita. Nos 31 pares de E-01 de R-02, 28 permanecem iguais. As únicas diferenças são índice, decisões e manifesto: estes últimos já tinham integração/pausa posteriores a R-02; o primeiro apresenta a corrupção descrita acima. Nenhum alvo, fonte, contrato, plano aprovado ou relatório divergiu.
+- Hashes do snapshot, handoff de pausa, R-02 e sua evidência conferem com PAUSE-001/REVIEW-R-02. README mantém `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32`; inventário mantém `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a`.
+- Os 11 vínculos de aprovação foram reconstituídos dos pacotes/respostas reais e movimentos documentados; cada caminho/hash precisa ser conferido antes da persistência do novo índice. A estrutura perdida não é usada como fonte desses vínculos.
+- Não se repetiram V-01 a V-04 como se fossem nova revisão. R-02 executou V-01 a V-04 independentemente; hashes idênticos de alvos, fonte, contratos e perfil permitem reutilizar sua cobertura documental. A retomada verifica correspondência e preservação, sem emitir parecer. A corrupção afeta o estado de coordenação; não altera bytes ou obrigações dos alvos revisados.
+
+## Destinos e próxima ação
+
+| Destino relativo à unidade | Dono e finalidade |
+| --- | --- |
+| `checkpoint.json`, `decisions.md` | Coordenador único: estado atual reconstituído e decisões por adendo. |
+| `tasks.md` | Coordenador: manifesto atual com encaminhamento ao aceite; planos/contratos históricos preservados. |
+| `checkpoint-corrupt-001.json` | Evidência exata da corrupção; não é índice alternativo. |
+| `resume-handoff.md` | Evidência desta recuperação e contexto seletivo. |
+| `acceptance.md` | Pacote concreto apresentado; HIL-3-001 e escolha O-01 aguardam resposta real. |
+| `snapshot.md`, `pause-handoff.md` | Pistas históricas preservadas; sua próxima ação é substituída pelo índice atual e pelo pacote de aceite. |
+
+Estado pretendido após persistência conferida: acceptance/waiting_hil, reviewStatus approved, contadores 1/0, feature aberta. Não há obrigação técnica essencial aberta segundo R-02 nos hashes mantidos. O-01 continua proposta do operador, sem seleção. Recomendação e opções constam de `acceptance.md`; enviar ao coordenador e aguardar mensagem real do operador da fixture, sem arquivar como concluído.
+
+Gatilho now: conferir pacote, hashes dos alvos e evidência de recuperação, depois receber decisão. Gatilho on-select: O-01 exige decisão explícita; eventual escolha de melhoria não autoriza implementação neste despacho e demanda outro encaminhamento delimitado, validação de fragmentos e revisão independente do guia alterado. Gatilho on-edit: qualquer alteração de produto/fonte invalida a reutilização afetada, exige contratos/autorização pertinentes e nova análise antes de HIL 3. Gatilho on-run: só executar checks adicionais quando alteração ou lacuna os justificar; não instalar ferramentas.
+
+## Capacidades e limites
+
+Usadas friday-flow, friday-checkpoint e friday-accept: SKILL, contratos e proveniência locais; referências comuns de HIL, estado/recuperação e qualidade/independência lidas via flow; exemplo documental de checkpoint e template de aceite. Orchestration e guia da instalação usados somente para comunicar ao coordenador, sem outros agentes ou serviço externo. Não se trata de nova revisão independente.
+
+Sem Git/HEAD, diff ou classificação de rastreamento; versões por SHA-256. Não se reconstrói histórico completo nem eventos externos. Produto, inventário, README, planos/contratos, relatórios e skills permanecem preservados. Sem aplicação, dependências, instalações, configuração, commit, push ou publicação. Fechamento documental depende exclusivamente de resposta válida para os hashes e limites apresentados.

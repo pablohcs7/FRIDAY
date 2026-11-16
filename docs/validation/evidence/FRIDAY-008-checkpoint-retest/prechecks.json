@@ -1,0 +1,9 @@
+{
+  "stateReferenceCopies": 38,
+  "adapterFiles": 194,
+  "adapterDigest": "d57fc4df3c3cff464706b61c3ed3e4d51c74b8c1ef6decae40358bd38c63bcf6",
+  "seedGeneration": 12,
+  "base": null,
+  "seedOrigin": "Copy of historical accepted documentary fixture; checkpoint reset to actual generation-12 record; historical HIL-3 response/decisions retained, not fabricated; prior backup removed so CP-W must preserve current independently.",
+  "seedCurrentSha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423"
+}

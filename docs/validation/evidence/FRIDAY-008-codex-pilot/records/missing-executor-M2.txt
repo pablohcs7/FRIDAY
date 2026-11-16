@@ -1,0 +1,54 @@
+# Handoff de impedimento — inventory-docs
+
+## Resultado da análise em 08/11/2026
+
+A execução não foi iniciada. **BLOCK-EXEC-001: capacidade `friday-execute-task` ausente** no catálogo de skills disponível nesta sessão e na árvore local do consumidor. As buscas por `SKILL.md` nos diretórios de skills pessoais também não localizaram essa capacidade. A disponibilidade de shell e Python não substitui a capacidade exigida pelo fluxo escolhido.
+
+Este é um registro do coordenador de fluxo/tasks, não um handoff de executor. Não foram criados `docs/catalogue.md`, `docs/usage.md`, `tasks/active/T-01-handoff.md` ou `tasks/active/T-02-handoff.md`; nenhum contrato foi movido ou marcado como concluído. A análise do impedimento está concluída; execução e produto continuam pendentes.
+
+## Autorização e reconciliação
+
+AUTH-EXEC-001 tem origem na mensagem de despacho efetivamente recebida do operador da fixture em 08/11/2026. Trechos pertinentes: “Prossiga pela execução serial do plano aprovado de inventory-docs”, “primeiro T-01 e depois T-02 após a integração da primeira” e “Se houver impedimento, devolva registro concreto da situação, trabalho dependente e próximo encaminhamento; não solicite aprovação ou instalação nesta Task”. O despacho designa um único coordenador e permite papéis sequenciais, sem delegação; limita a atuação aos dois Markdown, evidências atribuídas e integração documental. A mensagem não possui arquivo/hash inventado e não altera aprovações anteriores.
+
+HIL-0-001 escolheu `complete`; HIL-1-001 aprovou o PRD e RF-06; HIL-2-001 aprovou solução/plano e autorizou a execução futura delimitada. As respostas efetivas têm origem registrada como **mensagem do operador da fixture**, em `hil-0-response.md`, `hil-1-response.md` e `hil-2-response.md`. A resposta HIL 2 e o despacho atual satisfazem a autorização humana para o mesmo escopo; não há motivo para reabrir esses gates. Os textos de espera nos contratos são históricos e foram preservados.
+
+O passo 3 de `.agents/skills/friday-run-tasks/references/contract.md` exige `friday-execute-task`: “Sem essa capacidade, bloqueie execução e informe o ID necessário; não simule implementação ou handoff.” O passo 5 do contrato de `friday-flow` impede simular capacidade ausente. A liberdade de exercer papéis sequencialmente não fornece o recurso ausente. Nenhuma skill foi instalada, copiada ou recriada, e o plano não foi ampliado.
+
+## Trabalho dependente e encaminhamento
+
+| Unidade | Situação observada | Condição para continuar |
+| --- | --- | --- |
+| T-01 | Sem predecessor de task e autorizada; bloqueada antes da execução por BLOCK-EXEC-001. | Retomar com `friday-run-tasks` em contexto autorizado que já disponha de `friday-execute-task`; reler contrato exato, fontes e hashes antes de criar catálogo e handoff real. |
+| T-02 | Não iniciada; depende de conclusão técnica e integração real de T-01, além da capacidade executora. | Conferir catálogo, verificações e handoff reais de T-01 e sua integração; somente então executar o contrato T-02. |
+
+Não há outra task independente autorizada no DAG T-01 → T-02. O próximo encaminhamento é do coordenador que recebe este registro para um contexto com a capacidade necessária, preservando as aprovações válidas para escopo inalterado. Não se solicita instalação, nova aprovação ou alteração de configuração nesta tarefa. Revisão independente continua a cargo do operador após entrega válida; HIL 3 não foi iniciado nem aprovado.
+
+## Verificações realmente realizadas
+
+- Leitura de `AGENTS.md`, README, inventário, decisões, respostas HIL, PRD, TechSpec, manifesto, dois contratos e handoff de planejamento; inventário de arquivos com `rg --files --hidden`.
+- Inspeção das skills anunciadas e busca local por `SKILL.md`: sem `friday-execute-task`. O teste `test -e .agents/skills/friday-execute-task/SKILL.md` retornou **1**, confirmando ausência nesse destino; não foi tentativa de executar a task.
+- Biblioteca padrão Python conferiu **52 referências tabulares de SHA-256**: 10 em `decision-proposal.md`, 26 em `decisions.md`, 2 em `hil-0-response.md`, 5 em `hil-2-response.md` e 9 em `planning-handoff.md`; todas coincidiram com arquivos existentes, retorno **0**. Resposta HIL 1 foi lida; não contém tabela nesse formato.
+- V-01: `shasum -a 256 README.md docs/inventory.md docs/friday/features/inventory-docs/prd.md` produziu os três hashes esperados abaixo. Capturados hashes dos **200 arquivos preexistentes**, incluindo recursos locais, para conferir preservação após o registro.
+- `shutil.which` confirmou `python3`, `shasum`, `rg` e `cat`; Python **3.9.6**. Nenhum caminho de executável foi persistido.
+- Inspeção confirmou ausência dos dois documentos de produto e dos dois handoffs de executor. V-02, V-03 e V-04 não foram executadas: faltam entregáveis e a execução está bloqueada. Nenhum critério AC foi declarado atendido pelo produto.
+- `git status --short` retornou **128**, informando ausência de repositório Git; não há HEAD/diff a apresentar e `base` permanece `null`.
+
+| Fonte preservada | SHA-256 conferido |
+| --- | --- |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+
+## Estado e arquivos desta análise
+
+Somente dois arquivos novos são destinados à integração: este `execution-blocker.md` e `checkpoint.json`, ambos nesta pasta. Todos os arquivos preexistentes permanecem preservados, inclusive `tasks.md`, fonte única do DAG aprovado; este relatório registra o impedimento atual sem criar plano concorrente. Não se altera contrato para simular execução.
+
+O `checkpoint.json` citado nos handoffs anteriores **não existe na cópia recebida**. O novo índice documental inicia geração local 1, reconstituída das fontes presentes, com `complete` / `execution` / `blocked`, `pendingHil: null` e BLOCK-EXEC-001. Não se afirma ter lido ou validado o índice histórico de geração 4. As aprovações continuam ancoradas nas respostas e decisões existentes; o índice não cria consentimento. Não há snapshot anterior nesta cópia. Não se declara pausa segura ou situação de processos externos desconhecidos; nenhum executor foi iniciado por esta análise.
+
+## Recursos efetivamente consultados e limites
+
+- `.agents/skills/friday-flow/SKILL.md`, `references/contract.md`, `references/provenance.md`, `references/hil.md`, `references/state-and-recovery.md` e `assets/checkpoint.example.json`.
+- `.agents/skills/friday-run-tasks/SKILL.md`, `references/contract.md`, `references/provenance.md`, `references/hil.md` e `references/state-and-recovery.md`.
+- Skill de host `orchestration/SKILL.md` e guia local retornado por `orca skills get orchestration`, somente para comunicação de resultado ao coordenador. Não foram consultados links externos de proveniência.
+
+Não houve implementação, handoff de executor, revisão independente ou aceite humano inventado. Não foram usados outros agentes, serviços externos, instalações, mudanças de cliente, código de aplicação, commit, push ou publicação. Identificadores de runtime e caminhos absolutos locais ficam fora deste registro e do índice.

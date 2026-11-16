@@ -1,0 +1,4 @@
+$ tsc --noEmit
+next-env.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './.next/types/routes.d.ts'.
+next-env.d.ts(4,8): error TS2882: Cannot find module or type declarations for side-effect import of './.next/types/root-params.d.ts'.
+[ELIFECYCLE] Command failed with exit code 2.

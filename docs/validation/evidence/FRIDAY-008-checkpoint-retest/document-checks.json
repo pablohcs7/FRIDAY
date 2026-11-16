@@ -1,0 +1,38 @@
+{
+  "ownedFilesCheckedAtThisStage": 113,
+  "markdownLocalLinksAndAnchors": 571,
+  "jsonFilesAtThisStage": 18,
+  "whitespace": "No diagnostics; no-index return 1 means file differs; additional byte checks passed.",
+  "noFinalNewlineLiteralEvidence": [
+    "docs/validation/evidence/FRIDAY-008-checkpoint-retest/checkpoint-corrupt-CP-input.txt",
+    "docs/validation/evidence/FRIDAY-008-checkpoint-retest/checkpoint-corrupt-CP-preserved.txt"
+  ],
+  "blankAtEof": [],
+  "editorialFilesUnchanged": {
+    "README.md": "fe87d3b5643bbf113450d3217792a47c7a73e701c10a45014d6ab70e77a16a4a",
+    "docs/assets/readme/hero.svg": "8b5ca72d07477fbd5ab88b0b939a9ab8f8a5a68fd3ff88baae7c8f346aa8f51d",
+    "docs/assets/readme/README.md": "0014971bb649fff411a2a22b5e10cebd10e24d70abbbf9cc666ffa035d08a6bb",
+    "docs/assets/readme/workflow.svg": "fb894611906d5d6ec8ba3f92ce56144af8a2a6ff4977d5a1f9415990e3bbc94c",
+    "docs/plans/completed/FRIDAY-009-readme-scenarios.md": "654b213fe66981e40eb5114340319cf1447a646acd5b9e0495fa5701dcd629e7",
+    "docs/plans/completed/FRIDAY-010-readme-workflow-language.md": "a6ec84baff0463d1c77cbb14fc0e695e91a7ccc0982ca7502a8722786d0c3d06"
+  },
+  "historicalEvidenceFilesUnchanged": 35,
+  "concurrentEditorialTask": "FRIDAY-011 active plan moved to completed externally; editorial publication commits observed from Git and durable records. This task performed no Git mutation.",
+  "independentReviewRootInputsPreserved": 887,
+  "independentScopedInputs": 692,
+  "centralProvenance": "Full append reviewed by coordinator; independent reviewer covered only patch hunk.",
+  "finalOwnedFilesIncludingManifest": 119,
+  "finalMarkdownLocalLinksAndAnchors": 610,
+  "finalEvidenceJsonFilesIncludingManifest": 22,
+  "finalSourceFiles": 428,
+  "finalSourceDigest": "55962803b7e0014c8e13522d5bb6a48a7c84cc55e201d3174dc819cf9f6e64b0",
+  "sourceDigestMethod": "UTF-8 sorted repository-relative path + NUL + file SHA-256 + LF, hashed with SHA-256",
+  "preservedSourceEntrypointsContractsNoticesInstaller": "unchanged against session baseline, except intended state-reference/provenance changes",
+  "finalLinkCheckNote": "Pre-manifest check detected missing manifest; final existence is asserted after writing the actual inventory below.",
+  "literalPatchWhitespaceException": {
+    "path": "instruction-changes.txt",
+    "reason": "Exact unified patch supplied to reviewer; empty context lines contain the mandatory single-space context marker. All trailing-space lines were verified to be exactly one space.",
+    "lines": 117,
+    "check": "git -c core.whitespace=-blank-at-eol diff --no-index --check /dev/null <patch>; other whitespace rules retained; no diagnostics"
+  }
+}

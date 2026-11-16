@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mongo:8.0.34-noble@sha256:3c64937121b9437095921c4bb2569911084c05f7b88e4a263d62a8959d2b2399
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: friday014_root
+      MONGO_INITDB_ROOT_PASSWORD: friday014_root
+      MONGO_INITDB_DATABASE: friday014
+    ports:
+      - "127.0.0.1:35414:27017"
+    volumes:
+      - mongo-data:/data/db
+      - ./database/init-app-user.js:/docker-entrypoint-initdb.d/10-app-user.js:ro
+    restart: "no"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--username",
+          "friday014_root",
+          "--password",
+          "friday014_root",
+          "--authenticationDatabase",
+          "admin",
+          "--eval",
+          "db.adminCommand('ping').ok",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  mongo-data:

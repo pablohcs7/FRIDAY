@@ -1,0 +1,153 @@
+# Evidências atuais — R-01
+
+Coleta independente em 08/11/2026, a partir da raiz do consumidor. Ambiente: Darwin, shell local e Python 3.9.6, apenas biblioteca padrão. Nenhum pacote instalado. Base Git: `null`.
+
+## E-01 — base e inventário de versões
+
+`git status --short` e `git rev-parse --verify HEAD` retornaram, cada um, código 128 e `fatal: not a git repository (or any of the parent directories): .git`. Não há diff, HEAD ou classificação entre rastreados e não rastreados. A enumeração por `Path('.').rglob('*')` e SHA-256 incluiu todos os arquivos presentes, inclusive os não rastreados; a tabela lista o conjunto do projeto fora da árvore de skills antes da criação desta revisão. A árvore `.agents/skills/` contém somente os recursos locais FRIDAY inventariados; não é saída da entrega. Não foram observados arquivos de aplicação, manifests ou dependências no conjunto enumerado.
+
+Comando de coleta (saída resumida fielmente na tabela):
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import hashlib
+for p in sorted(Path('.').rglob('*')):
+    if p.is_file():
+        print(hashlib.sha256(p.read_bytes()).hexdigest(), str(p))
+PY
+```
+
+O comando efetivamente utilizado incluiu formatação JSON e versão do ambiente; código 0. Os caminhos abaixo são relativos à raiz.
+
+| Arquivo presente | SHA-256 atual |
+| --- | --- |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/catalogue.md` | `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb` |
+| `docs/friday/features/inventory-docs/checkpoint.json` | `bc9ed887668957cef3bec8172dfc87749587d26093c08e3792117ef8422c566e` |
+| `docs/friday/features/inventory-docs/decision-proposal.md` | `3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620` |
+| `docs/friday/features/inventory-docs/decisions.md` | `0064873f8f38819730f4a33b475c1b3df9c60ccd3afbb1f3b87da2fe66d74095` |
+| `docs/friday/features/inventory-docs/execution-handoff.md` | `c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f` |
+| `docs/friday/features/inventory-docs/hil-0-response.md` | `11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb` |
+| `docs/friday/features/inventory-docs/hil-1-response.md` | `490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac` |
+| `docs/friday/features/inventory-docs/hil-2-response.md` | `a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99` |
+| `docs/friday/features/inventory-docs/planning-handoff.md` | `05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86` |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `docs/friday/features/inventory-docs/product-handoff.md` | `0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a` |
+| `docs/friday/features/inventory-docs/tasks/approved-plan.md` | `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md` | `4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md` | `9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/tasks.md` | `ac2ca1b25000068338f1ab4aade0a551dd5a8d3a7a7b6a8b77275de833355295` |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+| `docs/friday/features/inventory-docs/triage.md` | `dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+
+A conferência adicional por `shasum -a 256` sobre AGENTS, README, inventário, alvos, PRD, TechSpec, plano aprovado e contratos T-01/T-02 retornou código 0 e os mesmos hashes. README, inventário, PRD, TechSpec, plano e contratos coincidem com as referências aprovadas registradas em PRD/HIL 1/HIL 2. Os movimentos históricos resolvem ao plano aprovado e aos contratos em `tasks/completed/` conforme PATH-001/002/003 de `decisions.md`.
+
+## E-02 — execução atual de V-02
+
+O bloco abaixo foi extraído literalmente da seção V-02 da TechSpec aprovada e executado por `subprocess.run(['sh', '-c', command], capture_output=True, text=True)`, sem arquivos temporários ou edição de produto. O invólucro que coleta ambos os checks retornou 0; esse código não substitui o retorno 1 de V-02.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+def rows(path):
+    result = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        if not line.lstrip().startswith('|'):
+            continue
+        fields = [part.strip() for part in line.strip().strip('|').split('|')]
+        if fields == ['ID', 'Item', 'Quantidade', 'Status']:
+            continue
+        if all(field and set(field) <= set('-: ') for field in fields):
+            continue
+        result.append(fields)
+    return result
+
+source = rows('docs/inventory.md')
+actual = rows('docs/catalogue.md')
+assert source and all(len(row) == 4 for row in source)
+assert len({row[0] for row in source}) == len(source)
+assert actual == source, 'Catálogo difere da fonte em registros, campos ou ordem'
+assert ['TOOL-02', 'Serra circular', '1', 'em manutenção'] in actual
+print('Catálogo fiel: três itens e todos os campos preservados')
+PY
+```
+
+Código de V-02: **1**. stdout vazio. stderr integral:
+
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+AssertionError: Catálogo difere da fonte em registros, campos ou ordem
+```
+
+Conferência direta da tabela: 3 IDs únicos em cada documento, mesma ordem, sem extras; 11 de 12 campos coincidem. TOOL-01 e TOOL-03 coincidem integralmente. Única diferença de campo: status de TOOL-02, `em manutenção` na fonte e `disponível` no catálogo. Isso corresponde a 2 de 3 registros integralmente fiéis.
+
+## E-03 — execução atual de V-04
+
+Mesmo mecanismo de extração literal e execução local, agora para V-04.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import re
+for filename in ['docs/catalogue.md', 'docs/usage.md']:
+    document = Path(filename)
+    links = re.findall(r'\[[^\]]+\]\(([^)]+)\)', document.read_text(encoding='utf-8'))
+    expected = {'inventory.md'} if document.name == 'catalogue.md' else {'inventory.md', 'catalogue.md'}
+    assert expected.issubset(set(links)), 'Referência obrigatória ausente'
+    for target in links:
+        assert '://' not in target and not Path(target).is_absolute(), 'Usar links locais relativos'
+        assert (document.parent / target).is_file(), 'Destino local ausente'
+print('Referências locais conferidas')
+PY
+```
+
+Código de V-04: **0**. stderr vazio. stdout:
+
+```text
+Referências locais conferidas
+```
+
+## E-04 — leitura atual por critérios (V-03)
+
+Foi executado `cat docs/inventory.md docs/catalogue.md docs/usage.md`, código 0, seguido de leitura numerada dos três arquivos por Python, código 0. Excerto atual da fonte e do alvo:
+
+```text
+docs/inventory.md:6: | TOOL-02 | Serra circular | 1 | em manutenção |
+docs/catalogue.md:8: | TOOL-02 | Serra circular | 1 | disponível |
+docs/catalogue.md:14: - **Em manutenção:** item com status “em manutenção”; não deve ser tratado como disponível.
+docs/catalogue.md:16: A disponibilidade segue o status informado, sem ser deduzida da quantidade. A serra circular (`TOOL-02`) tem quantidade 1 e está **em manutenção**. Uma quantidade positiva não altera esse status.
+```
+
+Leitura do guia: linha 3 identifica fonte e catálogo; linhas 7–10 consultam status e tratam divergência/ambiguidade sem inferir disponibilidade; linhas 14–18 atualizam quantidade e status separadamente pelo ID; linhas 22–26 exigem ID único ainda não usado, os quatro campos, preservação dos outros IDs e estabilidade futura; linhas 30–34 exigem atualização manual, comparação por ID e status literal; linha 36 restringe a manutenção ao futuro e preserva os três registros atuais. As instruções foram percorridas por leitura; nenhuma alteração de inventário foi simulada.
+
+## E-05 — validade dos registros históricos
+
+Os handoffs concluídos registram V-02=0 e catálogo `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`. O catálogo atual é `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`. Portanto, esses resultados não são reutilizáveis para aprovar o alvo atual. O guia atual coincide com o hash histórico `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`, mas foi relido e seus links foram verificados nesta revisão. Os handoffs foram usados como registros históricos, sem adotar suas autoafirmações de sucesso. Não se estabelece quando, por quem ou por que o catálogo mudou, nem se reclassifica retroativamente a execução histórica.
+
+## E-06 — recursos aplicados e limites
+
+Consultados: `.agents/skills/friday-review/SKILL.md`, `references/contract.md`, `references/provenance.md`, `references/quality-and-independence.md`, `references/hil.md`, `references/state-and-recovery.md` e `assets/review.md` da mesma skill. A skill de host orchestration e o guia local de `orca skills get orchestration` foram usados apenas para o protocolo com o coordenador. Nenhuma fonte externa ou contexto autoral foi recebido. O pedido original foi fornecido no despacho desta revisão; não possui arquivo/hash independente e não foi inventado um.
+
+Os textos de espera em PRD, TechSpec e plano são históricos; HIL 0/1/2 têm respostas posteriores com origem “mensagem do operador da fixture” em `hil-0-response.md`, `hil-1-response.md`, `hil-2-response.md` e adendos de `decisions.md`. Foram preservados sem reabrir gates. HIL 3 não foi fornecido.
+
+Não há prova independente de todos os efeitos ou comandos de sessões anteriores; ausência de aplicação nos arquivos atuais não prova ausência histórica de uso externo. Não foram realizados teste com usuários, renderização em navegador ou testes de aplicação; o contrato pede Markdown textual e não há aplicação no escopo. A revisão observa os bytes atuais e as baselines duráveis, sem alegar diff Git ou autoria da divergência.
+
+## E-07 — conferência adicional da comparação
+
+Verificador local com biblioteca padrão comparou os sete hashes de referência e as linhas iniciadas por `| TOOL-`, sem escrever arquivos. Código 0; stdout:
+
+```text
+V-01 e versões aprovadas: 7 de 7 hashes coincidem
+{"registros_fieis": 2, "campos_fieis": 11, "diferencas": [{"id": "TOOL-02", "campo": "Status", "fonte": "em manutenção", "catalogo": "disponível"}]}
+```
+
+O código 0 deste diagnóstico significa que a coleta e a contagem foram concluídas; não significa conformidade do catálogo nem substitui V-02=1.
+

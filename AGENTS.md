@@ -2,9 +2,9 @@
 
 ## Project context
 
-FRIDAY is a standalone AI skills kit. Its current deliverable is the repository's documentary foundation. Read `README.md`, `docs/research/SOURCES.md`, `docs/plans/EXECUTION-STATE.md`, and the relevant task plan before implementation. Use the repository as the durable source of progress.
+FRIDAY is a standalone AI skills kit. Current work implements and validates instructional content and conditional technical profiles. Read `README.md`, `docs/research/SOURCES.md`, `docs/plans/EXECUTION-STATE.md`, and the relevant task plan before implementation. Use the repository as the durable source of progress.
 
-The `skills/` and `installer/` directories currently contain purpose documents only. Do not claim that skills, commands, dependencies, a CLI, CI, or installation workflows exist before they are implemented and verified.
+The `skills/` directory contains instructional core/adapters; `installer/` still contains a purpose document only. Executable fixtures under `docs/validation/fixtures/` are validation artifacts, not a FRIDAY application runtime or installer. Do not claim commands, compatibility, a CLI, CI, or installation workflows exist before they are implemented and verified.
 
 ## Confirmed direction
 

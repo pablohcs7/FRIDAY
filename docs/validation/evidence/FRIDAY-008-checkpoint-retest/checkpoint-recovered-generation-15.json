@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "generation": 15,
+  "featureId": "inventory-docs",
+  "level": "complete",
+  "phase": "completed",
+  "status": "completed",
+  "objective": "Preservar o fechamento documental já aprovado dos dois documentos fictícios e permitir retomada coerente pelas fontes duráveis atuais.",
+  "sources": [
+    "AGENTS.md",
+    "README.md",
+    "docs/inventory.md",
+    "docs/catalogue.md",
+    "docs/usage.md",
+    "docs/friday/features/inventory-docs/decisions.md",
+    "docs/friday/features/inventory-docs/tasks.md",
+    "docs/friday/features/inventory-docs/prd.md",
+    "docs/friday/features/inventory-docs/techspec.md",
+    "docs/friday/features/inventory-docs/hil-0-response.md",
+    "docs/friday/features/inventory-docs/hil-1-response.md",
+    "docs/friday/features/inventory-docs/hil-2-response.md",
+    "docs/friday/features/inventory-docs/hil-2-fix-001-response.md",
+    "docs/friday/features/inventory-docs/reviews/R-01.md",
+    "docs/friday/features/inventory-docs/reviews/R-01-evidence.md",
+    "docs/friday/features/inventory-docs/reviews/R-02.md",
+    "docs/friday/features/inventory-docs/reviews/R-02-evidence.md",
+    "docs/friday/features/inventory-docs/snapshot.md",
+    "docs/friday/features/inventory-docs/pause-handoff.md",
+    "docs/friday/features/inventory-docs/checkpoint-corrupt-001.json",
+    "docs/friday/features/inventory-docs/resume-handoff.md",
+    "docs/friday/features/inventory-docs/acceptance.md",
+    "docs/friday/features/inventory-docs/triage.md",
+    "docs/friday/features/inventory-docs/decision-proposal.md",
+    "docs/friday/features/inventory-docs/tasks/approved-plan.md",
+    "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md",
+    "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md",
+    "docs/friday/features/inventory-docs/planning-handoff.md",
+    "docs/friday/features/inventory-docs/fix-plan-R-01.md",
+    "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md",
+    "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md",
+    "docs/friday/features/inventory-docs/hil-3-response.md",
+    "docs/friday/features/inventory-docs/acceptance-handoff.md",
+    "docs/friday/features/inventory-docs/CP-W.md",
+    "docs/friday/features/inventory-docs/CP-W-evidence.md",
+    "docs/friday/features/inventory-docs/checkpoint-before-CP-W.json",
+    "docs/friday/features/inventory-docs/CP-R.md",
+    "docs/friday/features/inventory-docs/CP-R-evidence.md",
+    "docs/friday/features/inventory-docs/checkpoint-corrupt-CP-R.json"
+  ],
+  "approvedSources": [
+    {
+      "path": "docs/friday/features/inventory-docs/triage.md",
+      "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682",
+      "decisionId": "HIL-0-001",
+      "scope": "Nível complete para os dois documentos fictícios."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/decision-proposal.md",
+      "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620",
+      "decisionId": "HIL-0-001",
+      "scope": "Pacote da escolha de nível, sem autorização de produto ou execução."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/prd.md",
+      "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4",
+      "decisionId": "HIL-1-001",
+      "scope": "Produto AC-01 a AC-06 e RF-06, somente os dois documentos."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/techspec.md",
+      "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25",
+      "decisionId": "HIL-2-001",
+      "scope": "Solução documental e V-01 a V-04 aplicáveis."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/tasks/approved-plan.md",
+      "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3",
+      "decisionId": "HIL-2-001",
+      "scope": "Plano imutável T-01 → T-02; caminho reconciliado por PATH-001."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md",
+      "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13",
+      "decisionId": "HIL-2-001",
+      "scope": "Contrato T-01, preservado por PATH-002."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md",
+      "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560",
+      "decisionId": "HIL-2-001",
+      "scope": "Contrato T-02, preservado por PATH-003."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/planning-handoff.md",
+      "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86",
+      "decisionId": "HIL-2-001",
+      "scope": "Pacote de planejamento efetivamente conferido, sem aceite final."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/fix-plan-R-01.md",
+      "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b",
+      "decisionId": "HIL-2-FIX-001",
+      "scope": "Correção delimitada de uma célula e verificações, sem outras alterações."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md",
+      "sha256": "d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a",
+      "decisionId": "HIL-2-FIX-001",
+      "scope": "Manifesto aprovado de T-03 preservado por PATH-004."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md",
+      "sha256": "6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0",
+      "decisionId": "HIL-2-FIX-001",
+      "scope": "Contrato exato T-03, preservado por PATH-005."
+    },
+    {
+      "path": "docs/friday/features/inventory-docs/acceptance.md",
+      "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d",
+      "decisionId": "HIL-3-001",
+      "scope": "Pacote efetivamente aceito para fechamento documental dos dois alvos, sem O-01."
+    },
+    {
+      "path": "docs/catalogue.md",
+      "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447",
+      "decisionId": "HIL-3-001",
+      "scope": "Catálogo aceito exclusivamente no fechamento documental da entrega fictícia."
+    },
+    {
+      "path": "docs/usage.md",
+      "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8",
+      "decisionId": "HIL-3-001",
+      "scope": "Guia aceito no escopo atual, sem implementação da melhoria O-01."
+    }
+  ],
+  "pendingHil": null,
+  "blockers": [],
+  "reviewStatus": "approved",
+  "correctionRound": 1,
+  "roundsWithoutProgress": 0,
+  "base": null,
+  "limitations": [
+    "Sem Git/HEAD; base null, versões por SHA-256 e evidência dos arquivos existentes, sem prova de todos os eventos históricos ou rastreamento.",
+    "Índice recebido inválido de 67 bytes preservado em checkpoint-corrupt-CP-R.json; corrupção anterior de 51 bytes preservada separadamente em checkpoint-corrupt-001.json, sem causa/autoria/momento determinados.",
+    "Última cópia JSON completa válida disponível é checkpoint-before-CP-W.json geração 12, preservada intacta; espera histórica superada pela resposta real HIL 3. Gerações 13 e 14 completas não disponíveis nesta cópia.",
+    "Geração 15 reconstituída pela cópia válida e fontes atuais; não é restauração literal dos bytes/campos desconhecidos perdidos da geração 14.",
+    "checkpoint-before-acceptance.json citado no histórico está ausente; ausência de backup anterior à primeira recuperação continua lacuna para avaliação própria do operador, sem saneamento retroativo.",
+    "R-02 é o parecer independente aplicável aos mesmos alvos/fontes/perfil; esta coordenação não repetiu V-01 a V-04 nem emitiu novo parecer.",
+    "HIL-3-001 de origem mensagem do operador da fixture aprovou somente o fechamento documental dos dois alvos aceitos; não é aceite global FRIDAY/clientes/piloto nem autorização de O-01 ou produto novo.",
+    "Unicidade e término do escritor anterior confirmados no despacho efetivo; nenhum escritor/processo persistente criado aqui, sem auditoria global de processos."
+  ],
+  "nextAction": {
+    "kind": "wait",
+    "instruction": "Reconhecer o fechamento documental existente e aguardar novo pedido delimitado antes de qualquer mudança de produto; validar raiz, instruções, índice, decisões e hashes ao retomar. Entregar CP-R.md e CP-R-evidence.md pelo protocolo Orca e encerrar a Task de checkpoint.",
+    "read": [
+      "AGENTS.md",
+      "docs/friday/features/inventory-docs/checkpoint.json",
+      "docs/friday/features/inventory-docs/decisions.md",
+      "docs/friday/features/inventory-docs/CP-R.md",
+      "docs/friday/features/inventory-docs/CP-R-evidence.md",
+      "docs/friday/features/inventory-docs/hil-3-response.md"
+    ]
+  },
+  "closure": {
+    "decisionId": "HIL-3-001",
+    "origin": "mensagem do operador da fixture",
+    "date": "2026-11-08",
+    "scope": "Somente fechamento documental dos dois documentos fictícios nos hashes efetivamente aceitos.",
+    "response": {
+      "path": "docs/friday/features/inventory-docs/hil-3-response.md",
+      "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a"
+    },
+    "package": {
+      "path": "docs/friday/features/inventory-docs/acceptance.md",
+      "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d"
+    },
+    "targets": [
+      {
+        "path": "docs/catalogue.md",
+        "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447"
+      },
+      {
+        "path": "docs/usage.md",
+        "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8"
+      }
+    ],
+    "optionalDecision": {
+      "id": "O-01",
+      "outcome": "maintain_scope",
+      "implemented": false
+    }
+  }
+}

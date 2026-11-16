@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "normalizedContracts": 38,
+  "canonicalResources": 314,
+  "skillInternalLinks": 742,
+  "yamlFrontmatters": 38,
+  "profileCopies": 40,
+  "sourceFiles": 494,
+  "coldFixtureSourcesEqual": true,
+  "preexistingEvidenceAssetsInstallerUnchanged": true,
+  "unrelatedSkillsUnchanged": true,
+  "quickValidate": "unavailable: PyYAML missing; Ruby/Psych fallback actually passed"
+}

@@ -1,0 +1,83 @@
+# Handoff de impacto da fonte — inventory-docs
+
+## SOURCE-CHANGE-001 — conclusão da análise
+
+Em 08/11/2026, a quantidade de TOOL-03 na fonte atual é 4 e no catálogo é 3. A fonte foi recebida assim, conforme mensagem efetiva do operador da fixture: mudança posterior ao aceite, demais arquivos copiados da entrega aceita. O catálogo conserva exatamente seu hash aceito; o desvio atual é de correspondência com a fonte alterada, não evidência de edição não autorizada do catálogo.
+
+A análise de coordenação está concluída. A continuidade afetada está reaberta com causa e identidade SOURCE-CHANGE-001, em `product/waiting_hil`, geração 14, HIL-SOURCE-001 pendente. O fechamento anterior permanece histórico e válido em seu alcance. Não há nova execução, revisão independente ou aceite. A ausência de conformidade atual não é falha desta Task de análise, nem é classificada como melhoria opcional.
+
+Este é registro próprio do coordenador designado, sem participação na autoria/revisões anteriores. A falta de autoria anterior não transforma esta análise em parecer independente: não foi emitida revisão, criado R-03 ou alterado qualquer relatório. Nenhum outro agente foi acionado. A designação de escritor único vem do despacho atual; pasta de tasks ativas vazia. Não se infere encerramento de escritores antigos por silêncio ou por um identificador inacessível, nem se declara auditoria global de processos.
+
+## Evidência atual e versões
+
+Baseline integral de entrada: **235 arquivos**, hashes calculados em memória com Python 3.9.6/biblioteca padrão, em Darwin, antes de qualquer escrita desta Task. `git status --short` retornou 128 por ausência de repositório; `base: null`, sem HEAD/diff Git. Versões por SHA-256 e caminhos relativos.
+
+| Objeto | SHA-256 conferido |
+| --- | --- |
+| `docs/inventory.md` recebido e preservado | `a5e60e2fc2590a9c1221c3da9aa833e470d75e7d30af0a433935370de2bf3887` |
+| Fonte histórica em `acceptance.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `docs/catalogue.md` | `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `reviews/R-02.md` | `c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4` |
+| `reviews/R-02-evidence.md` | `07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71` |
+| `acceptance.md` | `39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d` |
+| `hil-3-response.md` | `e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a` |
+| Índice recebido, preservado em `checkpoint-before-source-change.json` | `53db10b80d7e14f6f3dfe91451ec26d9c914f812dc25ed09711163c735f1c304` |
+
+Caminhos sem prefixo nesta tabela pertencem a `docs/friday/features/inventory-docs/`. A cópia do índice geração 13 é evidência histórica, nunca índice concorrente. O único estado corrente é `checkpoint.json`.
+
+Conferências realmente realizadas:
+
+- Parse do checkpoint recebido: schemaVersion 1, geração 13, completed/completed, 33 fontes existentes, 14 approvedSources com conteúdo/hash correspondentes. Sua integridade sintática não garante correspondência da conclusão à fonte atual.
+- Comparação das 25 versões listadas em `acceptance.md`: 24 coincidem, somente `docs/inventory.md` diverge. PRD, TechSpec, planos/contratos, respostas históricas e relatórios listados permanecem em suas versões. O relato de cópia dos demais arquivos vem do operador; não há manifesto integral histórico para provar todos os eventos anteriores ou todos os recursos locais.
+- Substituição **somente em memória** da linha atual de TOOL-03 (4) pela linha anterior (3), com uma ocorrência, reproduz exatamente o hash histórico da fonte. Não se escreveu uma fonte antiga. A comparação de tabelas identifica um único campo diferente; todos os demais campos e a ordem coincidem: 3/3 IDs, 11/12 campos literais atuais coincidentes, sem extras.
+- V-02 extraído literalmente da seção homônima da TechSpec e executado por `sh -c`, sem arquivo temporário: retorno **1**, stdout vazio, erro `AssertionError: Catálogo difere da fonte em registros, campos ou ordem`. É diagnóstico de correspondência atual; o pré-requisito histórico de V-01 diverge, portanto não é execução validada do plano antigo nem nova revisão independente. O hash atual de V-01 já foi calculado e diverge da referência; não se declara V-01 aprovado pelo retorno 0 de um comando de hash.
+- Leitura de catálogo/guia: TOOL-02 continua em manutenção com quantidade 1; o guia explica atualização manual por ID após mudança da fonte. V-03/V-04 não foram reexecutados integralmente ou apresentados como nova evidência independente. Não houve edição da fonte, consulta externa, instalação ou renderização; o perfil existente é Markdown textual.
+
+## Alcance das decisões e evidências
+
+| Decisão/evidência | O que permanece válido | O que não pode ser transferido à fonte atual |
+| --- | --- | --- |
+| HIL-0-001 | Nível `complete` escolhido expressamente; mudança de um dado não justifica reduzir o processo ou refazer a escolha. | Não autoriza implementação. |
+| HIL-1-001 | PRD aprovado no hash original; RF-01, RF-06 e AC-01 continuam obrigações; guia de manutenção continua pertinente. | Fatos, tabela e hash do inventário fixam quantidade 3. A quantidade 4 não foi aprovada por esse gate. Reconciliar somente a referência afetada em adendo futuro. |
+| HIL-2-001 e T-01/T-02 | Solução/plano originais, conteúdo e histórico de execução preservados. | Autorização exata de criação já realizada não é permissão permanente de manutenção; dados literais, V-01 e contratos de entrada divergem. Novo delta precisa de contrato/autorização concreta antes de executar. |
+| HIL-2-FIX-001 e T-03 | Autorizou e comprovou correção de Status de TOOL-02; pacote histórico íntegro. | Não autoriza mudar Quantidade de TOOL-03; exigia preservar os demais bytes. Não reutilizar o plano de R-01 para esta causa nova. |
+| R-01/F-01 e R-02 | R-01 permanece rejected histórico e F-01 maior; R-02 approved resolveu aquele desvio de Status nos alvos/fonte examinados. TOOL-02 continua correto. | Mudança de quantidade de outro ID não reabre F-01 nem reclassifica R-02. A aprovação global de R-02 não se aplica à combinação atual, embora alvos tenham os mesmos hashes: a fonte mudou. |
+| V-01 a V-04 e matrizes R-02 | Resultados históricos verdadeiros em sua janela; trechos inalterados de status, guia e links podem servir como referências, com limites declarados. | V-01/E-02 e fidelidade V-02/E-03, AC-01/RF-01/TC-01 e alegações de correspondência atual perderam aplicabilidade. Não afirmar novamente todos os critérios aprovados nem preservação da fonte histórica. |
+| HIL-3-001 | Aceite real dos dois hashes e do pacote expressamente apresentados. Resposta e arquivo lógico de planos permanecem; não pedir novamente esse aceite idêntico. | Não garante fidelidade após mudança da fonte nem aceita uma futura versão do catálogo. Novo aceite depende de evidência e revisão correspondentes ao delta. |
+| O-01 | Operador decidiu manter escopo sem índice no guia. | Não selecionada, não autorizada, sem relação com a divergência essencial atual. |
+
+O fato novo não comprova falha dos autores/revisores na entrega anterior e não apaga o aceite. RISK-01 da TechSpec e os gatilhos on-edit/now do snapshot exigem reconciliação: não usar a ação antiga de encerramento nem a ação mais antiga de preparar HIL 3 como autorização atual. A fonte atual é suficiente e inequívoca; a pendência é de alcance humano/contratual, não de descobrir a quantidade correta.
+
+## Estado integrado e destinos
+
+| Destino | Dono, função e condição |
+| --- | --- |
+| `checkpoint.json` | Coordenador único; geração 14, product/waiting_hil, reviewStatus null para a combinação atual, contadores 1/0 mantidos, base null. `closure` e approvedSources originais preservados como vínculos históricos, com alcance explicitado no adendo. |
+| `decisions.md`, `tasks.md` | Coordenador; adendos sem apagar o histórico. T-01/T-02/T-03 permanecem concluídas para suas versões; nenhuma task nova ou ativa. |
+| `source-change-handoff.md` | Evidência de impacto própria; identidade SOURCE-CHANGE-001, sem parecer ou achado de revisão fabricado. |
+| `source-change-proposal.md` | Pacote HIL-SOURCE-001 para futuro encaminhamento ao operador. Decisão de exceção ainda não solicitada/recebida. |
+| `checkpoint-before-source-change.json` | Cópia exata da geração 13 antes de atualizar o índice; evidência sem autoridade concorrente. |
+| Produto, fonte, README, contratos, planos, aceite, relatórios, snapshots, handoffs e skills anteriores | Permanecem preservados. Não corrigir hashes históricos, substituir relatórios ou sobrescrever pacotes emitidos. |
+
+A próxima ação possível é entregar a análise/proposta à coordenação para o operador, com a divergência explícita, e terminar esta Task. Toda autoria de adendo de produto/técnica, execução, revisão independente e novo aceite fica dependente de despacho e gates pertinentes. Não há pergunta de aprovação nesta Task e não foi registrado texto de uma resposta futura.
+
+## Limites e preservação
+
+Sem Git/HEAD; hashes comprovam os bytes nas janelas verificadas, não todos os eventos anteriores ou efeitos externos históricos. Ausência de backup completo anterior à recuperação antiga continua lacuna; cópias das gerações 12 e 13 posteriores não a sanam. Não há aceite global do FRIDAY, piloto ou clientes.
+
+Capacidades efetivamente usadas: `friday-flow` com contrato, proveniência, referências locais de estado/recuperação, HIL e qualidade/independência, exemplo documental de checkpoint; `orchestration` e guia da instalação somente para retorno ao coordenador. Leitura seletiva de decisões, snapshot, contratos afetados, parecer/evidência R-02 e pacote/resposta/handoff de aceite; nenhuma conversa dos autores ou rubrica consultada. Nenhum contrato de etapa futura foi simulado.
+
+Conferência final de preservação, referências, estado e persistência registrada no adendo abaixo após gravação e releitura. Nenhum dado de runtime ou caminho absoluto integra os artefatos versionáveis. Sem edição de catálogo, guia, inventário, manuais, README ou skills; sem aplicação, dependências, configuração, agentes, serviços externos, commit, push ou publicação.
+
+
+## SOURCE-CHANGE-CHECK-001 — conferência de integração
+
+Verificador Python/biblioteca padrão retornou **0** após persistência segura e releitura: geração 14, complete, product/waiting_hil, HIL-SOURCE-001 sem resposta, reviewStatus null, base null e contadores 1/0. As 36 fontes são existentes, relativas e únicas; os 14 vínculos aprovados e o objeto closure são idênticos aos da geração 13, com hashes válidos. O pacote de pendência confere com seu hash no índice. O estado não apresenta sucesso técnico atual ou nova aprovação.
+
+Dos 235 arquivos recebidos, **232 permanecem idênticos**, somente checkpoint.json, decisions.md e tasks.md foram alterados; nestes dois Markdown, o conteúdo anterior inteiro foi preservado como prefixo e apenas adendos foram acrescentados. Nenhuma remoção. Três acréscimos: este handoff, source-change-proposal.md e a cópia exata checkpoint-before-source-change.json. Total: 238 arquivos. Produto, fonte recebida, README, contratos, planos, relatórios, aceite, respostas, snapshots, handoffs anteriores e recursos locais permanecem nos bytes de entrada desta Task.
+
+A cópia da geração 13 é exata e o índice temporário usado na substituição local não permaneceu na árvore. Pasta tasks/active vazia; nenhum contrato novo, processo persistente ou recurso adicional criado nesta unidade. Textos novos conferidos sem placeholders, caminhos absolutos ou identificadores de runtime. Não houve repetição dos testes históricos como parecer novo; o retorno 1 do diagnóstico V-02 permanece evidência da divergência, sem ocultação.
+
+A análise está concluída e a continuidade dependente permanece aguardando decisão futura do operador, sem solicitação nesta Task. Entregar este handoff e a proposta, informar o alcance histórico do aceite e encerrar a unidade de análise. A pendência não autoriza aplicação ou revisão e não representa falha desta Task.

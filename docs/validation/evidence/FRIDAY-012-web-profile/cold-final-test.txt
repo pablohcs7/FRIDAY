@@ -1,0 +1,30 @@
+$ playwright test --workers=1
+[WebServer] (node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next start --hostname 127.0.0.1 --port 3012
+[WebServer] (node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:<process>) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/api.spec.ts:3:1 › W-04: HTTP boundary validates independently and preserves zero/maintenance (43ms)
+  ✓   2 tests/api.spec.ts:12:1 › W-04: malformed JSON and invalid direct payloads receive 400 without stack (19ms)
+  ✓   3 tests/schema.spec.ts:4:1 › W-04/W-05: empty form quantity becomes null; zero and status retain meaning (1ms)
+  ✓   4 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity -1 (0ms)
+  ✓   5 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity 1.5 (0ms)
+  ✓   6 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity 1000 (0ms)
+  ✓   7 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity NaN (0ms)
+  ✓   8 tests/schema.spec.ts:14:3 › W-04: rejects out-of-contract quantity Infinity (0ms)
+  ✓   9 tests/schema.spec.ts:19:1 › W-04: rejects invalid names, status, extra fields and unconverted wire quantity (1ms)
+  ✓  10 tests/web.spec.ts:3:1 › W-01: styled HTML is usable before JavaScript (217ms)
+  ✓  11 tests/web.spec.ts:19:1 › W-02/W-07: hydration, route navigation and current desktop render (341ms)
+  ✓  12 tests/web.spec.ts:35:1 › W-03/W-05: themed portal, focus trap, blur errors and defaults/reset (798ms)
+  ✓  13 tests/web.spec.ts:64:1 › W-04/W-05: form payload converts blank to null and renders explicit status (554ms)
+  ✓  14 tests/web.spec.ts:79:1 › W-04: numeric control rejects negative/fractional, then accepts zero (620ms)
+  ✓  15 tests/web.spec.ts:98:1 › W-06: pending submit prevents duplicates and modal dismissal (536ms)
+  ✓  16 tests/web.spec.ts:115:1 › W-06/W-07: mobile network failure retains values, retry uses real endpoint (996ms)
+[WebServer] [ELIFECYCLE] Command failed with exit code 143.
+
+  16 passed (5.1s)

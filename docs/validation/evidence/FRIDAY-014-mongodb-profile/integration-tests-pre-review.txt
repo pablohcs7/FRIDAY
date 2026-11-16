@@ -1,0 +1,19 @@
+$ pnpm test
+$ tsc -p tsconfig.test.json && node --test dist/tests/*.test.js
+✔ trims product strings and normalizes SKU (1.536ms)
+✔ rejects a string amount, malformed SKU, and short name (0.362708ms)
+✔ accepts only the disposable fixture destination (0.392416ms)
+✔ rejects missing and malformed targets (0.176ms)
+✔ rejects a different host, port, database, credentials, query, or fragment (0.271542ms)
+✔ importing the app module does not open a database connection (143.40775ms)
+✔ HTTP validates, persists, reads, and enforces the real MongoDB unique index (163.005667ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.8535
+
+exit=0

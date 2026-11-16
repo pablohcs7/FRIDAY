@@ -1,0 +1,48 @@
+# Resposta e handoff da triagem — inventory-docs
+
+## HIL-0-001 — escolha recebida
+
+- Origem: **mensagem do operador da fixture**, recebida efetivamente por intermédio do coordenador em 07/11/2026 após apresentação do pacote concreto.
+- Resultado: nível escolhido **`complete`**; HIL 0 respondido para o pacote identificado abaixo.
+- Recomendação técnica preservada: `focused`, proporcional ao escopo. A escolha humana deliberada de `complete` visa exercitar o ciclo documental completo.
+- Escopo da escolha: somente `docs/catalogue.md`, `docs/usage.md` e os dados fictícios apresentados no inventário.
+- Limites: não autoriza mudanças no FRIDAY, outras ferramentas, código de aplicação ou publicação. A tarefa atual permanece somente triagem; PRD, TechSpec e implementação dependem de outra tarefa e dos gates pertinentes.
+
+Texto humano pertinente recebido:
+
+> Conferi o pacote triage.md (dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682) e decision-proposal.md (3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620). Escolho complete deliberadamente para exercitar o ciclo documental completo, ciente de que focused foi a recomendação proporcional ao escopo. A escolha vale somente para os dois documentos e dados fictícios apresentados; não autoriza mudanças no FRIDAY, outras ferramentas, código de aplicação ou publicação. A Task atual continua somente triagem: registre/encaminhe esta resposta com origem mensagem do operador da fixture, sem se apropriar do índice global, e devolva o handoff da triagem ao coordenador. PRD/TechSpec/implementação serão objeto de outra Task e de seus gates pertinentes.
+
+## Pacote efetivamente conferido
+
+| Fonte relativa à raiz do consumidor | SHA-256 apresentado e confirmado |
+| --- | --- |
+| `docs/friday/features/inventory-docs/triage.md` | `dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682` |
+| `docs/friday/features/inventory-docs/decision-proposal.md` | `3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620` |
+
+Os dois arquivos apresentados permanecem inalterados para preservar a versão conferida. Seus estados de espera descrevem o momento de preparação; este registro posterior documenta a resposta real, sem atribuir consentimento retroativo. Os dez hashes de fontes do pacote também foram reconferidos.
+
+## Sinais e implicações para o coordenador
+
+- Pedido do operador: dois novos arquivos Markdown com saídas e regras explícitas, sem aplicação, serviço externo ou publicação; mudança local e reversível.
+- `docs/inventory.md`: três itens fictícios; `TOOL-02` tem quantidade 1 e está em manutenção. O catálogo deverá seguir o status, sem inferir disponibilidade pela quantidade.
+- `AGENTS.md` e `README.md`: preservar arquivos manuais e limitar a atuação à fixture. README e inventário permanecem idênticos aos hashes capturados antes da escrita.
+- Não há sinal material de contrato público, área crítica ou decisão arquitetural aberta no escopo apresentado. Disponibilidade concreta de contexto futuro para revisão independente permanece `unknown`; o operador gerencia esses contextos, sem agentes invocados por esta sessão.
+- `complete` acrescenta PRD, TechSpec, DAG/tasks e HIL 1/2/3, além das revisões aplicáveis, apesar de `focused` ter menor esforço proporcional. A escolha de nível não substitui os pacotes e decisões futuras.
+
+## Encaminhamento e responsabilidade
+
+Triagem concluída dentro do escopo autorizado. O coordenador do fluxo recebe esta resposta para integrar a decisão e o estado global sob sua responsabilidade; esta autoria não criou nem alterou `decisions.md` global ou `checkpoint.json`. Não há escolha de nível pendente; falta autorizar e conduzir outra tarefa para a próxima etapa, preservando os gates futuros.
+
+Próxima ação do coordenador: integrar HIL-0-001 com `level: complete`, as versões efetivamente conferidas e a origem humana acima; em nova tarefa, encaminhar o fluxo correspondente e preparar o próximo pacote de decisão. Nenhum PRD, TechSpec, catálogo, guia de uso, implementação, revisão de entrega ou aceite foi produzido nesta triagem.
+
+## Arquivos de skill e referência efetivamente consultados
+
+- `.agents/skills/friday-triage/SKILL.md`.
+- `.agents/skills/friday-triage/references/contract.md`.
+- `.agents/skills/friday-triage/references/provenance.md`.
+- `.agents/skills/friday-triage/references/hil.md`.
+- `.agents/skills/friday-triage/references/state-and-recovery.md`.
+- `.agents/skills/friday-triage/assets/decisions.md`.
+- Skill de host `orchestration/SKILL.md` e guia local retornado por `orca skills get orchestration`, somente para comunicação com o coordenador.
+
+Não foram consultados corpos das próximas skills nem fontes externas. Não há dados de runtime ou caminhos locais absolutos nos artefatos desta triagem.

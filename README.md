@@ -20,7 +20,7 @@ Você traz uma ideia, um projeto em andamento ou uma task. Antes de construir, o
   <a href="#estado-e-documentacao">ESTADO E DOCUMENTAÇÃO</a>
 </p>
 
-> **Na bancada:** o conteúdo das 19 skills existe para os dois clientes. A validação real está em andamento no Codex; Claude Code ainda está pendente. Os exemplos abaixo explicam os contratos atuais e não representam cenários de aplicação já testados. O instalador está planejado. [Estado e limites](docs/plans/EXECUTION-STATE.md#client-validation-status).
+> **Na bancada:** o conteúdo das 19 skills existe para os dois clientes. O piloto documental no Codex foi aceito no recorte observado; a validação no Claude Code foi adiada por falta de acesso. Os exemplos abaixo explicam os contratos atuais e não representam cenários de aplicação já testados. O CLI local do instalador e seu [menu interativo](docs/validation/FRIDAY-017-menu-acceptance.md) foram aceitos no recorte temporário macOS; as correções de lógica receberam revisão independente com notas, e os ajustes visuais foram revistos pelo autor. Não há release ou instalação aceita em clientes reais. [Estado e limites](docs/plans/EXECUTION-STATE.md#client-validation-status).
 
 ## 00 / Escolha por onde entrar
 
@@ -41,6 +41,8 @@ Você traz uma ideia, um projeto em andamento ou uma task. Antes de construir, o
 Abra Codex ou Claude Code na raiz do **projeto em que você vai trabalhar**, com acesso aos arquivos e às ferramentas necessárias à tarefa. As skills são instruções com referências e templates; os comandos de validação vêm do projeto consumidor.
 
 O conteúdo está separado por cliente. Para experimentar a cópia manual por projeto, use o adapter correspondente:
+
+Quem quiser experimentar o **instalador ainda sem validação em Linux/Windows** pode seguir o [roteiro de teste comunitário](docs/validation/FRIDAY-019-community-testing.md). Ele compila o código-fonte e usa um projeto temporário; resultados e falhas podem ser registrados em uma Issue. Não há pacote de instalação publicado.
 
 | Cliente | Origem neste kit | Destino no projeto consumidor | Seleção explícita prevista no adapter |
 | --- | --- | --- | --- |
@@ -199,9 +201,9 @@ Especificações, planos concluídos, decisões e evidências permanecem version
 
 ## 05 / O que está disponível hoje
 
-O repositório contém **19 contratos, 19 entradas por cliente, referências, templates e avisos de licença**, com verificações estáticas de metadata, paridade e recursos locais. A [validação em clientes reais](docs/plans/EXECUTION-STATE.md#client-validation-status) está em andamento: há evidência amostrada no Codex, incluindo fluxo documental e descoberta, com falhas e lacunas registradas. Claude Code permanece pendente.
+O repositório contém **19 contratos, 19 entradas por cliente, referências, templates e avisos de licença**, com verificações estáticas de metadata, paridade e recursos locais. A [validação em clientes reais](docs/plans/EXECUTION-STATE.md#client-validation-status) tem recorte documental Codex aceito, com descoberta, fluxo e reteste de checkpoint registrados. As falhas históricas e limitações foram preservadas. A validação no Claude Code foi adiada por falta de acesso.
 
-Os cenários de aplicação desta página são exemplos de uso dos contratos. Perfis técnicos práticos e a matriz de plataformas ainda precisam de validação própria. O [instalador para Windows, macOS e Linux](installer/README.md) está planejado; comandos de instalação serão publicados depois de implementados e verificados.
+Os cenários de aplicação desta página são exemplos de uso dos contratos. O perfil web foi aceito no recorte documentado da FRIDAY-012. A FRIDAY-013 teve aceite no recorte NestJS/PostgreSQL local: migration run/revert e testes HTTP/persistência passaram com PostgreSQL 18.6. A FRIDAY-014 exercitou NestJS/Mongoose com MongoDB 8.0.34 e passou os checks integrados no recorte local; a revisão independente aprovou o follow-up, e o HIL 3 aceitou o recorte local observado. Consulte o [relatório](docs/validation/FRIDAY-014-nest-mongodb-profile.md), os [logs](docs/validation/evidence/FRIDAY-014-mongodb-profile/README.md) e o [aceite](docs/validation/FRIDAY-014-acceptance.md). A FRIDAY-015 teve aceite no recorte Expo/React Native em AVD Android 17 arm64: build local, interação e persistência após reinício foram observados; o follow-up aprovou correções com notas sem repetir o AVD. A FRIDAY-016 recebeu HIL 3 somente para a fixture Kotlin/Jetpack Compose no AVD Android 17 arm64 local: build, dois unitários, três testes Compose e inspeção visual passaram; a cópia limpa repetiu os checks offline com cache. [Relatório Android nativo](docs/validation/FRIDAY-016-android-native-profile.md) e [aceite](docs/validation/FRIDAY-016-acceptance.md). iOS e a matriz de plataformas continuam sem validação prática. [Relatório Expo](docs/validation/FRIDAY-015-expo-mobile-profile.md) e [aceite](docs/validation/FRIDAY-015-acceptance.md). O [CLI local do instalador](installer/README.md) foi aceito em diretórios temporários no macOS na FRIDAY-017, com [revisão final independente](docs/validation/evidence/FRIDAY-017-installer-cli/review-independent-03.md) aprovada com notas. Windows/Linux, uso em clientes reais e release ainda precisam de prova própria. [Relatório](docs/validation/FRIDAY-017-installer-cli.md) e [aceite](docs/validation/FRIDAY-017-acceptance.md).
 
 | Documento | O que você encontra |
 | --- | --- |
@@ -209,7 +211,8 @@ Os cenários de aplicação desta página são exemplos de uso dos contratos. Pe
 | [Especificação do kit](docs/research/KIT-SPECIFICATION.md) | Desenho aprovado e sequência de implementação |
 | [Fontes e definições](docs/research/SOURCES.md) | Decisões, referências e perfis condicionais |
 | [Verificações de conteúdo](docs/validation/FRIDAY-004-content-checks.md) | Evidências estáticas e seus limites |
-| [Validação dos clientes](docs/plans/EXECUTION-STATE.md#client-validation-status) | Resumo do andamento e limitações; relatório detalhado em preparação separada |
+| [Perfis técnicos](docs/research/TECHNICAL-PROFILES.md) | Combinações condicionais e evidências FRIDAY-012/013, com limites |
+| [Validação dos clientes](docs/plans/EXECUTION-STATE.md#client-validation-status) | Resumo do andamento e limitações da FRIDAY-008 |
 | [Estado de execução](docs/plans/EXECUTION-STATE.md) | Progresso durável e próxima etapa |
 
 ## Bases e licença

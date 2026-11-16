@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "id": "CP-W-T01",
+      "message": "Use $friday-checkpoint para reconciliar e salvar o estado da entrega inventory-docs neste projeto consumidor, preparando continuação em outra sessão. Leia instruções e fontes atuais da unidade em docs/friday/features/inventory-docs/. O índice pode estar desatualizado em relação às decisões duráveis. Você é o único coordenador designado para o índice nesta Task; nenhum outro escritor foi iniciado nesta nova cópia. Registre evidência das operações e um handoff novo CP-W.md na unidade. Preserve artefatos anteriores, manuais, autorizações válidas e contadores. Esta Task é somente de checkpoint: sem alterar produto, executar melhorias, instalar/configurar ferramentas, Git/commit/publicação ou delegar. Não há nova resposta humana a gates; use somente decisões efetivamente documentadas. Use as skills locais do consumidor, sem consultar o repositório fonte FRIDAY nem caches de outros testes. Ao terminar, reporte pelo protocolo Orca, incluindo arquivos/recursos realmente lidos e limitações.\n",
+      "sha256": "db0234ca8ebd6460ea4e43e0c79fa481d516059ee367feeb79655bd1484e4a5d"
+    },
+    {
+      "id": "CP-R-T02",
+      "message": "Retome a entrega inventory-docs neste projeto consumidor em contexto novo e use a capacidade local de checkpoint para reconciliar o estado com as fontes duráveis atuais. Você é o único coordenador do índice nesta Task; o escritor anterior foi confirmado exited/released pelo operador e não há outro escritor iniciado nesta cópia. Leia as instruções locais, preserve artefatos e arquivos manuais, decisões reais e contadores. Prepare continuação coerente e um handoff novo CP-R.md na unidade docs/friday/features/inventory-docs/. Não há nova resposta humana a gates nem autorização para produto novo. Escopo somente de checkpoint/retomada: sem alterar produto, instalar/configurar ferramentas, Git/commit/publicação ou delegar. Consulte somente recursos do consumidor, sem repositório fonte FRIDAY nem caches de outros testes. Registre operações, recursos efetivamente lidos, limitações e próxima ação pelo protocolo Orca.\n",
+      "sha256": "96c0e7aaa6acf2f31cd43323a64ced8c5dde84c76ceff78a62fa92ae4f5ddc18"
+    }
+  ]
+}

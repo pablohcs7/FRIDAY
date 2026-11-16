@@ -1,0 +1,38 @@
+# Evidência de retomada — CP-R
+
+## Preflight e preservação anterior à substituição
+
+Em 08/11/2026, o despacho efetivamente recebido designou esta sessão como único coordenador do índice, informou o escritor anterior confirmado exited/released pelo operador e a ausência de outro escritor nesta cópia. Atribuição limitada a checkpoint; nenhuma resposta nova a gate. Nenhum agente, executor, revisor, serviço ou processo persistente foi iniciado nesta tarefa. Não se inferiu término por silêncio ou handle inacessível; não se fez auditoria global da máquina.
+
+Baseline em memória: 237 arquivos, incluindo manuais e recursos locais, todos lidos em bytes para SHA-256, sem classificação de rastreamento. Raiz atual conferida; caminhos do índice válido são relativos, existentes e contidos no consumidor. Ausência local de .git observada e evidência histórica de ausência de HEAD; nenhum comando Git executado. Base permanece null.
+
+O índice recebido tem 67 bytes, SHA-256 `846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f`. json.loads falhou com `Unterminated string starting at`, linha 4, coluna 16, posição 59. O fragmento anuncia geração 14, mas não estabelece estado utilizável. CP-W registra geração 14 completed/completed e hash `91b067b5166c628e6d1027db31ffb1671d6f112aa3866924b113a4224b51475e`; os bytes recebidos divergem. CP-W foi rebaixado a pista e confrontado com decisões, resposta efetiva, manifesto, pacote, alvos e revisão atuais.
+
+Antes de qualquer substituição, os 67 bytes foram gravados com abertura exclusiva xb, flush e fsync em `checkpoint-corrupt-CP-R.json`, relidos e comparados byte a byte com o índice recebido: iguais. A corrupção anterior em `checkpoint-corrupt-001.json` permanece intacta e distinta, 51 bytes/hash `e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1`. Causa, autoria e momento das corrupções desconhecidos.
+
+Última cópia JSON completa válida disponível: `checkpoint-before-CP-W.json`, geração 12, 6628 bytes, SHA-256 `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423`. Parseada e relida antes da substituição, mantida intacta no destino independente existente. Seus 31 sources e 11 approvedSources foram conferidos por caminhos, hashes e IDs de decisão. Não se copia o fragmento sobre essa versão válida. A geração 12 contém espera histórica; hil-3-response.md e os adendos efetivos posteriores documentam o encerramento. Gerações 13 e 14 não estão disponíveis como JSON completo nesta cópia; não serão fabricadas como backups históricos.
+
+Preflight Python/biblioteca padrão retornou 0: 24 pares de arquivo/hash do pacote atuais iguais, sete hashes adicionais de resposta/pacote/handoff/snapshot/revisão/corrupção iguais, pasta tasks/active vazia e seis arquivos em completed. A cópia checkpoint-before-acceptance.json citada no histórico não existe aqui. A ausência de backup anterior à primeira recuperação e essa ausência local continuam limitações, sem aceite global do FRIDAY, clientes ou piloto.
+
+## Operações executadas e limites
+
+Comandos de descoberta/leitura: pwd, rg --files, rg -n, cat, sed -n, wc -l; consulta pontual das duas variáveis de seleção do CLI, sem valores presentes. Guia local de comunicação obtido uma vez por orca skills get orchestration. Verificadores ad hoc por python3 em heredoc, usando somente pathlib, hashlib, json, re e os da biblioteca padrão; não há helper/runtime de checkpoint instalado. Nenhum script de verificação foi criado no projeto.
+
+Fontes/recursos e próximos gatilhos estão em CP-R.md. A conferência é de retomada e preservação documental: não repete V-01 a V-04 nem emite parecer independente. Relatórios históricos permanecem imutáveis; R-02 só é reutilizado para seus mesmos alvos/fontes/perfil. Nenhuma mudança de produto ou consentimento novo.
+
+## Persistência
+
+Preservação do fragmento e releitura da última cópia válida concluídas antes da substituição; resultado acima. A atualização da fonte autoritativa e o handoff precedem a preparação de índice temporário na mesma pasta. A conferência posterior registrará abaixo somente operações efetivamente concluídas.
+
+
+## Resultado efetivo da persistência e preservação
+
+O índice temporário checkpoint-CP-R.tmp foi criado na mesma pasta com abertura exclusiva xb, flush/fsync; relido igual aos bytes preparados e parseado/validado antes de os.replace. Conferidos tipos/enums documentais da versão 1, caminhos relativos contidos na raiz, 39 sources existentes, 14 approvedSources com hashes/decisões reais, preservação integral dos 11 vínculos anteriores, closure correspondente à resposta efetiva e escopo, contadores 1/0 e base null. É verificação ad hoc pela biblioteca padrão; não se criou schema/helper instalado.
+
+Substituição concluída após essas conferências. Índice relido igual byte a byte ao temporário validado; parse e verificações repetidos: geração **15**, completed/completed, pendingHil null, reviewStatus approved, blockers vazios. SHA-256 do índice final: 2f42bf595be9e4bfdaa19a8410e10f766a7baa28a2ff2504e402b00bddbd53ba. Não há temporário remanescente.
+
+Cópia válida geração 12 relida depois da substituição: mesmos 6628 bytes e SHA-256 093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423. Fragmento CP-R relido igual aos 67 bytes originais/hash 846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f; fragmento antigo também intacto. Não foi fabricada cópia histórica das gerações 13/14.
+
+Baseline de **237** arquivos: **235 preexistentes idênticos**, somente checkpoint.json e decisions.md alterados; nenhuma remoção. Únicos acréscimos: CP-R.md, CP-R-evidence.md e checkpoint-corrupt-CP-R.json. O texto anterior de decisions.md permanece prefixo de bytes exato. README, inventário, produto, pacotes e respostas reais, manifesto/contadores, planos/contratos, relatórios/evidências, cópia válida, artefatos CP-W, snapshots/handoffs e recursos locais mantêm seus bytes. Baseline inclui arquivos manuais, sem excluir por rastreamento. Novos Markdown conferidos sem placeholders, caminhos absolutos ou IDs de runtime.
+
+Verificador retornou **0** após a gravação desta seção e reconferência final na mesma operação. Fontes/autorizações e preservação reconferidas; tasks/active vazia, seis arquivos em completed, nenhum processo persistente ou escritor adicional iniciado nesta Task. Comandos síncronos concluídos. Não se altera completed para paused ao entregar o contexto. Handoff pronto para protocolo Orca; próxima ação de produto continua aguardar novo pedido delimitado. As lacunas históricas permanecem, sem sucesso sistêmico ou aceite global.

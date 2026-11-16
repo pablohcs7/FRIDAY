@@ -1,0 +1,15 @@
+$ node ./node_modules/typeorm/cli.js migration:revert -d dist/database/data-source.js
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = $1 AND "table_name" = $2 -- PARAMETERS: ["public","migrations"]
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+1 migrations are already loaded in the database.
+CreateItems1762800000000 is the last executed migration. It was executed on Mon Nov 10 2025 15:40:00 GMT-0300 (Brasilia Standard Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "items"
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1762800000000,"CreateItems1762800000000"]
+Migration CreateItems1762800000000 has been reverted successfully.
+query: COMMIT
+
+exit_code=0

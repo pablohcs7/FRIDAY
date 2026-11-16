@@ -1,0 +1,40 @@
+$ pnpm test
+$ tsc -p tsconfig.test.json && node --test dist/tests/*.test.js
+✔ trims product strings and normalizes SKU (1.514083ms)
+✔ rejects a string amount, malformed SKU, and short name (0.383083ms)
+✔ accepts only the disposable fixture destination (0.375666ms)
+✔ rejects missing and malformed targets (0.175ms)
+✔ rejects a different host, port, database, credentials, query, or fragment (0.165625ms)
+✔ importing the app module does not open a database connection (144.162875ms)
+✖ HTTP validates, persists, reads, and enforces the real MongoDB unique index (135.286334ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.804208
+
+✖ failing tests:
+
+test at dist/tests/mongodb.integration.test.js:7:1
+✖ HTTP validates, persists, reads, and enforces the real MongoDB unique index (135.286334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file://<local>/docs/validation/fixtures/nest-mongodb-profile/dist/tests/mongodb.integration.test.js:28:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[ELIFECYCLE] Test failed. See above for more details.
+
+exit=1

@@ -1,0 +1,1 @@
+{"expo":{"name":"FRIDAY 015 Fixture","slug":"friday015-expo-mobile","scheme":"friday015","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","plugins":["expo-router","expo-sqlite"],"android":{"package":"dev.friday.fixture015"},"experiments":{"typedRoutes":true}}}

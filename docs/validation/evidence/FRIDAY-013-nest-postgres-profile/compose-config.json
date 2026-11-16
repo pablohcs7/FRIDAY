@@ -1,0 +1,46 @@
+{
+  "name": "friday013",
+  "networks": {
+    "default": {
+      "name": "friday013_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "db": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "friday",
+        "POSTGRES_PASSWORD": "friday",
+        "POSTGRES_USER": "friday"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U friday -d friday"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 20
+      },
+      "image": "postgres:18.6-alpine",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "35413",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "no",
+      "tmpfs": [
+        "/var/lib/postgresql"
+      ]
+    }
+  }
+}

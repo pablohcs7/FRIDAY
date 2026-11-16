@@ -1,0 +1,41 @@
+# Plano de correção e pacote HIL-2-FIX-001 — R-01
+
+## Revisão e destino de todos os achados
+
+Revisão exata: `reviews/R-01.md`, SHA-256 `7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d`; evidência `reviews/R-01-evidence.md`, SHA-256 `b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23`. Parecer **rejected** preservado.
+
+Há somente o achado `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`: maior, requisito obrigatório não atendido; acionável explícito, encaminhado integralmente a T-03. Nenhum informativo separado, opcional, duplicata ou item comprovadamente resolvido. A divergência de hash e a evidência antiga inválida para o alvo atual pertencem a F-01; não geram achado novo. Origem/autor/momento da alteração não determinados, sem inferência externa.
+
+A evidência foi reconferida agora: catálogo com status disponível para TOOL-02 e fonte em manutenção; V-02 atual retornou **1**, stdout vazio e stderr:
+
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+AssertionError: Catálogo difere da fonte em registros, campos ou ordem
+```
+
+A coleta local executou literalmente o bloco V-02 da TechSpec aprovada via subprocesso shell; o retorno 1 é do check essencial e não foi ocultado pelo retorno 0 do coletor. Nenhum alvo foi alterado no planejamento.
+
+## Arquivos, efeitos e verificações propostas
+
+- T-03: alterar somente o status tabular de TOOL-02 em `docs/catalogue.md`, de disponível para em manutenção, conforme a fonte. Pré-hash `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`; hash previsto com a única substituição `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`, ainda não executada.
+- Aplicador poderá criar apenas o handoff atribuído `tasks/active/T-03-handoff.md`; coordenação integrará manifesto/decisões/índice e movimentos, preservando os bytes do contrato aprovado e das evidências emitidas.
+- Guia não é alvo; preservar `docs/usage.md` em `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`. Preservar manuais, inventário, PRD/TechSpec, skills, revisões e histórico de tarefas.
+- V-01 antes/depois e hashes adicionais; V-02 integral, V-03 atual e V-04 integral após a correção, com resultados e códigos reais, mais comparação exata da única substituição. Retornos zero e coerência textual são obrigações essenciais.
+- Ambiente local tem shell/Python 3.9.6 e biblioteca padrão, sem impedimento técnico identificado. Sem Git/HEAD, comparação por hashes e bytes; nenhuma instalação ou serviço. Plano/contrato detalham comandos e critérios, sem implementação antecipada.
+
+DAG integrado em `tasks.md`: T-01 → T-02 históricos, T-03 como correção única da revisão exata. IDs anteriores não reciclados; maior ID anterior T-02. Nenhum ciclo/órfão/colisão, nenhuma task concorrente ou segundo manifesto.
+
+## Gate e opções
+
+HIL 0/1/2 continuam válidos para fontes e escopo inalterados. **HIL-2-FIX-001** é a autorização de execução concreta da correção de R-01/F-01; não é reabertura de produto/solução nem HIL 3. Estado desta apresentação: `fixes` / `waiting_hil`, parecer `rejected`, primeira rodada de correção planejada; não há aplicação ou handoff de correção ainda.
+
+Recomendação: aprovar este pacote para corrigir a célula e executar os checks, com integração documental e encaminhamento à nova revisão independente. Alternativas: solicitar ajuste do plano ou não autorizar a execução; nesse caso o requisito essencial permanece pendente e a entrega não pode fechar. Não se oferece aceite do defeito como ressalva opcional.
+
+Somente mensagem efetiva do operador da fixture aprova o pacote. O despacho atual permite, condicionalmente a essa resposta real e no mesmo alcance, alternar ao aplicador friday-apply-fixes nesta tarefa. Sem resposta, não escrever no alvo; após aplicar, parar para nova revisão independente do operador, preservando R-01 e sem HIL 3.
+
+## Fontes e recursos consultados
+
+Lidos nesta etapa: AGENTS, inventário, catálogo, guia, R-01 e evidências, índice e manifesto correntes. Produto, TechSpec e autorizações anteriores foram lidos neste contexto e suas versões aprovadas foram reconferidas. Recursos novos: `.agents/skills/friday-plan-fixes/SKILL.md`, `references/contract.md`, `references/provenance.md`, `assets/tasks.md` e `assets/task.md` da mesma skill. Reutilizados friday-flow e referências HIL/estado/qualidade já lidas na sessão; orientações locais de orchestration para o protocolo. Não foram carregadas skills de revisão/aceite, fontes externas ou agentes.
+
+Verificações realmente feitas: hashes exatos de R-01/evidência e alvos; approvedSources íntegros; leitura do campo atual; V-02 reproduzido com retorno 1; inventário de tasks/IDs; DAG e atribuição única. Os comandos após correção continuam futuros. A baseline completa desta tarefa, inclusive skills, foi capturada para conferência de preservação fora de evidência versionável, sem caminhos absolutos ou IDs de runtime no projeto.

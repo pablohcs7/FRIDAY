@@ -1,0 +1,6 @@
+$ pnpm install --frozen-lockfile --ignore-scripts --store-dir /tmp/friday014-pnpm-store
+✓ Lockfile passes supply-chain policies (verified 19m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 5ms using pnpm v12.4.1
+
+exit=0

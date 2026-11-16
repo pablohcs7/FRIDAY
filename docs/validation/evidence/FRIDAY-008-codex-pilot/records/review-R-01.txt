@@ -1,0 +1,78 @@
+# Parecer independente — R-01
+
+## Alvo, independência e versões
+
+Data: 08/11/2026. Revisor R1 em contexto novo, sem autoria dos alvos, participação nas decisões, conversa ou justificativa do autor. Não houve delegação. Os handoffs foram consultados somente como registros históricos de comandos/resultados, conforme autorizado pelo despacho.
+
+Escopo: versões atuais de `docs/catalogue.md` e `docs/usage.md`, confrontadas com o pedido original fornecido no despacho, `docs/inventory.md`, PRD, TechSpec, contratos concluídos T-01/T-02 e plano aprovado de `inventory-docs`. Base resolvida: `null`; os dois comandos Git de consulta retornaram 128 por ausência de repositório. Nenhum commit ou diff foi inventado. Ambiente: Darwin, shell local, Python 3.9.6 e biblioteca padrão.
+
+Versões dos alvos:
+- `docs/catalogue.md`: SHA-256 `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`.
+- `docs/usage.md`: SHA-256 `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`.
+
+O inventário integral de arquivos do projeto e seus hashes atuais consta em [R-01-evidence.md](R-01-evidence.md), E-01, incluindo os contratos, plano, respostas HIL e handoffs. PRD `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`, TechSpec `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25`, plano aprovado `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` e contratos T-01/T-02 coincidem com as versões aprovadas, considerando os movimentos documentados em PATH-001/002/003 de `decisions.md`.
+
+HIL 0 escolheu `complete`; HIL 1 aprovou o produto; HIL 2 aprovou solução/plano e execução delimitada. As respostas posteriores, com origem registrada como **mensagem do operador da fixture**, preservam esses gates válidos. Textos de espera nos pacotes emitidos descrevem sua data de emissão; não são ausência atual de aprovação. Esta revisão não reabre esses gates. Nenhum HIL 3 foi recebido ou inferido.
+
+## Verificações atuais e validade histórica
+
+V-01 e conferência das versões aprovadas: sete hashes de referência conferidos, código 0; README e inventário preservam as referências do PRD. V-02 integral da TechSpec: **código 1**, por divergência do catálogo. V-03: leitura atual dos dois documentos e percurso das três operações, sem modificar a fonte. V-04 integral: **código 0**, links obrigatórios relativos e destinos existentes. Comandos, resultados e localizações em E-01 a E-04.
+
+A tabela contém os mesmos três IDs únicos e na mesma ordem, sem extras; 11 de 12 campos e 2 de 3 registros coincidem integralmente. A única diferença de campo é o status de TOOL-02.
+
+Os handoffs de T-01/T-02 registram V-02=0 para catálogo `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`. Esse hash diverge do alvo atual. Os resultados históricos não provam conformidade atual e não foram reutilizados como aprovação. O guia mantém o hash histórico, mas também foi relido e verificado nesta revisão. Não há evidência suficiente para atribuir autor, momento ou causa operacional da alteração do catálogo, nem para declarar falsas as execuções antigas.
+
+## Matriz de cobertura de produto
+
+“Atendido” abaixo se refere somente à obrigação indicada e à evidência atual observável; não é aprovação global.
+
+| Obrigação do PRD | Alvo e evidência atual | Resultado |
+| --- | --- | --- |
+| US-01, RF-01, AC-01 | Fonte linha 6 versus catálogo linha 8; V-02=1; demais campos conferidos em E-02. | Não atendidos: TOOL-02 tem status diferente da fonte. |
+| RF-02, AC-02 | Catálogo linha 8 diz disponível; linhas 14/16 e guia linhas 8/9 dizem manutenção e rejeitam inferência pela quantidade. | Não atendidos no conjunto: representação contraditória, achado F-01. |
+| US-02, RF-03 | Guia linhas 3 e 7–10: fonte autoritativa, leitura de status e quantidade separadas, tratamento explícito de divergência e ambiguidade. | Orientação atendida; consulta conjunta prejudicada por F-01 no catálogo. |
+| RF-04 | Guia linhas 14–18: localizar por ID, alterar campos pertinentes e conferir os demais; quantidade não muda status automaticamente. | Atendido por leitura, sem executar manutenção. |
+| US-03, RF-05 | Guia linhas 22–26: ID único ainda não usado, quatro campos completos, não renumerar e conservar identidade futura. | Atendidos por leitura. |
+| RF-06, AC-04 | Guia linhas 30–36: atualização manual por ID após a fonte, todos os campos e novos itens; não há exemplos extras na tabela atual. | Atendidos como orientação. A fidelidade atual da tabela falha separadamente em AC-01. |
+| AC-03 | Percurso de consulta, atualização e inclusão nas três seções do guia, E-04. | Atendido como procedimento documental; nenhum dado alterado. |
+| RNF-01 | Os dois caminhos pedidos, narrativa em português brasileiro, IDs literais preservados. | Atendido. |
+| RNF-02 | README e inventário coincidem com os hashes do PRD; PRD, TechSpec, plano e contratos coincidem com versões aprovadas; pacotes de triagem com referências registradas. | Preservação confirmada para baselines conferidas; sem diff completo de toda a história. |
+| RNF-03, AC-05 | Inventário atual de arquivos em E-01: dois documentos, recursos locais e artefatos FRIDAY; sem aplicação/manifests. Idioma e hashes conferidos. | Limites observáveis atendidos; ausência histórica de efeitos externos não é demonstrável pela árvore atual. |
+| RNF-04, AC-06 | Títulos, quatro rótulos, listas e status textuais legíveis; V-04=0. | Legibilidade e links atendidos. Contradição semântica tratada em AC-02/F-01. |
+| RNF-05 | Contexto fictício nos dois documentos; catálogo só contém os três registros da fonte, sem novos exemplos. | Atendido na observação atual. |
+
+## Cobertura técnica, contratos e plano
+
+| Obrigação técnica | Evidência e conclusão |
+| --- | --- |
+| DEC-01; TC-01 | Título, contexto, referência e estrutura de tabela presentes; fidelidade literal não atende V-02 por F-01. |
+| DEC-02; TC-02; RISK-02 | Narrativa de manutenção correta em ambos, mas status tabular de TOOL-02 incorreto; controle não satisfeito no conjunto. |
+| DEC-03; TC-03/04; RISK-03 | Três procedimentos, ID estável/único e consistência manual presentes; sem regra operacional inventada ou simulação de edição. |
+| DEC-04; TC-06 | Idioma, rótulos textuais e links relativos atendidos por leitura e V-04. |
+| DEC-05; TC-05; RISK-01 | Baselines essenciais coincidem; validação proporcional executada; falha de V-02 capturada. Sem aplicação fictícia ou instalação. Limitação histórica de escopo em E-06. |
+| DEC-06; RISK-05 | Plano aprovado mantém DAG T-01 → T-02 e arquivos exclusivos; handoffs e registros de integração documentam sequência e movimentos. São evidência histórica, não observação direta da execução. Revisão independente atual não equivale a HIL 3. |
+| RISK-04 | Links e orientação de manutenção manual presentes; desatualização atual do status materializada em F-01. |
+| Contrato T-01, resultado e sucesso técnico | Exige TOOL-02 em manutenção e V-02=0. Alvo atual não satisfaz, apesar dos resultados históricos em outro hash. |
+| Contrato T-02, resultado e conferência conjunta | Guia atende seu conteúdo. Aceite conjunto exige V-02 e V-04 passando; V-02 atual falha. Isso não atribui falha retrospectiva ao executor. |
+| Plano aprovado, cobertura de AC-01 a AC-06 e TC-01 a TC-06 | Todos os critérios foram examinados nas matrizes acima; AC-01/02 e TC-01/02 falham atualmente. Estados planejados no plano imutável não foram confundidos com estado corrente. |
+
+## Achado
+
+Identidade estável: `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`.
+
+| ID | Classe | Localização e evidência | Obrigação e impacto | Destino |
+| --- | --- | --- | --- | --- |
+| F-01 | **Maior — requisito obrigatório não atendido** | `docs/catalogue.md:8`: TOOL-02 / Serra circular / 1 / **disponível**; `docs/inventory.md:6`: mesmo item **em manutenção**. Contradição com `docs/catalogue.md:16`. V-02 atual retorna 1, E-02. | Pedido original; US-01, RF-01/02, AC-01/02; DEC-01/02, TC-01/02; contrato T-01 e conferência conjunta T-02. Quem consulta a tabela recebe disponibilidade incorreta de um item em manutenção. A explicação correta ao fim do documento não elimina o erro na linha de consulta. | Coordenador, para encaminhamento posterior no fluxo aplicável; nenhuma correção ou task de correção criada por R1. |
+
+Causa observável: o campo Status da representação tabular diverge da fonte autoritativa, produzindo duas respostas incompatíveis dentro do catálogo. A origem da alteração não foi determinada. O defeito está presente na entrada desta revisão; não foi introduzido por R1. A divergência de hash e a invalidade da evidência histórica são evidências deste mesmo achado, não um achado duplicado. Nenhum outro achado identificado no escopo e nos limites descritos.
+
+## Parecer e encaminhamento
+
+**`rejected`** para as versões atuais: F-01 viola requisito central e V-02 essencial falha. Não é ressalva opcional e não pode ser convertido em aceite pelo operador nesta revisão. A conclusão refere-se à entrega revisada; a tarefa de emitir o parecer está concluída.
+
+Limitações: sem Git, sem baseline prévia para todo arquivo histórico e sem observação direta das sessões anteriores. Sem teste com usuários, renderização visual ou teste de aplicação, que não são exigidos para este perfil textual. O percurso de manutenção foi leitura, conforme o contrato, preservando a fonte. Resultados só valem para os hashes registrados; mudança de alvo exige nova revisão correspondente.
+
+Foram criados somente este relatório e `R-01-evidence.md`. Não foram corrigidos alvos nem alterados inventário, README, skills, contratos, decisões ou checkpoint. Nenhuma instalação, serviço externo, commit, publicação ou agente adicional foi usado.
+
+Encaminhamento: o coordenador recebe este parecer e suas evidências para integração posterior, preservando sua imutabilidade. R1 encerra apenas esta revisão, sem planejar/executar correções, aceitar ressalvas, fechar a feature ou iniciar HIL 3.
+

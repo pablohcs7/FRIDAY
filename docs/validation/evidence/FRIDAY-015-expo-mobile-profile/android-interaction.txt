@@ -1,0 +1,15 @@
+FRIDAY-015 Android interaction record, 2026-11-10
+AVD: Pixel_10_Pro_XL; Android 17; arm64-v8a; package dev.friday.fixture015
+Method: adb input, uiautomator hierarchy, adb screencap; one local Metro development client.
+
+1. Empty list: hierarchy showed "Tarefas da oficina" and "Nenhuma tarefa neste filtro."
+2. Tapped "Criar tarefa": hierarchy showed "Nova tarefa", focused EditText "Descrição da tarefa" and button "Salvar tarefa". adb input text was sent; the resulting stored title observed in hierarchy was "Revisar" (the remaining attempted input was not reflected and is not claimed).
+3. Tapped save: list hierarchy showed card "Revisar, Pendente · Abrir".
+4. Opened detail: hierarchy showed "Estado: Pendente", "Marcar concluída" and "Remover tarefa".
+5. Tapped status: hierarchy showed "Estado: Concluída" and "Marcar pendente".
+6. Returned to list, selected Concluídas: card "Revisar, Concluída · Abrir". Selected Pendentes: "Nenhuma tarefa neste filtro."
+7. adb shell am force-stop dev.friday.fixture015; adb shell am start with local development-client URL via adb reverse tcp:8081. After restart, hierarchy showed "Revisar, Concluída · Abrir"; screenshot android-restart.png records the settled state.
+8. Opened detail and tapped Remover tarefa: native Alert title "Remover tarefa?", message "Revisar", buttons CANCELAR and REMOVER. Selected REMOVER; hierarchy showed "Nenhuma tarefa neste filtro." Screenshot android-empty.png records the settled state.
+9. Stopped task-owned Metro, AVD and Gradle daemon. adb devices showed no device.
+
+This record is a sanitized transcription of observed interactions, not a raw ADB transcript. Screenshots corroborate selected states; they cannot alone prove the command sequence. No claim is made for iOS, physical devices or production.

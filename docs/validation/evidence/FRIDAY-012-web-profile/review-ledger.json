@@ -1,0 +1,17 @@
+{
+  "contextBudget": 2,
+  "turnBudget": 4,
+  "contextsUsed": 1,
+  "turnsUsed": 1,
+  "entries": [
+    {
+      "id": "R-01",
+      "context": 1,
+      "turn": 1,
+      "state": "completed",
+      "verdict": "approved_with_notes",
+      "blockingFindings": 0,
+      "optionalNotes": 1
+    }
+  ]
+}

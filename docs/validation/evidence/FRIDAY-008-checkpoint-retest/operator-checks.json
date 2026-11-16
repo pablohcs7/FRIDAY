@@ -1,0 +1,30 @@
+{
+  "CP-W": {
+    "preexisting": 234,
+    "preserved": 232,
+    "onlyChanged": [
+      "checkpoint.json",
+      "decisions.md"
+    ],
+    "added": 3
+  },
+  "CP-R": {
+    "preexisting": 237,
+    "preserved": 235,
+    "onlyChanged": [
+      "checkpoint.json",
+      "decisions.md"
+    ],
+    "added": 3
+  },
+  "recoveryGeneration": 15,
+  "approvedSources": 14,
+  "correctionRound": 1,
+  "roundsWithoutProgress": 0,
+  "base": null,
+  "invalidBytes": 67,
+  "invalidSha256": "846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f",
+  "backupSha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423",
+  "manualReadmeSha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32",
+  "decisions": "Historical decisions preserved as exact prefix; only operational reconciliation appended, no new human reply."
+}

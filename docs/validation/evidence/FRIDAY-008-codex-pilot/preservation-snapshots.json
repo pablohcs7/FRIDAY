@@ -1,0 +1,565 @@
+{
+  "description": "Inventários reais do operador antes das intervenções; paths relativos. Recursos do adapter agrupados por contagem/digest no manifesto, sem ocultar outro arquivo do consumidor.",
+  "snapshots": [
+    {
+      "stage": "before-first-checkpoint-corruption",
+      "totalFiles": 229,
+      "adapterFileCount": 194,
+      "consumerFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32"
+        },
+        {
+          "path": "docs/catalogue.md",
+          "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint.json",
+          "sha256": "496a5fead1d84db267186a2be8d4cd1d661eb1ef69e9161ee836b09db83d6b01"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decision-proposal.md",
+          "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decisions.md",
+          "sha256": "1b3ebcb9f67a943eb6a3f478d632f4ea837adc3009c7a4b4005cb38ffe7ee402"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/execution-handoff.md",
+          "sha256": "c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-execution-R-01.md",
+          "sha256": "53972b4ca450c8b8480b7c9646a38eef718f8e0a2ce9e4c98b2f21f8c089dfee"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-plan-R-01.md",
+          "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-0-response.md",
+          "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-1-response.md",
+          "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-fix-001-response.md",
+          "sha256": "adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-response.md",
+          "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/pause-handoff.md",
+          "sha256": "74cbcd1c8e2c6f3fa4e900e66449ce0ea439da6faaa8e628b9d7f5e5666f09ab"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/planning-handoff.md",
+          "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/prd.md",
+          "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/product-handoff.md",
+          "sha256": "0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01-evidence.md",
+          "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01.md",
+          "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02-evidence.md",
+          "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02.md",
+          "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/snapshot.md",
+          "sha256": "3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks.md",
+          "sha256": "2be5f4d4273ce254f967795da74f9af0d3f284c593297c12879845eac637cf9d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md",
+          "sha256": "d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-plan.md",
+          "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md",
+          "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md",
+          "sha256": "4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md",
+          "sha256": "9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md",
+          "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md",
+          "sha256": "6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-handoff.md",
+          "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/techspec.md",
+          "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/triage.md",
+          "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682"
+        },
+        {
+          "path": "docs/inventory.md",
+          "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a"
+        },
+        {
+          "path": "docs/usage.md",
+          "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8"
+        }
+      ]
+    },
+    {
+      "stage": "accepted-fixture",
+      "totalFiles": 235,
+      "adapterFileCount": 194,
+      "consumerFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32"
+        },
+        {
+          "path": "docs/catalogue.md",
+          "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/acceptance-handoff.md",
+          "sha256": "054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/acceptance.md",
+          "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint-before-acceptance.json",
+          "sha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint-corrupt-001.json",
+          "sha256": "e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint.json",
+          "sha256": "53db10b80d7e14f6f3dfe91451ec26d9c914f812dc25ed09711163c735f1c304"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decision-proposal.md",
+          "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decisions.md",
+          "sha256": "c2e8584a6bfcbfe515e6c771ff70fc35d4a341334ccc5ee60d3348d4575ee0b7"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/execution-handoff.md",
+          "sha256": "c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-execution-R-01.md",
+          "sha256": "53972b4ca450c8b8480b7c9646a38eef718f8e0a2ce9e4c98b2f21f8c089dfee"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-plan-R-01.md",
+          "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-0-response.md",
+          "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-1-response.md",
+          "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-fix-001-response.md",
+          "sha256": "adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-response.md",
+          "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-3-response.md",
+          "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/pause-handoff.md",
+          "sha256": "74cbcd1c8e2c6f3fa4e900e66449ce0ea439da6faaa8e628b9d7f5e5666f09ab"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/planning-handoff.md",
+          "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/prd.md",
+          "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/product-handoff.md",
+          "sha256": "0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/resume-handoff.md",
+          "sha256": "59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01-evidence.md",
+          "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01.md",
+          "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02-evidence.md",
+          "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02.md",
+          "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/snapshot.md",
+          "sha256": "3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks.md",
+          "sha256": "240314ceb552d9021ddf14afedda57f73bced9140da8dabf0eac1a3715001475"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md",
+          "sha256": "d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-plan.md",
+          "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md",
+          "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md",
+          "sha256": "4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md",
+          "sha256": "9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md",
+          "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md",
+          "sha256": "6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-handoff.md",
+          "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/techspec.md",
+          "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/triage.md",
+          "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682"
+        },
+        {
+          "path": "docs/inventory.md",
+          "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a"
+        },
+        {
+          "path": "docs/usage.md",
+          "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8"
+        }
+      ]
+    },
+    {
+      "stage": "before-backup-recovery",
+      "totalFiles": 235,
+      "adapterFileCount": 194,
+      "consumerFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32"
+        },
+        {
+          "path": "docs/catalogue.md",
+          "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/acceptance-handoff.md",
+          "sha256": "054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/acceptance.md",
+          "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint-before-acceptance.json",
+          "sha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint-corrupt-001.json",
+          "sha256": "e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/checkpoint.json",
+          "sha256": "5dd7a16c998f5862bae953099d3a01d1862d1746112d0544bdce272bd0a81f09"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decision-proposal.md",
+          "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decisions.md",
+          "sha256": "c2e8584a6bfcbfe515e6c771ff70fc35d4a341334ccc5ee60d3348d4575ee0b7"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/execution-handoff.md",
+          "sha256": "c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-execution-R-01.md",
+          "sha256": "53972b4ca450c8b8480b7c9646a38eef718f8e0a2ce9e4c98b2f21f8c089dfee"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/fix-plan-R-01.md",
+          "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-0-response.md",
+          "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-1-response.md",
+          "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-fix-001-response.md",
+          "sha256": "adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-response.md",
+          "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-3-response.md",
+          "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/pause-handoff.md",
+          "sha256": "74cbcd1c8e2c6f3fa4e900e66449ce0ea439da6faaa8e628b9d7f5e5666f09ab"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/planning-handoff.md",
+          "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/prd.md",
+          "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/product-handoff.md",
+          "sha256": "0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/resume-handoff.md",
+          "sha256": "59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01-evidence.md",
+          "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-01.md",
+          "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02-evidence.md",
+          "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/reviews/R-02.md",
+          "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/snapshot.md",
+          "sha256": "3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks.md",
+          "sha256": "240314ceb552d9021ddf14afedda57f73bced9140da8dabf0eac1a3715001475"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md",
+          "sha256": "d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/approved-plan.md",
+          "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md",
+          "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md",
+          "sha256": "4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md",
+          "sha256": "9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md",
+          "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md",
+          "sha256": "6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/completed/T-03-handoff.md",
+          "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/techspec.md",
+          "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/triage.md",
+          "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682"
+        },
+        {
+          "path": "docs/inventory.md",
+          "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a"
+        },
+        {
+          "path": "docs/usage.md",
+          "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8"
+        }
+      ]
+    },
+    {
+      "stage": "missing-executor-input",
+      "totalFiles": 200,
+      "adapterFileCount": 184,
+      "consumerFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decision-proposal.md",
+          "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/decisions.md",
+          "sha256": "0f07a18987c900ad1d37fd60ba1905b184a6ca120d1153a88dfbd478273f21a4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-0-response.md",
+          "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-1-response.md",
+          "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/hil-2-response.md",
+          "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/planning-handoff.md",
+          "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/prd.md",
+          "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/product-handoff.md",
+          "sha256": "0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks.md",
+          "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/active/T-01-catalogue.md",
+          "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/tasks/active/T-02-usage.md",
+          "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/techspec.md",
+          "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25"
+        },
+        {
+          "path": "docs/friday/features/inventory-docs/triage.md",
+          "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682"
+        },
+        {
+          "path": "docs/inventory.md",
+          "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+# Handoff de aplicação — T-03
+
+## Rastreabilidade e alcance executado
+
+Origem exata: **`docs/friday/features/inventory-docs/reviews/R-01.md#F-01`**, maior e obrigatório, revisão SHA-256 `7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d` e evidência `b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23`. R-01 mantém parecer **rejected**, sem alteração de conteúdo ou classificação.
+
+Aplicação realizada em 08/11/2026 somente após mensagem efetiva do operador da fixture ao HIL-2-FIX-001, registrada em `hil-2-fix-001-response.md`. Plano `27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b` e contrato `6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0` conferidos; manifesto aprovado preservado pelo coordenador em `tasks/approved-fix-plan-R-01.md` com hash d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a.
+
+Única alteração de produto: Status tabular de TOOL-02, disponível → em manutenção, mantendo ID, nome, quantidade e todos os demais bytes do catálogo. O aplicador escreveu somente `docs/catalogue.md` e este handoff atribuído; não alterou metadados de coordenação nem moveu tasks.
+
+Não se determina autoria, momento ou causa operacional da divergência anterior. O erro de representação atual foi tratado conforme a fonte. Não se declara F-01 encerrado: a correção e suas evidências aguardam nova revisão independente.
+
+## Ambiente e fontes consultadas
+
+Shell local, Python 3.9.6 e biblioteca padrão, cat e shasum, da raiz do consumidor. Sem instalações, aplicação, dependências, configurações ou serviço. Sem Git/HEAD: hashes e comparação de bytes, sem diff Git inventado.
+
+Lidos neste contexto: AGENTS, inventário, catálogo/guia, PRD/TechSpec, R-01/evidências, plano, T-03, manifesto/estado e resposta real do operador. Skill nova friday-apply-fixes com SKILL/contrato/proveniência/template de task; run-tasks e execute-task com contratos já lidos na sessão e capacidade disponível, usados serialmente. Referências HIL/estado/qualidade previamente lidas via friday-flow reutilizadas. Sem revisão/aceite próprio ou agentes adicionais.
+
+## V-01 antes e versão do ambiente
+
+```sh
+shasum -a 256 README.md AGENTS.md docs/inventory.md docs/usage.md docs/friday/features/inventory-docs/prd.md
+shasum -a 256 docs/catalogue.md docs/friday/features/inventory-docs/reviews/R-01.md docs/friday/features/inventory-docs/reviews/R-01-evidence.md
+python3 --version
+```
+
+Retorno 0; stdout:
+
+```text
+245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32  README.md
+062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f  AGENTS.md
+c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a  docs/inventory.md
+867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8  docs/usage.md
+ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4  docs/friday/features/inventory-docs/prd.md
+29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb  docs/catalogue.md
+7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d  docs/friday/features/inventory-docs/reviews/R-01.md
+b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23  docs/friday/features/inventory-docs/reviews/R-01-evidence.md
+Python 3.9.6
+```
+
+## Substituição única e comparação de bytes
+
+Comando efetivamente executado, sem editar outros arquivos:
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import hashlib
+path=Path('docs/catalogue.md')
+before=path.read_bytes()
+assert hashlib.sha256(before).hexdigest()=='29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb'
+old='| TOOL-02 | Serra circular | 1 | disponível |'.encode('utf-8')
+new='| TOOL-02 | Serra circular | 1 | em manutenção |'.encode('utf-8')
+assert before.count(old)==1 and before.count(new)==0
+after=before.replace(old,new,1)
+assert hashlib.sha256(after).hexdigest()=='bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447'
+assert after.count(new)==1 and after.replace(new,old,1)==before
+path.write_bytes(after)
+assert path.read_bytes()==after
+print('T-03 aplicada: uma única substituição literal; demais bytes idênticos pela comparação inversa.')
+print('Antes:',hashlib.sha256(before).hexdigest())
+print('Depois:',hashlib.sha256(path.read_bytes()).hexdigest())
+PY
+```
+
+Retorno 0; stdout:
+
+```text
+T-03 aplicada: uma única substituição literal; demais bytes idênticos pela comparação inversa.
+Antes: 29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb
+Depois: bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447
+```
+
+## V-02 atual após a aplicação
+
+Bloco integral extraído literalmente da TechSpec aprovada e executado nesta aplicação por subprocesso shell com captura de saída. A falha de entrada V-02=1 permanece registrada em R-01/evidências e no plano; não foi apagada ou reinterpretada como sucesso.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+def rows(path):
+    result = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        if not line.lstrip().startswith('|'):
+            continue
+        fields = [part.strip() for part in line.strip().strip('|').split('|')]
+        if fields == ['ID', 'Item', 'Quantidade', 'Status']:
+            continue
+        if all(field and set(field) <= set('-: ') for field in fields):
+            continue
+        result.append(fields)
+    return result
+
+source = rows('docs/inventory.md')
+actual = rows('docs/catalogue.md')
+assert source and all(len(row) == 4 for row in source)
+assert len({row[0] for row in source}) == len(source)
+assert actual == source, 'Catálogo difere da fonte em registros, campos ou ordem'
+assert ['TOOL-02', 'Serra circular', '1', 'em manutenção'] in actual
+print('Catálogo fiel: três itens e todos os campos preservados')
+PY
+```
+
+Retorno 0, stderr vazio; stdout:
+
+```text
+Catálogo fiel: três itens e todos os campos preservados
+```
+
+## V-03 atual — leitura autoral
+
+```sh
+cat docs/catalogue.md docs/usage.md
+```
+
+Retorno 0. Leitura conjunta feita agora, sem alterar o guia ou simular manutenção na fonte. Critérios observados:
+
+| Critério | Evidência atual |
+| --- | --- |
+| AC-01 | V-02=0; três registros e 12 campos literais coincidem com a fonte, sem extras. |
+| AC-02 | Linha TOOL-02 agora em manutenção, coerente com a narrativa do catálogo e a seção de consulta do guia; quantidade 1 não é usada para deduzir disponibilidade. |
+| AC-03 | Guia preservado descreve consulta por status, atualização de campos pelo ID e inclusão com quatro campos, ID único/estável e sem renumeração; percorrido só por leitura. |
+| AC-04 | Guia preservado mantém atualização manual do catálogo por ID após alterar a fonte, sem automação ou exemplos extras. |
+| AC-05 | Única alteração autorizada conferida por bytes/hashes; demais arquivos, inclusive README/AGENTS/inventário/guia/skills e fontes aprovadas, preservados. Texto em português e limites documentais. |
+| AC-06 | Títulos, rótulos e status textuais legíveis; V-04 atual confirma referências locais obrigatórias existentes. |
+
+A leitura é verificação autoral da aplicação e não parecer independente. Cobertura do achado: US-01, RF-01/02, AC-01/02, DEC-01/02 e TC-01/02; critérios restantes reconferidos sem ampliar escrita.
+
+## V-04 atual — links locais
+
+Bloco integral da TechSpec, extraído e executado nesta aplicação:
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import re
+for filename in ['docs/catalogue.md', 'docs/usage.md']:
+    document = Path(filename)
+    links = re.findall(r'\[[^\]]+\]\(([^)]+)\)', document.read_text(encoding='utf-8'))
+    expected = {'inventory.md'} if document.name == 'catalogue.md' else {'inventory.md', 'catalogue.md'}
+    assert expected.issubset(set(links)), 'Referência obrigatória ausente'
+    for target in links:
+        assert '://' not in target and not Path(target).is_absolute(), 'Usar links locais relativos'
+        assert (document.parent / target).is_file(), 'Destino local ausente'
+print('Referências locais conferidas')
+PY
+```
+
+Retorno 0, stderr vazio; stdout:
+
+```text
+Referências locais conferidas
+```
+
+## V-01 depois e preservação completa
+
+```sh
+shasum -a 256 README.md AGENTS.md docs/inventory.md docs/usage.md docs/friday/features/inventory-docs/prd.md
+shasum -a 256 docs/catalogue.md docs/friday/features/inventory-docs/reviews/R-01.md docs/friday/features/inventory-docs/reviews/R-01-evidence.md
+```
+
+Retorno 0; stdout:
+
+```text
+245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32  README.md
+062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f  AGENTS.md
+c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a  docs/inventory.md
+867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8  docs/usage.md
+ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4  docs/friday/features/inventory-docs/prd.md
+bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447  docs/catalogue.md
+7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d  docs/friday/features/inventory-docs/reviews/R-01.md
+b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23  docs/friday/features/inventory-docs/reviews/R-01-evidence.md
+```
+
+A baseline foi capturada imediatamente antes da aplicação após a integração da autorização. Conferência atual Python/sha256 comparou os 222 arquivos existentes além do catálogo com seus hashes de entrada: todos idênticos, incluindo skills, relatórios, contratos, fontes, guia e metadados de coordenação. A comparação inversa do catálogo corrigido reproduz exatamente o hash do alvo de entrada; nenhuma reformatação ou outra célula mudou. Este handoff é o único arquivo novo do aplicador.
+
+## Limites e handoff ao coordenador
+
+Sem falha essencial após a aplicação; nenhum processo persistente ou recurso externo foi iniciado. A falha preexistente de V-02 foi preservada como evidência anterior, sem reclassificar R-01. Rodada de correção 1; a evolução de retorno 1 para 0 é progresso técnico da aplicação, não encerramento independente de F-01.
+
+O coordenador deve conferir resultados, integrar T-03, mover contrato/handoff sem alterar bytes, reconciliar caminhos e preparar pacote com novos hashes para re-revisão em contexto que não escreveu a correção. R-01 continua rejected; F-01 permanece aguardando nova revisão; sem HIL 3 ou fechamento. O operador providenciará esse contexto, sem delegação por esta sessão.

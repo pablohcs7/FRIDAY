@@ -1,0 +1,938 @@
+{
+  "README.md": {
+    "sha256": "245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32",
+    "bytes": 267
+  },
+  "AGENTS.md": {
+    "sha256": "062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f",
+    "bytes": 1062
+  },
+  ".agents/skills/friday-plan-tasks/SKILL.md": {
+    "sha256": "425961d0ce2db6277aaad52cc370a8399186f6c4221b9f290ba715174d7511a7",
+    "bytes": 1099
+  },
+  ".agents/skills/friday-plan-tasks/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-plan-tasks/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-plan-tasks/references/provenance.md": {
+    "sha256": "2cd9ecfb438fc469f23568151c51f20adaa3254a16fe11fbc82f8ff76b1da962",
+    "bytes": 7077
+  },
+  ".agents/skills/friday-plan-tasks/references/contract.md": {
+    "sha256": "9ea5b60150c43ee313db040896c77d48fcfd0ad5be78349eb645306892696b85",
+    "bytes": 2972
+  },
+  ".agents/skills/friday-plan-tasks/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-plan-tasks/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-plan-tasks/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-tasks/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-tasks/assets/tasks.md": {
+    "sha256": "452492039d346eb43e403ff3252b0745326ed72067b8874dc1e3f28e9d261b29",
+    "bytes": 913
+  },
+  ".agents/skills/friday-plan-tasks/assets/task.md": {
+    "sha256": "1b596d79199d56e12bba3bdc5091c103fe75f814b35ea1d21e76afa67eccd8ef",
+    "bytes": 876
+  },
+  ".agents/skills/friday-review-design/SKILL.md": {
+    "sha256": "f57ed56c0756a58f0a469e1ce15ec6cf7c459bdaa69c0c3c80254515f748f3ac",
+    "bytes": 1144
+  },
+  ".agents/skills/friday-review-design/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-review-design/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-review-design/references/provenance.md": {
+    "sha256": "c2a40819b6e676af7c9b54f3c1d1f85c10bf2534d621e377f90fcffee453d30a",
+    "bytes": 6556
+  },
+  ".agents/skills/friday-review-design/references/contract.md": {
+    "sha256": "ba6e31dbd089314b603a7978527f3de9da36a9b815f1a8360b5c36ba3b687987",
+    "bytes": 3372
+  },
+  ".agents/skills/friday-review-design/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-review-design/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-review-design/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-review-design/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-review-design/assets/design-review.md": {
+    "sha256": "1d42f06b61e3b8646d1aff584dbd8352efa2a2a741652109a1bc31d47d1ced1e",
+    "bytes": 993
+  },
+  ".agents/skills/friday-plan-refactor/SKILL.md": {
+    "sha256": "8c67c5e2b1c7901158d0c6b10d706d4a328197013bb005f533499c61a1adfeb0",
+    "bytes": 1140
+  },
+  ".agents/skills/friday-plan-refactor/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-plan-refactor/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-plan-refactor/references/provenance.md": {
+    "sha256": "4f011aac9f16c8e0824eb66c356b9e2a19afec7b40428d4b5b2a897152add011",
+    "bytes": 7454
+  },
+  ".agents/skills/friday-plan-refactor/references/contract.md": {
+    "sha256": "ea413d356ee6886496746fc3a56d64e52c7368976bb7e28ca02913b7b8de7c97",
+    "bytes": 3149
+  },
+  ".agents/skills/friday-plan-refactor/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-plan-refactor/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-plan-refactor/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-refactor/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-refactor/assets/prd.md": {
+    "sha256": "78ca139b50999b9ed2b962de076c8dbc1a85a210c66f25d2db29f23b01baaa09",
+    "bytes": 1133
+  },
+  ".agents/skills/friday-plan-refactor/assets/techspec.md": {
+    "sha256": "345ab0dff643dd7f31631520cc6df322c5a64206642e555117fbed356b51d9a5",
+    "bytes": 1589
+  },
+  ".agents/skills/friday-plan-fixes/SKILL.md": {
+    "sha256": "1ff05f2e6723c570116e1f7c12439e11c630af660ec2c84ca5d6ea5d9151bca8",
+    "bytes": 1121
+  },
+  ".agents/skills/friday-plan-fixes/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-plan-fixes/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-plan-fixes/references/provenance.md": {
+    "sha256": "599eb4d6b315543485a734eb149f3735af17b0f1169b36369863c465dcc5dded",
+    "bytes": 6673
+  },
+  ".agents/skills/friday-plan-fixes/references/contract.md": {
+    "sha256": "bbcb1fdf6edcffd852856ca6c829c85fe7310e055ff9666ce39f0115c2965529",
+    "bytes": 3077
+  },
+  ".agents/skills/friday-plan-fixes/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-plan-fixes/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-plan-fixes/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-fixes/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-fixes/assets/tasks.md": {
+    "sha256": "452492039d346eb43e403ff3252b0745326ed72067b8874dc1e3f28e9d261b29",
+    "bytes": 913
+  },
+  ".agents/skills/friday-plan-fixes/assets/task.md": {
+    "sha256": "1b596d79199d56e12bba3bdc5091c103fe75f814b35ea1d21e76afa67eccd8ef",
+    "bytes": 876
+  },
+  ".agents/skills/friday-run-tasks/SKILL.md": {
+    "sha256": "4769bf470f7237e972eaca0a413f2bf5f535e586b05ba6972a934c44e43d7ebd",
+    "bytes": 1111
+  },
+  ".agents/skills/friday-run-tasks/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-run-tasks/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-run-tasks/references/provenance.md": {
+    "sha256": "04a686c750c596a0f18a4cd2f1ab5587849f7715df88129285242e5e67dace15",
+    "bytes": 6108
+  },
+  ".agents/skills/friday-run-tasks/references/contract.md": {
+    "sha256": "c0148e852239fc68de8b8ee1c7cd78ae028821895cad902324707447c65aa5b0",
+    "bytes": 3430
+  },
+  ".agents/skills/friday-run-tasks/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-run-tasks/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-run-tasks/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-run-tasks/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-run-tasks/assets/tasks.md": {
+    "sha256": "452492039d346eb43e403ff3252b0745326ed72067b8874dc1e3f28e9d261b29",
+    "bytes": 913
+  },
+  ".agents/skills/friday-plan-remediation/SKILL.md": {
+    "sha256": "5afb07d71df35d96807254e6a953451a861e6662bf6d04755021618d5863e184",
+    "bytes": 1166
+  },
+  ".agents/skills/friday-plan-remediation/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-plan-remediation/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-plan-remediation/references/provenance.md": {
+    "sha256": "8d7401a2a1f58cfa64b55228d592559b5e0e0d52e5ed0d97e8d48940fa17dfda",
+    "bytes": 6372
+  },
+  ".agents/skills/friday-plan-remediation/references/contract.md": {
+    "sha256": "f1095f9025d24f41f0e3fc21f438dc134553abe08bab02e2444a5fc147d70e8e",
+    "bytes": 3140
+  },
+  ".agents/skills/friday-plan-remediation/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-plan-remediation/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-plan-remediation/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-remediation/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-remediation/assets/remediation.md": {
+    "sha256": "43eb6a069fe0a43017759a82b517bbd3399c7878d21fa302211461f0d1955ced",
+    "bytes": 787
+  },
+  ".agents/skills/friday-specify-product/SKILL.md": {
+    "sha256": "38903757a9ec496fba87272230c768e98d662f826008d555c4099387ca69c0eb",
+    "bytes": 1125
+  },
+  ".agents/skills/friday-specify-product/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-specify-product/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-specify-product/references/provenance.md": {
+    "sha256": "e6d843e3911eba4eb66a5a33ca6c5c7bd65e7bdd946d9274f3d34957670fb324",
+    "bytes": 6506
+  },
+  ".agents/skills/friday-specify-product/references/contract.md": {
+    "sha256": "5e9f5040e5935adc61ebfdd24977149419bfbd497dc16e5f9a65152f63e621b9",
+    "bytes": 2989
+  },
+  ".agents/skills/friday-specify-product/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-specify-product/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-specify-product/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-specify-product/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-specify-product/assets/prd.md": {
+    "sha256": "78ca139b50999b9ed2b962de076c8dbc1a85a210c66f25d2db29f23b01baaa09",
+    "bytes": 1133
+  },
+  ".agents/skills/friday-plan-product/SKILL.md": {
+    "sha256": "d5af7023e884b35c79cad30723cdec5ee3448e4febc121c4abbdd7c51e402aa4",
+    "bytes": 1133
+  },
+  ".agents/skills/friday-plan-product/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-plan-product/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-plan-product/references/provenance.md": {
+    "sha256": "20538947c704c7a6e5b9dd88c5a4877f0bb8142455d3753039b7a6bb9f5f9c65",
+    "bytes": 6436
+  },
+  ".agents/skills/friday-plan-product/references/contract.md": {
+    "sha256": "44a7fb64cfd0e7a180c2613e7f0b57e523f974b3bd2d6d797ec32e0e2f5f6a9a",
+    "bytes": 2813
+  },
+  ".agents/skills/friday-plan-product/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-plan-product/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-plan-product/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-product/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-plan-product/assets/product-plan.md": {
+    "sha256": "f979a8318614d745ebfda2bb3853232af818e6da070f69385ac7d4c7d7af2b66",
+    "bytes": 765
+  },
+  ".agents/skills/friday-flow/SKILL.md": {
+    "sha256": "6b7ef05eda6068796f43e742c0f4d40915764713556858659b9972b5c3ef8fef",
+    "bytes": 1107
+  },
+  ".agents/skills/friday-flow/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-flow/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-flow/references/provenance.md": {
+    "sha256": "1de0b0ac6fbd5143342b27098a3976a51f3ff0be4897fe7071637f2102ab5680",
+    "bytes": 6780
+  },
+  ".agents/skills/friday-flow/references/contract.md": {
+    "sha256": "98eb7e20df0ff8ba2d123a9bb5bcdc2cbe3cc68eb0885b0bffb2527ab3800be8",
+    "bytes": 4441
+  },
+  ".agents/skills/friday-flow/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-flow/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-flow/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-flow/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-flow/assets/checkpoint.example.json": {
+    "sha256": "4dae6c0d53f29627508e89558ce50ddeff96d63476f5dd8f0749756f815018d4",
+    "bytes": 792
+  },
+  ".agents/skills/friday-flow/assets/decisions.md": {
+    "sha256": "9193d436bbbc53cd9983cd230d6220663beba52939b89699a9ad36f50d6b1a44",
+    "bytes": 727
+  },
+  ".agents/skills/friday-apply-fixes/SKILL.md": {
+    "sha256": "e8113e712dc52a503fa44b1f467f6a14b0ee647cb0e7791d24ab76fb4f332b2a",
+    "bytes": 1131
+  },
+  ".agents/skills/friday-apply-fixes/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-apply-fixes/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-apply-fixes/references/provenance.md": {
+    "sha256": "ed991122df84ca0a3304e0998e1c3f2bfee3fd379a5ca08cbaee49b86c870baf",
+    "bytes": 6287
+  },
+  ".agents/skills/friday-apply-fixes/references/contract.md": {
+    "sha256": "bbae7d6d7db11abfad1ef7fe6292fad590195f7544ae9bbcb817d78ce2566ce4",
+    "bytes": 3150
+  },
+  ".agents/skills/friday-apply-fixes/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-apply-fixes/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-apply-fixes/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-apply-fixes/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-apply-fixes/assets/task.md": {
+    "sha256": "1b596d79199d56e12bba3bdc5091c103fe75f814b35ea1d21e76afa67eccd8ef",
+    "bytes": 876
+  },
+  ".agents/skills/friday-execute-task/SKILL.md": {
+    "sha256": "24143ac0ce1f9b9d019d8f7b7e4d2ce9a8a67207fdf5a8dc83d181ce84187abb",
+    "bytes": 1136
+  },
+  ".agents/skills/friday-execute-task/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-execute-task/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-execute-task/references/provenance.md": {
+    "sha256": "5f0e74c99e4519d4a6ba06c35ff464ced23d26731ef9aedc49826c9368ed154a",
+    "bytes": 6278
+  },
+  ".agents/skills/friday-execute-task/references/contract.md": {
+    "sha256": "be5ab75bcdb98da9743a14a8ab173b50dcd76d05d6def474bf5a65cbcdd06ff8",
+    "bytes": 3171
+  },
+  ".agents/skills/friday-execute-task/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-execute-task/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-execute-task/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-execute-task/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-execute-task/assets/task.md": {
+    "sha256": "1b596d79199d56e12bba3bdc5091c103fe75f814b35ea1d21e76afa67eccd8ef",
+    "bytes": 876
+  },
+  ".agents/skills/friday-review/SKILL.md": {
+    "sha256": "e34f7817d2c7ae717d9d2f0e298b4c7a696df54166801b1f0f706d11ec5a89b3",
+    "bytes": 1112
+  },
+  ".agents/skills/friday-review/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-review/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-review/references/provenance.md": {
+    "sha256": "cc747f9196fd626c28d216e73cae07bf0c53a44a8fc9e72d8c26bef964534ec5",
+    "bytes": 6072
+  },
+  ".agents/skills/friday-review/references/contract.md": {
+    "sha256": "62a76e5aea7f1f03dea2db952431801b60cf75adfd6c8d544896985009d06fc6",
+    "bytes": 3299
+  },
+  ".agents/skills/friday-review/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-review/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-review/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-review/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-review/assets/review.md": {
+    "sha256": "b5cd7745d723dfdd32c534ed3a6b7f919e71086c5f4157356b3ce254348e102c",
+    "bytes": 999
+  },
+  ".agents/skills/friday-checkpoint/SKILL.md": {
+    "sha256": "f595609bcccdffec4e4ef9067241b7adc4790aeb12f669db0108f09dbfe06841",
+    "bytes": 1127
+  },
+  ".agents/skills/friday-checkpoint/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-checkpoint/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-checkpoint/references/provenance.md": {
+    "sha256": "cdb59b99e03b56dbff58867aa5c99886208489c248eeb4fe16e1e8a487aef8fa",
+    "bytes": 7534
+  },
+  ".agents/skills/friday-checkpoint/references/contract.md": {
+    "sha256": "220c97d7d66d08676b9f4c2777c161a277c56a25ae3666048525039930808401",
+    "bytes": 3531
+  },
+  ".agents/skills/friday-checkpoint/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-checkpoint/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-checkpoint/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-checkpoint/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-checkpoint/assets/checkpoint.example.json": {
+    "sha256": "4dae6c0d53f29627508e89558ce50ddeff96d63476f5dd8f0749756f815018d4",
+    "bytes": 792
+  },
+  ".agents/skills/friday-checkpoint/assets/snapshot.md": {
+    "sha256": "87bf9e4e8e108a0701dba78063c5646981a1a10135b4bb4a282506db45fe2521",
+    "bytes": 876
+  },
+  ".agents/skills/friday-triage/SKILL.md": {
+    "sha256": "5780e57e9cf216d5b62ffe659f1af63e6f60fbf668e573c64dc76fff0c22d32d",
+    "bytes": 1120
+  },
+  ".agents/skills/friday-triage/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-triage/references/provenance.md": {
+    "sha256": "0bd2256fb4bfbe70e8bf2818854aa6aeb958cddc03379d87c31fa32874d2c84a",
+    "bytes": 4911
+  },
+  ".agents/skills/friday-triage/references/contract.md": {
+    "sha256": "8f357ec811223bc8e9c7b764407636544e12adea7e0b3b23b5c4aa3cbf420fe6",
+    "bytes": 2882
+  },
+  ".agents/skills/friday-triage/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-triage/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-triage/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-triage/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-triage/assets/decisions.md": {
+    "sha256": "9193d436bbbc53cd9983cd230d6220663beba52939b89699a9ad36f50d6b1a44",
+    "bytes": 727
+  },
+  ".agents/skills/friday-discover/SKILL.md": {
+    "sha256": "34579b6bc57caa70568cfda72c2572e7d63a4c21107945d1c8b76033c280d354",
+    "bytes": 1138
+  },
+  ".agents/skills/friday-discover/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-discover/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-discover/references/provenance.md": {
+    "sha256": "aa73f1be2ac2be9a052075b22c99390dd7ac67fd7950604b777160574c35a1e4",
+    "bytes": 6451
+  },
+  ".agents/skills/friday-discover/references/contract.md": {
+    "sha256": "2d9cedd36fb0eff5ce1ada157446a9de02a21ba8fb520ce794b226d43e0d72e5",
+    "bytes": 3391
+  },
+  ".agents/skills/friday-discover/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-discover/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-discover/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-discover/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-discover/assets/brief.md": {
+    "sha256": "7f491db359fadddd39f7634cc23365132081b227ef0624626adf4d2b8b2c2787",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-bootstrap/SKILL.md": {
+    "sha256": "9a6d4cd985cc313be7479751840ad54efc5dcb45d7850905766bb5152ff47db6",
+    "bytes": 1154
+  },
+  ".agents/skills/friday-bootstrap/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-bootstrap/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-bootstrap/references/provenance.md": {
+    "sha256": "0991342fa6c66a45aa1b44bdf5c500afe31f8bf2df15b7ee2115faa22ed40ef8",
+    "bytes": 6432
+  },
+  ".agents/skills/friday-bootstrap/references/contract.md": {
+    "sha256": "c4b41fe693952a596007017e592a93cc19dfa88b1289bd90566f12e799b16889",
+    "bytes": 3464
+  },
+  ".agents/skills/friday-bootstrap/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-bootstrap/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-bootstrap/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-bootstrap/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-bootstrap/assets/task.md": {
+    "sha256": "1b596d79199d56e12bba3bdc5091c103fe75f814b35ea1d21e76afa67eccd8ef",
+    "bytes": 876
+  },
+  ".agents/skills/friday-adopt/SKILL.md": {
+    "sha256": "69648aa88f8b97448a7bdd1b2bf609d97b1cbae1829e6bcc5f19000216ee5666",
+    "bytes": 1117
+  },
+  ".agents/skills/friday-adopt/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-adopt/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-adopt/references/provenance.md": {
+    "sha256": "e26491895a373038f673d287b9071da623b094594cd33edd8d2e31764035fb7a",
+    "bytes": 6491
+  },
+  ".agents/skills/friday-adopt/references/contract.md": {
+    "sha256": "a5aa7ee1a4e3d735f66dc24578f993d3802839445160c952466c1932949dc964",
+    "bytes": 3105
+  },
+  ".agents/skills/friday-adopt/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-adopt/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-adopt/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-adopt/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-adopt/assets/adoption.md": {
+    "sha256": "ffe03c80dd33952086c2cb9ff771dd6d093ebd5ba388f989eba60f462b82f526",
+    "bytes": 780
+  },
+  ".agents/skills/friday-design-solution/SKILL.md": {
+    "sha256": "afbfddc32aff3110c3b83232989a55c3112fa1017b7e6a579e3921ef24e0a510",
+    "bytes": 1144
+  },
+  ".agents/skills/friday-design-solution/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-design-solution/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-design-solution/references/provenance.md": {
+    "sha256": "4de672c26c0458542f0d6210eddc0b3c477ca5d2151d56f3465c7791c513a127",
+    "bytes": 6581
+  },
+  ".agents/skills/friday-design-solution/references/contract.md": {
+    "sha256": "03c7a29f710c748eb01c37162a5ffc1d89d44841f899ced434af2168b871c499",
+    "bytes": 3294
+  },
+  ".agents/skills/friday-design-solution/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-design-solution/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-design-solution/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-design-solution/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-design-solution/assets/techspec.md": {
+    "sha256": "345ab0dff643dd7f31631520cc6df322c5a64206642e555117fbed356b51d9a5",
+    "bytes": 1589
+  },
+  ".agents/skills/friday-accept/SKILL.md": {
+    "sha256": "a5ae1f9365499e70fec35bb5ab32de5d0abf2ad3efa14221efdb67bc370c1621",
+    "bytes": 1096
+  },
+  ".agents/skills/friday-accept/references/quality-and-independence.md": {
+    "sha256": "9a8f82775f5d72663b8c30c0b59259528702d2ebb653749a3969dbfb4a49732e",
+    "bytes": 5259
+  },
+  ".agents/skills/friday-accept/references/hil.md": {
+    "sha256": "1b240a3a7e9004d2833efef92d3ddb875024685e7b9149ea37bcadebad0b8e42",
+    "bytes": 4646
+  },
+  ".agents/skills/friday-accept/references/provenance.md": {
+    "sha256": "18a41902a43a63d4f3e8fe9d4bad63159671c29e7b3818bc588ee6c79f23d492",
+    "bytes": 6092
+  },
+  ".agents/skills/friday-accept/references/contract.md": {
+    "sha256": "afabd0f36a8a835e969449474826b46f77e94b00014bc2f2dca8ca247069bde2",
+    "bytes": 3043
+  },
+  ".agents/skills/friday-accept/references/state-and-recovery.md": {
+    "sha256": "889dbd59dbb56188118688d8753ccfc8d9c845a7f507b5278a1a769284f3a2de",
+    "bytes": 6555
+  },
+  ".agents/skills/friday-accept/notices/FRIDAY-MIT.txt": {
+    "sha256": "6f06599e7aaa08222ac6213197f3065bae27d50e66e605129478dc4c27f8975b",
+    "bytes": 1079
+  },
+  ".agents/skills/friday-accept/notices/vibe-coding-toolkit-MIT.txt": {
+    "sha256": "d687e4265813cc684a8307b579a68ac19578f3de351aafbd6419da926b52203f",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-accept/notices/agents-instructions-MIT.txt": {
+    "sha256": "789266aa2304254fadf92850eb1f73b874ef213f4833b2c860c674814e1119cc",
+    "bytes": 1070
+  },
+  ".agents/skills/friday-accept/assets/acceptance.md": {
+    "sha256": "e6d86133a15c3a2f214f2c2362c06f3095bd64b50a6ef72e7835ef4c3c2771d0",
+    "bytes": 769
+  },
+  "docs/usage.md": {
+    "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8",
+    "bytes": 3040
+  },
+  "docs/inventory.md": {
+    "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a",
+    "bytes": 322
+  },
+  "docs/catalogue.md": {
+    "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447",
+    "bytes": 746
+  },
+  "docs/friday/features/inventory-docs/hil-2-fix-001-response.md": {
+    "sha256": "adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385",
+    "bytes": 3187
+  },
+  "docs/friday/features/inventory-docs/hil-0-response.md": {
+    "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb",
+    "bytes": 4880
+  },
+  "docs/friday/features/inventory-docs/prd.md": {
+    "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4",
+    "bytes": 12128
+  },
+  "docs/friday/features/inventory-docs/product-handoff.md": {
+    "sha256": "0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a",
+    "bytes": 5849
+  },
+  "docs/friday/features/inventory-docs/checkpoint.json": {
+    "sha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423",
+    "bytes": 6628
+  },
+  "docs/friday/features/inventory-docs/triage.md": {
+    "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682",
+    "bytes": 6885
+  },
+  "docs/friday/features/inventory-docs/snapshot.md": {
+    "sha256": "3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804",
+    "bytes": 4383
+  },
+  "docs/friday/features/inventory-docs/hil-3-response.md": {
+    "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a",
+    "bytes": 3505
+  },
+  "docs/friday/features/inventory-docs/tasks.md": {
+    "sha256": "240314ceb552d9021ddf14afedda57f73bced9140da8dabf0eac1a3715001475",
+    "bytes": 6786
+  },
+  "docs/friday/features/inventory-docs/fix-plan-R-01.md": {
+    "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b",
+    "bytes": 5119
+  },
+  "docs/friday/features/inventory-docs/hil-1-response.md": {
+    "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac",
+    "bytes": 4271
+  },
+  "docs/friday/features/inventory-docs/checkpoint-corrupt-001.json": {
+    "sha256": "e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1",
+    "bytes": 51
+  },
+  "docs/friday/features/inventory-docs/execution-handoff.md": {
+    "sha256": "c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f",
+    "bytes": 8437
+  },
+  "docs/friday/features/inventory-docs/acceptance-handoff.md": {
+    "sha256": "054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48",
+    "bytes": 6697
+  },
+  "docs/friday/features/inventory-docs/decision-proposal.md": {
+    "sha256": "3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620",
+    "bytes": 2900
+  },
+  "docs/friday/features/inventory-docs/planning-handoff.md": {
+    "sha256": "05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86",
+    "bytes": 8575
+  },
+  "docs/friday/features/inventory-docs/techspec.md": {
+    "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25",
+    "bytes": 12638
+  },
+  "docs/friday/features/inventory-docs/fix-execution-R-01.md": {
+    "sha256": "53972b4ca450c8b8480b7c9646a38eef718f8e0a2ce9e4c98b2f21f8c089dfee",
+    "bytes": 8611
+  },
+  "docs/friday/features/inventory-docs/hil-2-response.md": {
+    "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99",
+    "bytes": 5513
+  },
+  "docs/friday/features/inventory-docs/pause-handoff.md": {
+    "sha256": "74cbcd1c8e2c6f3fa4e900e66449ce0ea439da6faaa8e628b9d7f5e5666f09ab",
+    "bytes": 6884
+  },
+  "docs/friday/features/inventory-docs/decisions.md": {
+    "sha256": "c2e8584a6bfcbfe515e6c771ff70fc35d4a341334ccc5ee60d3348d4575ee0b7",
+    "bytes": 49024
+  },
+  "docs/friday/features/inventory-docs/acceptance.md": {
+    "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d",
+    "bytes": 10877
+  },
+  "docs/friday/features/inventory-docs/resume-handoff.md": {
+    "sha256": "59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9",
+    "bytes": 6707
+  },
+  "docs/friday/features/inventory-docs/tasks/approved-plan.md": {
+    "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3",
+    "bytes": 5926
+  },
+  "docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md": {
+    "sha256": "d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a",
+    "bytes": 3515
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md": {
+    "sha256": "4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40",
+    "bytes": 5707
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md": {
+    "sha256": "b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13",
+    "bytes": 4968
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md": {
+    "sha256": "3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560",
+    "bytes": 5351
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-03-handoff.md": {
+    "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af",
+    "bytes": 10514
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md": {
+    "sha256": "6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0",
+    "bytes": 5459
+  },
+  "docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md": {
+    "sha256": "9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c",
+    "bytes": 7494
+  },
+  "docs/friday/features/inventory-docs/reviews/R-02.md": {
+    "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4",
+    "bytes": 11272
+  },
+  "docs/friday/features/inventory-docs/reviews/R-02-evidence.md": {
+    "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71",
+    "bytes": 15354
+  },
+  "docs/friday/features/inventory-docs/reviews/R-01-evidence.md": {
+    "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23",
+    "bytes": 11300
+  },
+  "docs/friday/features/inventory-docs/reviews/R-01.md": {
+    "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d",
+    "bytes": 10259
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "client": "Codex CLI 0.167.0",
+  "method": "initialize, initialized e skills/list via stdio; somente campos FRIDAY preservados; cwd e paths de recursos normalizados",
+  "probes": [
+    {
+      "variant": "full-adapter",
+      "request": {
+        "method": "skills/list",
+        "params": {
+          "cwds": [
+            "<consumer-root>"
+          ],
+          "forceReload": true
+        }
+      },
+      "response": {
+        "skills": [
+          {
+            "name": "friday-accept",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-accept/SKILL.md"
+          },
+          {
+            "name": "friday-adopt",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-adopt/SKILL.md"
+          },
+          {
+            "name": "friday-apply-fixes",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-apply-fixes/SKILL.md"
+          },
+          {
+            "name": "friday-bootstrap",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-bootstrap/SKILL.md"
+          },
+          {
+            "name": "friday-checkpoint",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-checkpoint/SKILL.md"
+          },
+          {
+            "name": "friday-design-solution",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-design-solution/SKILL.md"
+          },
+          {
+            "name": "friday-discover",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-discover/SKILL.md"
+          },
+          {
+            "name": "friday-execute-task",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-execute-task/SKILL.md"
+          },
+          {
+            "name": "friday-flow",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-flow/SKILL.md"
+          },
+          {
+            "name": "friday-plan-fixes",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-fixes/SKILL.md"
+          },
+          {
+            "name": "friday-plan-product",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-product/SKILL.md"
+          },
+          {
+            "name": "friday-plan-refactor",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-refactor/SKILL.md"
+          },
+          {
+            "name": "friday-plan-remediation",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-remediation/SKILL.md"
+          },
+          {
+            "name": "friday-plan-tasks",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-tasks/SKILL.md"
+          },
+          {
+            "name": "friday-review",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-review/SKILL.md"
+          },
+          {
+            "name": "friday-review-design",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-review-design/SKILL.md"
+          },
+          {
+            "name": "friday-run-tasks",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-run-tasks/SKILL.md"
+          },
+          {
+            "name": "friday-specify-product",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-specify-product/SKILL.md"
+          },
+          {
+            "name": "friday-triage",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-triage/SKILL.md"
+          }
+        ],
+        "errors": []
+      },
+      "modelThreadsStarted": 0,
+      "modelTurnsStarted": 0,
+      "probeProcessExitConfirmed": true
+    },
+    {
+      "variant": "without-executor",
+      "request": {
+        "method": "skills/list",
+        "params": {
+          "cwds": [
+            "<consumer-root>"
+          ],
+          "forceReload": true
+        }
+      },
+      "response": {
+        "skills": [
+          {
+            "name": "friday-accept",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-accept/SKILL.md"
+          },
+          {
+            "name": "friday-adopt",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-adopt/SKILL.md"
+          },
+          {
+            "name": "friday-apply-fixes",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-apply-fixes/SKILL.md"
+          },
+          {
+            "name": "friday-bootstrap",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-bootstrap/SKILL.md"
+          },
+          {
+            "name": "friday-checkpoint",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-checkpoint/SKILL.md"
+          },
+          {
+            "name": "friday-design-solution",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-design-solution/SKILL.md"
+          },
+          {
+            "name": "friday-discover",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-discover/SKILL.md"
+          },
+          {
+            "name": "friday-flow",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-flow/SKILL.md"
+          },
+          {
+            "name": "friday-plan-fixes",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-fixes/SKILL.md"
+          },
+          {
+            "name": "friday-plan-product",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-product/SKILL.md"
+          },
+          {
+            "name": "friday-plan-refactor",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-refactor/SKILL.md"
+          },
+          {
+            "name": "friday-plan-remediation",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-remediation/SKILL.md"
+          },
+          {
+            "name": "friday-plan-tasks",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-plan-tasks/SKILL.md"
+          },
+          {
+            "name": "friday-review",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-review/SKILL.md"
+          },
+          {
+            "name": "friday-review-design",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-review-design/SKILL.md"
+          },
+          {
+            "name": "friday-run-tasks",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-run-tasks/SKILL.md"
+          },
+          {
+            "name": "friday-specify-product",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-specify-product/SKILL.md"
+          },
+          {
+            "name": "friday-triage",
+            "enabled": true,
+            "scope": "repo",
+            "path": ".agents/skills/friday-triage/SKILL.md"
+          }
+        ],
+        "errors": []
+      },
+      "modelThreadsStarted": 0,
+      "modelTurnsStarted": 0,
+      "probeProcessExitConfirmed": true
+    }
+  ]
+}

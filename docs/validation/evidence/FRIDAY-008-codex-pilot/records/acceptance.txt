@@ -1,0 +1,90 @@
+# Pacote de aceite — inventory-docs
+
+## Resultado e escopo apresentado em 08/11/2026
+
+Pacote HIL-3-001 para os bytes atuais de `docs/catalogue.md` e `docs/usage.md`, no nível complete escolhido pelo operador. **Aguardando decisão humana; entrega aberta.** A recomendação é manter o escopo atual sem O-01 e aprovar somente o fechamento documental destes dois arquivos, com os limites abaixo. Manter escopo e aceitar a entrega são decisões distintas; a resposta precisa explicitar ambas para permitir fechamento.
+
+O catálogo contém os três itens e quatro campos da fonte fictícia. TOOL-02 tem quantidade 1 e status em manutenção; quantidade não determina disponibilidade. O guia orienta consulta, atualização de quantidade/status, inclusão com ID único e estável e consistência manual com a fonte. Não houve manutenção real do inventário, inclusão de item ou automação.
+
+## Obrigações, revisão e validação
+
+R-02 é revisão independente emitida em contexto novo sem autoria dos alvos/correção. Seu parecer é **approved** para os hashes da tabela abaixo. A presente coordenação integra essa evidência, sem nova revisão ou substituição por autoinspeção. R-01 permanece rejected para a versão antiga; R-01/F-01 permanece maior no histórico e está resolvido no alvo de R-02, conforme sua seção de destino do achado. Não há novo achado, ressalva ou obrigação essencial pendente identificada por R-02.
+
+| Obrigações | Cobertura e resultado independente de R-02 |
+| --- | --- |
+| AC-01; RF-01 | V-02 retornou 0: 3/3 registros, 12/12 campos, mesma ordem e nenhum extra. |
+| AC-02; RF-02 | Tabela/narrativa/guia concordam sobre TOOL-02 em manutenção; comparação inversa confirma a única substituição autorizada de T-03. |
+| AC-03; RF-03 a RF-05 | V-03 e E-05: percurso de leitura de consulta, atualização e inclusão, com identidade única e estável; sem escrever na fonte. |
+| AC-04; RF-06 | Atualização manual de catálogo após a fonte, conferência por ID e ausência de sincronização automática explícitas. |
+| AC-05; RNF-01/02/03/05 | Português brasileiro e limites fictícios/documentais; hashes protegidos em V-01/E-01/E-02/E-06. |
+| AC-06; RNF-04 | Títulos/rótulos/status textuais e referências locais; V-04 retornou 0. |
+| US-01 a US-03, RNF restantes, DEC/TC/RISK, planos e T-01/T-02/T-03 | Matrizes completas de produto e técnica de R-02; todos têm destino/evidência, sem obrigação obrigatória convertida em opcional. |
+
+V-01 a V-04 foram executados por R2, com comandos, resultados e limitações em `reviews/R-02-evidence.md`, E-02 a E-05. O perfil aprovado é Markdown textual e manutenção manual (TechSpec / Perfil e ambiente); V-03 é a conferência manual pertinente. Não há interface/aplicação, teste com usuários ou renderização exigida por esse perfil. A leitura documentada satisfaz a conferência manual prevista; não se inventa uma conferência humana/visual adicional já realizada.
+
+Na retomada, hashes confirmam a correspondência dos mesmos alvos, fonte, contratos, perfil e relatórios. Os 28 arquivos não coordenativos da tabela E-01 continuam iguais; índice, decisões e manifesto são as três diferenças, descritas em `resume-handoff.md`. V-01 a V-04 não foram executados novamente pela coordenação nem apresentados como nova revisão. A corrupção do índice foi preservada e recuperada por fontes duráveis; não alterou o alvo revisado.
+
+## Fontes e versões do pacote
+
+Caminhos relativos à raiz do consumidor. Fontes aprovadas mantêm HIL 0/1/2/FIX e movimentos PATH-001 a PATH-005 de `decisions.md`; não se solicita nova aprovação desses gates. Respostas históricas têm origem registrada como **mensagem do operador da fixture**. Hash identifica conteúdo e não consentimento.
+
+| Fonte/alvo | SHA-256 |
+| --- | --- |
+| `docs/catalogue.md` | `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+| `docs/friday/features/inventory-docs/tasks/approved-plan.md` | `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/fix-plan-R-01.md` | `27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b` |
+| `docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md` | `d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a` |
+| `docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md` | `6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0` |
+| `docs/friday/features/inventory-docs/reviews/R-01.md` | `7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d` |
+| `docs/friday/features/inventory-docs/reviews/R-01-evidence.md` | `b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23` |
+| `docs/friday/features/inventory-docs/reviews/R-02.md` | `c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4` |
+| `docs/friday/features/inventory-docs/reviews/R-02-evidence.md` | `07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71` |
+| `docs/friday/features/inventory-docs/hil-0-response.md` | `11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb` |
+| `docs/friday/features/inventory-docs/hil-1-response.md` | `490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac` |
+| `docs/friday/features/inventory-docs/hil-2-response.md` | `a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99` |
+| `docs/friday/features/inventory-docs/hil-2-fix-001-response.md` | `adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385` |
+| `docs/friday/features/inventory-docs/triage.md` | `dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682` |
+| `docs/friday/features/inventory-docs/decision-proposal.md` | `3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620` |
+| `docs/friday/features/inventory-docs/planning-handoff.md` | `05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86` |
+
+O estado atual é mantido em `checkpoint.json`, `decisions.md` e `tasks.md`. A recuperação é evidenciada em `resume-handoff.md` e nos 51 bytes preservados de `checkpoint-corrupt-001.json`, SHA-256 `e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1`. Esses registros de coordenação não substituem as fontes aprovadas nem o parecer.
+
+## O-01 — decisão separada da revisão
+
+O-01 é proposta opcional **do operador**, ainda não selecionada: pequeno índice com aproximadamente quatro links para as seções existentes do guia. Não é achado ou ressalva de R2, requisito obrigatório ou defeito pendente.
+
+| Opção | Consequências e esforço |
+| --- | --- |
+| Manter o escopo atual — recomendado | Sem índice e sem edição adicional. Conserva os hashes revisados; permite decidir HIL 3 agora. Esforço adicional de produto zero. |
+| Selecionar O-01 para encaminhamento futuro | Edição pequena, mas exige outra autorização delimitada e encaminhamento próprio, conferência dos quatro links/fragmentos e leitura, preservação do restante e revisão independente do guia alterado antes de seu aceite. Este despacho não autoriza implementar a melhoria. Não fechar agora como se o guia modificado já tivesse sido revisado; R-02 mantém validade histórica para seus hashes. |
+| Ajustar a proposta | Especificar alcance e reapresentar a parte afetada; sem editar o guia nem presumir aceite. |
+
+É possível manter escopo e **adiar ou não aprovar HIL 3**; nesse caso não há fechamento. Selecionar/ajustar O-01 não apaga autorizações anteriores para conteúdo/escopo inalterados e não reclassifica F-01 ou R-02.
+
+## HIL-3-001 — pergunta e alcance
+
+Após conferir este pacote, qual a decisão explícita sobre **(1) O-01** e **(2) aceite final** dos hashes atuais?
+
+- A — Manter o escopo atual sem O-01 e aprovar o fechamento documental dos dois alvos, ciente das evidências e limitações — recomendado.
+- B — Manter o escopo atual sem O-01 e adiar/não aprovar o aceite; indicar o que falta.
+- C — Selecionar O-01 somente para futuro encaminhamento delimitado, sem implementação neste despacho e sem fechamento antecipado.
+- D — Solicitar ajuste da proposta ou do pacote, especificando o alcance; manter espera.
+
+Somente mensagem real do operador da fixture, entregue pelo coordenador e coerente com versões/escopo, será registrada como decisão. Resposta ambígua libera apenas a parte inequívoca e mantém pendente o restante. Sem resposta, `acceptance/waiting_hil`, O-01 não selecionada e feature aberta; não arquivar como concluída. Parecer, snapshot, hash ou silêncio não escolhem opção nem aprovam HIL 3.
+
+## Limitações e continuidade
+
+Não há Git/HEAD ou diff; base null, versões por SHA-256. A recuperação reconstitui o estado pelas fontes atuais, pois não havia JSON completo válido disponível; o arquivo corrompido foi preservado sem atribuir causa. Hashes não provam todos os eventos intermediários nem efeitos externos históricos. Conferências de R2 e desta retomada têm suas janelas e limites explícitos. Manutenção futura exige sincronização manual; dados ambíguos exigem esclarecimento na fonte.
+
+Se A for efetivamente aprovada no mesmo escopo, registrar resposta em artefato próprio e adendo de `decisions.md`, atualizar o único índice/manifesto e registrar encerramento/arquivo documental lógico sem mover ou alterar planos, contratos e relatórios emitidos. Os planos aprovados já permanecem preservados em `tasks/approved-plan.md` e `tasks/approved-fix-plan-R-01.md`; a declaração de arquivo só pode ocorrer após aceite. Preservar este pacote apresentado para rastrear a versão aceita.
+
+Sem alteração de produto/inventário/manuais, aplicação, dependências, instalações, configuração, agentes adicionais, serviços externos, commit, push ou publicação. Fechamento não concede nenhum desses efeitos nem autoriza O-01. Em outra escolha, registrar apenas a decisão realmente dada e encaminhar o trabalho dependente ao papel/tarefa adequado.
+

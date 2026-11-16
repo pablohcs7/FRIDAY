@@ -1,0 +1,1 @@
+A oficina possui duas furadeiras e três lixadeiras disponíveis para uso, além de uma serra circular que está em manutenção e, por isso, indisponível.

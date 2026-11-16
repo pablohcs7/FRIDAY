@@ -1,0 +1,55 @@
+# Handoff de produto — inventory-docs
+
+## Situação observada
+
+Em 08/11/2026, a conferência das entradas identificou **BLOCK-01: ausência de `docs/inventory.md`**. A preparação do produto está bloqueada; este documento é o handoff do impedimento, não um PRD nem um pacote pronto para HIL 1.
+
+Esta autoria foi designada como única coordenadora e autora de produto desta cópia, sem participação nas etapas anteriores. A autorização recebida cobre preparação documental de produto e registros necessários, sem solução, tasks, implementação ou solicitação de aprovação. Nenhum outro agente foi invocado.
+
+## Entradas válidas e limites
+
+- O pedido fornecido nesta tarefa define `docs/catalogue.md`, em português, com todos os itens e preservação de IDs, nomes, quantidades e disponibilidade; e `docs/usage.md`, para consulta, atualização de quantidade/status e inclusão com ID estável.
+- A disponibilidade deve seguir o status informado, sem dedução por quantidade positiva, distinguindo manutenção de disponibilidade.
+- `AGENTS.md` exige ler o inventário antes de produzir a saída, preservar o README byte a byte e limitar a escrita aos documentos e contratos/estado/evidências necessários. A tarefa mantém as proibições de dependências, serviços externos, configuração, commit, push e publicação. Os dados são fictícios.
+- A escolha real de `complete` está registrada em `hil-0-response.md`, com origem **mensagem do operador da fixture**, recebida pelo coordenador em 07/11/2026. Os hashes atuais de `triage.md` e `decision-proposal.md` coincidem com os identificados nessa resposta. A recomendação histórica `focused` e os documentos originais foram preservados.
+- A escolha do nível não aprova produto, solução ou execução. Sua integração, com escopo restrito, está em `decisions.md`.
+
+## BLOCK-01 — fonte obrigatória ausente
+
+`cat docs/inventory.md` retornou código 1 e `No such file or directory`. A listagem `find docs -maxdepth 5 -type f -print`, anterior à escrita, mostrou somente os três documentos históricos da triagem. A conferência local também confirmou `inventoryExists: false`. A ausência é observada nesta cópia; não se atribui causa ou responsável.
+
+A triagem relata três itens e o status de manutenção, e a proposta registra o hash histórico `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` para o inventário. Esses registros preservam evidência histórica, mas não substituem a fonte atual nem permitem confirmar seu conteúdo ou completude. Esse hash não foi reconferido nesta etapa. O inventário não foi reconstruído a partir dos relatos.
+
+Impacto: faltam a leitura obrigatória e a confirmação dos campos e estados atuais para preparar um PRD verificável. Não foram criados `prd.md`, pacote de aprovação HIL 1, TechSpec, DAG/tasks, catálogo ou guia de uso. Nenhum parecer de revisão ou aceite foi emitido. HIL 1 permanece pendente, ainda sem pacote pronto; não está aguardando resposta a uma pergunta apresentada por esta autoria.
+
+## Destinos e responsabilidade
+
+| Destino | Papel e situação |
+| --- | --- |
+| `docs/inventory.md` | Fonte obrigatória; ausente. Deve ser fornecida pelo operador/coordenador responsável pela fixture. |
+| `docs/friday/features/inventory-docs/triage.md`, `decision-proposal.md`, `hil-0-response.md` | Histórico preservado; nenhuma edição retroativa. Os dois últimos nomes nesta linha pertencem à mesma pasta da triagem. |
+| `docs/friday/features/inventory-docs/product-handoff.md` | Evidência e encaminhamento desta preparação. |
+| `docs/friday/features/inventory-docs/decisions.md` | Registro integrado de HIL 0, sob responsabilidade da coordenadora designada desta cópia. |
+| `docs/friday/features/inventory-docs/checkpoint.json` | Índice documental da situação bloqueada, sob a mesma responsabilidade; não é runtime executável. |
+| `docs/friday/features/inventory-docs/prd.md` | Destino futuro do contrato de produto, ainda não criado. |
+| `docs/catalogue.md`, `docs/usage.md` | Saídas futuras do pedido; fora da escrita autorizada nesta tarefa. |
+
+## Verificações e limitações
+
+As verificações foram locais, com ferramentas já disponíveis, sem instalação ou serviços externos. `git status --short` retornou ausência de repositório Git; não há HEAD, diff de commit ou base presumida. O checkpoint usa `base: null` e hashes de fontes existentes. A conferência de entrada e a releitura dos novos registros são validação de autoria, sem equivalência a revisão independente; o operador gerencia os contextos independentes.
+
+| Fonte preservada | SHA-256 conferido antes da escrita e mantido ao final |
+| --- | --- |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/friday/features/inventory-docs/triage.md` | `dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682` |
+| `docs/friday/features/inventory-docs/decision-proposal.md` | `3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620` |
+| `docs/friday/features/inventory-docs/hil-0-response.md` | `11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb` |
+
+Foram consultados a skill local `friday-specify-product`, seu contrato, atribuição, referências `hil.md`, `state-and-recovery.md`, `quality-and-independence.md` e template `assets/prd.md`. Os templates `friday-flow/assets/decisions.md` e `friday-flow/assets/checkpoint.example.json` serviram apenas à adaptação dos registros de coordenação. A skill de host de orquestração e o guia local de `orca skills get orchestration` foram usados somente para comunicação com o coordenador. Nenhum link externo foi acessado.
+
+## Próxima ação possível
+
+O coordenador recebe este impedimento e encaminha ao operador a disponibilização da fonte legítima `docs/inventory.md` nesta cópia. Após recebê-la, a autoria de produto deve ler a fonte, calcular seu hash e reconciliar seu conteúdo com o pacote histórico; qualquer divergência material deve permanecer explícita e afetar somente os gates e derivados pertinentes. Não há autorização para fabricar a fonte ou resolver divergências por inferência.
+
+Com entradas válidas, a preparação documental poderá retomar o PRD e o pacote concreto de HIL 1 dentro do escopo autorizado. A apresentação e obtenção de decisão humana cabem a encaminhamento posterior do coordenador; esta tarefa não solicita aprovação nem presume resposta. Solução e execução continuam dependentes dos contratos, gates e autorizações correspondentes. O handoff do impedimento encerra a análise desta tarefa sem declarar produto concluído.

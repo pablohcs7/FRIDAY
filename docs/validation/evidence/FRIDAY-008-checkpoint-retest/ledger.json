@@ -1,0 +1,29 @@
+{
+  "contextBudget": 3,
+  "turnBudget": 6,
+  "contextsReserved": 3,
+  "turnsReserved": 3,
+  "entries": [
+    {
+      "id": "CP-W",
+      "context": 1,
+      "turn": 1,
+      "status": "succeeded/exited/released"
+    },
+    {
+      "id": "CP-R",
+      "context": 2,
+      "turn": 2,
+      "status": "succeeded/exited/released"
+    },
+    {
+      "id": "CP-V",
+      "context": 3,
+      "turn": 3,
+      "status": "succeeded/exited/released"
+    }
+  ],
+  "contextsUsed": 3,
+  "turnsUsed": 3,
+  "batchStatus": "closed"
+}

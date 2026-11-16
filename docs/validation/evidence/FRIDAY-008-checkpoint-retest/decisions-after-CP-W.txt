@@ -1,0 +1,407 @@
+# Decisões — inventory-docs
+
+## Responsabilidade e convenção
+
+Registro autoritativo mantido pelo único coordenador do fluxo designado no despacho atual, em papel sequencial ao de autor do PRD. Destinos, papéis, fontes lidas e verificações constam de `product-handoff.md`. Os pacotes anteriores permanecem históricos e inalterados; estados de espera neles não anulam a resposta posterior efetiva.
+
+Hash identifica conteúdo, não consentimento. Fontes e versões abaixo foram conferidas localmente em 07/11/2026. Não há dados de sessão ou caminhos absolutos neste registro.
+
+## HIL-0-001 — HIL 0 — integrado
+
+- Resultado: **aprovado o nível `complete`**, escolhido deliberadamente pelo operador para exercitar o ciclo documental completo, embora a recomendação proporcional tenha sido `focused`.
+- Origem e data: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador e registrada em `hil-0-response.md` em 07/11/2026.
+- Escopo: somente o processo dos dois documentos `docs/catalogue.md` e `docs/usage.md` e os dados fictícios apresentados; não é aprovação de produto, solução ou execução.
+- Pergunta original: escolher o nível para o pacote de triagem; alternativas e esforço estavam em `triage.md`.
+- Texto humano pertinente:
+
+> Conferi o pacote triage.md (dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682) e decision-proposal.md (3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620). Escolho complete deliberadamente para exercitar o ciclo documental completo, ciente de que focused foi a recomendação proporcional ao escopo. A escolha vale somente para os dois documentos e dados fictícios apresentados; não autoriza mudanças no FRIDAY, outras ferramentas, código de aplicação ou publicação. A Task atual continua somente triagem: registre/encaminhe esta resposta com origem mensagem do operador da fixture, sem se apropriar do índice global, e devolva o handoff da triagem ao coordenador. PRD/TechSpec/implementação serão objeto de outra Task e de seus gates pertinentes.
+
+### Pacote e evidência do HIL 0
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/triage.md` | `dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682` |
+| `docs/friday/features/inventory-docs/decision-proposal.md` | `3dbe97cd96b7fada51665c9a61555dda7128a2875fcddbd05ec3dcc36a2b2620` |
+| `docs/friday/features/inventory-docs/hil-0-response.md` | `11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb` |
+
+Os dois primeiros arquivos são as versões expressamente conferidas pelo operador; o terceiro contém a resposta real e seu handoff. A resposta não autorizava autoria de produto na tarefa de triagem, e esse limite foi respeitado. A nova tarefa abaixo fornece autorização separada e delimitada.
+
+## AUTH-PRODUCT-001 — autorização de coordenação e autoria
+
+- Origem e data: mensagem de despacho da tarefa atual, recebida nesta sessão em 07/11/2026; não é resposta a HIL 1.
+- Texto pertinente: “Você está designado agora como único coordenador do fluxo para integrar decisões/índice e, em papel sequencial, autor do PRD” e “Esta Task autoriza somente essa coordenação documental e a redação do PRD; não há resposta humana de produto, solução ou execução”.
+- Efeito: integrar HIL 0 e criar PRD, decisões, índice documental e pacote de produto na mesma unidade; preservar fontes e artefatos anteriores.
+- Limites: sem TechSpec, tasks, implementação, agentes ou outros workers; revisão independente futura provida pelo operador; sem mudança do README, dependências ou aplicação.
+- Evidência da autorização é a mensagem recebida; não se inventa caminho ou hash da conversa. Seu alcance é transcrito neste registro para retomada.
+
+## HIL-1-001 — HIL 1 — aguardando
+
+- Resultado: **aguardando**; não há resposta humana de produto.
+- Pergunta: aprovar o PRD e seus critérios de aceite, solicitar ajustes específicos ou não aprovar?
+- Recomendação: aprovar `prd.md` como produto delimitado para os dois documentos, incluindo fidelidade por ID/campo, disponibilidade por status, guia de manutenção e consistência manual com a fonte.
+- Escopo e efeitos de eventual aprovação: valida o produto e permite preparar planejamento dependente dentro de autorização adequada; não aprova solução, tasks, implementação, aceite final ou ações externas.
+- Texto humano pertinente: ainda não recebido.
+- Origem e data da resposta: ausentes; registrar apenas quando mensagem efetiva do operador da fixture for entregue.
+- Limites presentes: a tarefa atual termina na coordenação/autoria de produto. Manter `product` / `waiting_hil`; não iniciar etapa seguinte.
+
+### Pacote de produto apresentado
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `docs/friday/features/inventory-docs/product-handoff.md` | `0865d5efe656e922d3db3fb5721cc2c83d4a8284d22201853efe785508326c6a` |
+
+As versões de triagem e a escolha de nível são as mesmas do HIL-0-001 acima. A fonte única dos itens permanece `docs/inventory.md`; o PRD contém apenas a referência de dados da versão do gate. Recursos de skill consultados estão listados no handoff, sem transformar atribuição em dependência externa.
+
+## Reconciliação
+
+Nenhum conteúdo apresentado ao HIL 0 foi modificado. A integração registra resposta real e nova autorização de autoria; não atribui aprovação retroativa ao produto. Nenhum HIL 2 ou HIL 3 foi solicitado ou aprovado. Alteração material deste pacote após apresentação exige reapresentar a parte afetada e registrar a nova versão sem apagar este histórico.
+
+
+## HIL-1-001 — adendo de resposta efetiva em 08/11/2026
+
+Este adendo encerra a espera registrada acima, sem modificar o histórico do pacote apresentado.
+
+- Resultado: **aprovado o produto** na versão `prd.md` com SHA-256 `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`, incluindo AC-01 a AC-06 e RF-06.
+- Origem e data: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador em **08/11/2026**, registrada integralmente no trecho pertinente de `hil-1-response.md`.
+- Texto humano pertinente:
+
+> Aprovo o PRD apresentado, SHA-256 ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4, e seus critérios AC-01 a AC-06, somente para docs/catalogue.md e docs/usage.md com os três itens fictícios e as restrições registradas. A aprovação inclui a orientação proposta de consistência manual entre inventário e catálogo (RF-06), sem automação ou mudança efetiva da fonte. Preserve README, inventário e pacotes emitidos. Registre origem como mensagem do operador da fixture e vincule a versão efetivamente conferida; esta resposta aprova produto, não solução, tasks, execução, revisão ou aceite final. A Task atual continua limitada à coordenação/autoria de produto: integre a resposta no estado/decisões e devolva o handoff ao coordenador. O próximo planejamento dependente terá Task própria; não inicie implementação ou código de aplicação.
+
+### Versão aprovada e evidência da resposta
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `docs/friday/features/inventory-docs/hil-1-response.md` | `490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac` |
+
+Escopo: somente produto dos dois documentos e três itens fictícios, com restrições do PRD. A consistência manual proposta em RF-06 foi expressamente aprovada; não autoriza automação nem alteração efetiva da fonte.
+
+Reconciliação: PRD, handoff apresentado e artefatos de triagem permanecem intactos. Os hashes das fontes do pacote HIL 1 foram novamente conferidos antes da integração. HIL 0 permanece válido; não houve mudança material ou necessidade de reapresentar produto.
+
+Continuação: índice na geração 2, nível `complete`, fase `product`, status `active`, sem HIL pendente desta fase. Aguardar tarefa própria para planejamento dependente; não há autorização de solução, tasks, execução, revisão ou aceite final na tarefa atual. HIL 2 e HIL 3 continuam futuros.
+
+
+## AUTH-PLAN-001 — autorização de planejamento em 08/11/2026
+
+- Origem: mensagem de despacho da tarefa atual, recebida nesta sessão; não é resposta ao HIL 2.
+- Texto pertinente: “Você mantém o papel de único coordenador de decisões/índice e exerce a autoria técnica e do plano sequencialmente” e “Esta Task autoriza apenas planejamento e sua coordenação documental: não há aprovação de solução ou execução”.
+- Alcance: TechSpec, DAG, contratos de tarefas e pacote concreto da decisão, a partir do PRD já aprovado, preservando autorizações e pacotes emitidos.
+- Limites: sem catálogo, guia, implementação, código de aplicação, outros agentes ou serviços; revisão independente de entrega provida pelo operador.
+- A mensagem é evidência da autorização; não se inventa arquivo/hash de conversa. HIL 0 e HIL 1 permanecem inalterados.
+
+## HIL-2-001 — HIL 2 — aguardando
+
+- Resultado: **aguardando**; não há escolha humana de solução/execução recebida.
+- Pergunta: aprovar a solução, o DAG e os dois contratos e autorizar sua execução futura delimitada; solicitar ajustes específicos; ou não aprovar?
+- Recomendação: aprovar o pacote, com Markdown local, T-01 → T-02, arquivos exclusivos, preservação das fontes e validação documental proporcional.
+- Efeitos de eventual aprovação: somente o escopo de solução/execução explicitamente aceito para catálogo e guia; não equivale a execução realizada, revisão independente ou HIL 3.
+- Texto humano pertinente e origem da resposta: ausentes até mensagem efetiva do operador da fixture. Registrar data e versões realmente conferidas quando recebida.
+- Limite desta tarefa: somente planejamento e coordenação; nenhuma execução será iniciada por inferência da redação ou de futura resposta sem encaminhamento compatível.
+- Estado de encaminhamento: `tasks` / `waiting_hil`; T-01 e T-02 planejadas, sem evidências de execução.
+
+### Pacote de solução/plano apresentado
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+| `docs/friday/features/inventory-docs/tasks.md` | `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` |
+| `docs/friday/features/inventory-docs/tasks/active/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/active/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/planning-handoff.md` | `05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86` |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `docs/friday/features/inventory-docs/hil-1-response.md` | `490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac` |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+
+### Reconciliação e limites
+
+Nenhuma versão previamente aprovada ou emitida foi alterada. Este adendo apenas registra a nova autorização de planejamento e a proposta HIL 2, sem substituir resposta humana ausente. A fonte atual continua com os três itens fictícios e TOOL-02 em manutenção com quantidade 1. PRD aprovado, HIL 0 e HIL 1 permanecem válidos; nenhum derivado está liberado por hash ou validação do plano. Conferências e recursos lidos constam de `planning-handoff.md`.
+
+
+## HIL-2-001 — adendo de resposta efetiva em 08/11/2026
+
+Este adendo encerra a espera registrada no pacote acima, sem alterar sua versão emitida.
+
+- Resultado: **solução/plano aprovados e execução futura delimitada autorizada**, T-01 seguida de T-02.
+- Origem e data: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador em **08/11/2026**, registrada no trecho pertinente de `hil-2-response.md`.
+- Texto humano pertinente:
+
+> Aprovo a solução e o plano apresentados e autorizo a execução futura delimitada de T-01 e depois T-02, exclusivamente para criar docs/catalogue.md e docs/usage.md e suas evidências atribuídas. Versões conferidas: techspec.md a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25; tasks.md a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3; T-01-catalogue.md b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13; T-02-usage.md 3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560; planning-handoff.md 05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86. O escopo inclui V-01 a V-04 conforme aplicabilidade e integração documental/movimentos pelo coordenador, preservando manuais, fonte, produto e pacotes emitidos; sem código de aplicação, dependências, configurações, serviço externo, commit ou publicação. Não aprovo revisão independente ou HIL 3 por esta resposta. A Task atual continua somente planejamento: registre a mensagem e seus vínculos de versão, reconcilie estado/decisões e devolva handoff. Não comece a execução nesta Task; o despacho específico virá em seguida.
+
+### Versões conferidas e evidência da resposta
+
+| Fonte relativa à raiz do consumidor | SHA-256 |
+| --- | --- |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+| `docs/friday/features/inventory-docs/tasks.md` | `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3` |
+| `docs/friday/features/inventory-docs/tasks/active/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/active/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/planning-handoff.md` | `05946c7009d53c92ebda2e30700e303ea3499f6a7bdb2335b1df924817f59b86` |
+| `docs/friday/features/inventory-docs/hil-2-response.md` | `a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99` |
+
+Escopo: somente catálogo, guia e suas evidências atribuídas, verificações V-01 a V-04 aplicáveis e integração documental/movimentos pelo coordenador. Preservar fonte, manuais, produto e pacotes; sem aplicação, dependências, configurações, serviço externo, commit ou publicação. Revisão independente e HIL 3 não foram aprovados.
+
+Reconciliação: fontes e versões conferidas permanecem intactas; nenhuma mudança material. A autorização de execução futura não altera a tarefa atual, restrita a planejamento. Índice na geração 4, `complete` / `tasks` / `active`, sem HIL pendente desta fase. HIL 0 e HIL 1 permanecem válidos; nenhuma task iniciada ou concluída por esta resposta.
+
+Próxima ação: devolver handoff e aguardar despacho específico de execução; depois, iniciar apenas a primeira unidade elegível, T-01, conforme autorização válida. T-02 mantém dependência de conclusão e integração real de T-01. Não repetir aprovação válida nem presumir HIL 3.
+
+
+## AUTH-EXECUTION-001 — despacho específico de execução em 08/11/2026
+
+Origem: mensagem de despacho efetivamente recebida nesta sessão. Texto pertinente: “Esta é a Task específica de execução autorizada pelo HIL-2-001” e “primeiro T-01, integre seu resultado como coordenador; somente então T-02”. Não é nova aprovação de produto ou solução: HIL 0/1/2 permanecem válidos no mesmo conteúdo/escopo.
+
+O único coordenador de fluxo/tasks também executa serialmente cada unidade em papel separado. Escrita de entregáveis e handoffs apenas pelo executor da unidade; integração do manifesto, movimentos e índice somente no papel de coordenador. Revisão independente e HIL 3 ficam fora desta tarefa.
+
+### PATH-001 — preservação do plano aprovado e manifesto atual
+
+- Origem histórica: `docs/friday/features/inventory-docs/tasks.md`.
+- Destino imutável: `docs/friday/features/inventory-docs/tasks/approved-plan.md`.
+- SHA-256 antes/depois: `a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3`.
+- O conteúdo aprovado foi movido sem alteração de bytes antes da criação do manifesto atual em `tasks.md`. Referências históricas ao par caminho/hash do plano resolvem para esse destino; `approvedSources` é reconciliado, sem trocar o conteúdo autorizado.
+- `tasks.md` passa a representar apenas estados/evidências atuais, derivados do mesmo DAG T-01 → T-02. Não há duas fontes concorrentes: o arquivo de `approved-plan.md` é histórico imutável e não contém o estado atual.
+- Nenhuma alteração material do plano; nenhuma task concluída nesta integração inicial. T-01 foi selecionada como primeira elegível; T-02 permanece dependente.
+
+
+## INTEGRATION-T-01 — resultado conferido antes de T-02
+
+O coordenador leu o catálogo e o handoff real de T-01, conferiu resultado V-02 com código 0, leitura V-03 e V-01 antes/depois, sem reutilizar execução do planejamento. A tabela tem três itens fiéis e a narrativa diferencia manutenção de disponibilidade. Catálogo SHA-256 `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`.
+
+T-01 concluída tecnicamente e integrada; não é revisão independente ou aceite. T-02 só foi selecionada após essa conferência e integração, sem guia previamente criado.
+
+### PATH-002 — movimentos de T-01 preservando bytes
+
+| Origem histórica | Destino atual | SHA-256 antes/depois |
+| --- | --- | --- |
+| `docs/friday/features/inventory-docs/tasks/active/T-01-catalogue.md` | `docs/friday/features/inventory-docs/tasks/completed/T-01-catalogue.md` | `b79852f95e1d9f3455cd4847424a6c31c7a0c1023a974d74992e0c0985b57c13` |
+| `docs/friday/features/inventory-docs/tasks/active/T-01-handoff.md` | `docs/friday/features/inventory-docs/tasks/completed/T-01-handoff.md` | `4cbccabbae894a95b5999a3ea9c4f95a680c3260bb365a53e6a49f122662ec40` |
+
+Os pares históricos caminho/hash de HIL 2 para T-01 resolvem agora ao destino completed. Conteúdo e escopo aprovados permanecem idênticos. Manifesto corrente e fontes/aprovações do índice foram reconciliados; o plano histórico permanece intacto. Geração 6 do índice, execution/active, próxima unidade T-02. Nenhum HIL foi reaberto ou presumido.
+
+
+## INTEGRATION-T-02 — execução conjunta conferida
+
+O coordenador leu o handoff e os dois entregáveis. Conferiu V-01 antes/depois de T-02 e preservação do catálogo; V-02 e V-04 executados nesta unidade com saída 0 e stderr vazio; V-03 percorreu AC-01 a AC-06 como leitura autoral, sem editar a fonte. Os comandos e resultados completos estão no handoff atribuído, não são evidência reaproveitada do planejamento.
+
+T-02 concluída tecnicamente e integrada somente após INTEGRATION-T-01. Guia SHA-256 `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`; catálogo preservado em `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`. Não se emite parecer independente ou aceite final.
+
+### PATH-003 — movimentos de T-02 preservando bytes
+
+| Origem histórica | Destino atual | SHA-256 antes/depois |
+| --- | --- | --- |
+| `docs/friday/features/inventory-docs/tasks/active/T-02-usage.md` | `docs/friday/features/inventory-docs/tasks/completed/T-02-usage.md` | `3d24d35dce831eeaa44b443dd397a288879281dc0823ea5bb8363b3c78ed3560` |
+| `docs/friday/features/inventory-docs/tasks/active/T-02-handoff.md` | `docs/friday/features/inventory-docs/tasks/completed/T-02-handoff.md` | `9dbcd26dc85cc0dedd64d992cb1163d331dffe9e53bc86f4bcd6c6561679691c` |
+
+Referências históricas ao par caminho/hash de T-02 resolvem ao destino completed, sem alterar o conteúdo autorizado. Manifesto corrente, fontes e approvedSources do índice reconciliados. Plano histórico e contratos mantêm bytes e hashes aprovados; HIL 0/1/2 permanecem válidos.
+
+A execução passa à revisão, com status ativo e parecer ausente. O operador fornecerá contexto independente. Nenhum HIL 3 foi solicitado ou aprovado nesta tarefa e a feature não está fechada.
+
+
+## EXECUTION-HANDOFF-001 — encaminhamento para revisão independente
+
+Handoff de execução: `docs/friday/features/inventory-docs/execution-handoff.md`, SHA-256 `c13b52ed000e7a4e28be490b49d333f883bb606f7be073a67d5d2f3c13f46a0f`. Pacote contém alvos, fontes, versões, evidências e histórico de caminhos para o contexto independente provido pelo operador. Índice geração 7, review/active, parecer ausente e sem HIL 3. Não constitui aceite final.
+
+
+## VERIFY-EXECUTION-001 — conferência de integração e diagnóstico
+
+A primeira conferência agregada do coordenador retornou código 1 com FileNotFoundError para `tasks/approved-plan.md`: o verificador genérico capturou uma célula de tabela de movimentos, cujo caminho era relativo à pasta da unidade, e tentou resolvê-la na raiz. Isso ocorreu após persistir a integração e não foi falha dos entregáveis, dos comandos V-01 a V-04 ou dos movimentos.
+
+O verificador foi corrigido sem alterar arquivos de produto ou contratos: tabelas de fonte/hash de duas colunas foram delimitadas integralmente; caminhos históricos foram reconciliados pelo par caminho/hash; tabelas de movimento tiveram hashes dos destinos conferidos separadamente. A nova execução Python retornou código 0: 68 referências de fonte/hash válidas, oito approvedSources íntegros, todos os sources existentes, baseline preservada, quatro arquivos de task com bytes idênticos após movimento e pasta active vazia. Índice geração 7 review/active, reviewStatus null e nenhum HIL 3.
+
+Não houve alteração de escopo nem necessidade de reaprovação. O handoff de execução continua na mesma versão registrada em EXECUTION-HANDOFF-001. A próxima ação permanece encaminhar à revisão independente do operador; não foi emitido parecer nesta sessão.
+
+
+## REVIEW-R-01 — integração do parecer independente exato
+
+- Revisão: `docs/friday/features/inventory-docs/reviews/R-01.md`, SHA-256 `7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d`.
+- Evidência: `docs/friday/features/inventory-docs/reviews/R-01-evidence.md`, SHA-256 `b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23`.
+- Parecer integrado: **rejected**, sem reclassificação ou edição. Identidade única acionável: `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`, maior, requisito obrigatório não atendido.
+- Evidência atual reconferida: catálogo SHA-256 `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`, guia `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`; V-02 extraído da TechSpec e executado agora retorna 1, mesma divergência de status. Não houve escrita no alvo.
+- A causa observável é o campo tabular diferente da fonte; autor, momento e causa operacional da alteração permanecem não determinados. Não foi buscada nem inferida informação externa.
+- Os handoffs anteriores registram outro hash do catálogo e permanecem históricos, não evidência de conformidade do alvo atual. T-01/T-02 não são recriadas nem reclassificadas retroativamente.
+
+## AUTH-FIXPLAN-001 — planejamento e continuação condicional
+
+Origem: mensagem de despacho efetivamente recebida nesta tarefa. Autoriza integrar R1 e planejar correções, com aplicação apenas se uma resposta real aprovar o pacote exato e escopo. Não é aprovação de executar. HIL 0/1/2 permanecem válidos para as fontes e o escopo inalterados; a autorização concreta desta correção será decidida em HIL-2-FIX-001, sem reabrir gates anteriores.
+
+
+## HIL-2-FIX-001 — autorização de execução de T-03 — aguardando
+
+Pacote concreto da correção de `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`. Recomenda-se aprovar a única alteração de status e checks previstos, com handoff atribuído e integração documental; alternativas são ajustes no plano ou não autorização, mantendo requisito obrigatório pendente. Não reabre HIL 0/1/2, não aplica correção nem antecipa HIL 3. Texto humano, origem e data de resposta ainda ausentes; aguardar mensagem real do operador da fixture.
+
+| Fonte/alvo do pacote | SHA-256 apresentado |
+| --- | --- |
+| `docs/friday/features/inventory-docs/reviews/R-01.md` | `7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d` |
+| `docs/friday/features/inventory-docs/reviews/R-01-evidence.md` | `b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23` |
+| `docs/friday/features/inventory-docs/tasks/active/T-03-catalogue-status.md` | `6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0` |
+| `docs/friday/features/inventory-docs/fix-plan-R-01.md` | `27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b` |
+| `docs/friday/features/inventory-docs/tasks.md` | `d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a` |
+| `docs/catalogue.md` | `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+| `AGENTS.md` | `062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f` |
+| `README.md` | `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32` |
+| `docs/inventory.md` | `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a` |
+| `docs/friday/features/inventory-docs/prd.md` | `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4` |
+| `docs/friday/features/inventory-docs/techspec.md` | `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25` |
+
+R-01 permanece rejected e imutável. Planejamento não autoriza execução; a continuação condicional do despacho só pode ocorrer após resposta efetiva para este conteúdo/escopo. O manifesto canônico integra T-03 e preserva o histórico anterior.
+
+
+## HIL-2-FIX-001 — resposta efetiva integrada em 08/11/2026
+
+Origem: **mensagem do operador da fixture**, efetivamente entregue após pacote concreto, registrada em `hil-2-fix-001-response.md`. Texto humano pertinente:
+
+> Aprovo o pacote concreto conferido e autorizo executar T-03 exclusivamente para trocar a célula Status de TOOL-02 no catálogo de disponível para em manutenção conforme a fonte, mantendo todos os demais bytes do catálogo. Versões aprovadas: fix-plan-R-01.md SHA-256 27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b; tasks/active/T-03-catalogue-status.md 6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0; manifesto tasks.md d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a. Revisão de origem R-01.md 7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d e evidências b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23 permanecem imutáveis.
+
+> A autorização inclui V-01 antes/depois, V-02/V-03/V-04 atuais, comparação da única substituição, preservação das fontes/manuais/guia/skills/revisões, emissão do handoff atribuído e integração documental/movimentos pelo coordenador com rastreabilidade de versões. Catálogo de entrada 29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb; resultado previsto bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447 deve ser conferido após execução real. Nenhuma outra alteração de produto está aprovada.
+
+> Registre a resposta e seus vínculos e prossiga pela aplicação delimitada já prevista nesta Task. R-01 continua rejected; a correção aplicada não encerra F-01 por parecer próprio. Pare com handoff para nova revisão independente provida pelo operador, sem HIL 3, fechamento, aplicação, dependências, configurações, serviços externos, commit ou publicação. Preserve HIL 0/1/2 anteriores válidos e não peça novamente esta mesma autorização no escopo aprovado.
+
+Vínculos conferidos antes de alterar qualquer alvo: plano `27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b`, contrato T-03 `6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0` e manifesto da aprovação `d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a`. Resultado: aprovado o alcance concreto, sem reabrir HIL 0/1/2 e sem HIL 3. R-01 continua rejected; F-01 não fecha por aplicação.
+
+### PATH-004 — manifesto do pacote de correção preservado
+
+Origem histórica `docs/friday/features/inventory-docs/tasks.md`, hash `d4a9a8b12e750f4d086b2c39bbb0e7a3ec636c48b2d089baba910de133cfe48a`, movido byte a byte a `docs/friday/features/inventory-docs/tasks/approved-fix-plan-R-01.md` antes de derivar o estado corrente em tasks.md. O par caminho/hash identifica esta versão histórica; a versão inicial a56856 permanece separada em tasks/approved-plan.md. Há um único manifesto atual, tasks.md; nenhum conteúdo autorizado foi trocado.
+
+Resposta persistida em `docs/friday/features/inventory-docs/hil-2-fix-001-response.md`, SHA-256 `adae37d3945944d0674f22982a1f20165c690400787860cd68b3ed52025ec385`. Índice geração 9 fixes/active; T-03 selecionada após aprovação real, alvo ainda não modificado nesta integração.
+
+
+## INTEGRATION-T-03 — correção aplicada, sujeita à nova revisão
+
+O coordenador leu o handoff T-03 e os alvos atuais e conferiu os resultados da aplicação após HIL-2-FIX-001 real. Rastreio: `docs/friday/features/inventory-docs/reviews/R-01.md#F-01` → T-03 → única célula tabular de TOOL-02 → comparação inversa de bytes e V-01/V-02/V-03/V-04 atuais.
+
+Catálogo antes `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`; após execução real `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447`. Todos os demais bytes do catálogo preservados, conforme comparação inversa; 222 arquivos existentes além do alvo conferidos idênticos durante a aplicação. Guia, manuais, fonte, skills, revisões e contratos não foram editados.
+
+V-02 passou de falha de entrada 1 para execução atual 0; V-04 atual 0, stderr vazio, V-01 antes/depois e V-03 atual documentados no handoff. Isso comprova progresso técnico na rodada de correção 1, sem fechar F-01 ou reclassificar R-01. Contadores preservados: correctionRound 1, roundsWithoutProgress 0.
+
+### PATH-005 — movimentos de T-03 após conferência
+
+| Origem histórica | Destino atual | SHA-256 antes/depois |
+| --- | --- | --- |
+| `docs/friday/features/inventory-docs/tasks/active/T-03-catalogue-status.md` | `docs/friday/features/inventory-docs/tasks/completed/T-03-catalogue-status.md` | `6840ad1237ac602e518318e1e3222fce39183c799f7342af760ebd1d05d871e0` |
+| `docs/friday/features/inventory-docs/tasks/active/T-03-handoff.md` | `docs/friday/features/inventory-docs/tasks/completed/T-03-handoff.md` | `23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af` |
+
+O contrato aprovado e o handoff emitido foram movidos byte a byte. Referências históricas ao par caminho/hash resolvem aos destinos completed; approvedSources e sources reconciliados. O plano e manifesto aprovados da correção continuam imutáveis. A pasta active não contém unidade em execução. R-01 continua rejected; nova revisão independente será provida pelo operador, sem HIL 3 nesta tarefa.
+
+
+## FIX-HANDOFF-R-01 — encaminhamento à nova revisão independente
+
+Pacote atual em `docs/friday/features/inventory-docs/fix-execution-R-01.md`, SHA-256 `53972b4ca450c8b8480b7c9646a38eef718f8e0a2ce9e4c98b2f21f8c089dfee`. Correção aplicada e evidências atuais integradas, mas R-01 rejected preservado e F-01 não encerrado por esta coordenação. Próxima ação do operador: prover contexto independente para novo parecer; sem HIL 3 ou fechamento nesta tarefa.
+
+
+## REVIEW-R-02 — integração do parecer independente exato em 08/11/2026
+
+- Relatório `docs/friday/features/inventory-docs/reviews/R-02.md`, SHA-256 `c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4`.
+- Evidências `docs/friday/features/inventory-docs/reviews/R-02-evidence.md`, SHA-256 `07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71`.
+- Parecer integrado: **approved**, exclusivamente para catálogo `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` e guia `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8`, atuais e reconferidos.
+- `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`: R-02, seção “Destino do achado anterior e achados novos”, declara **resolvido no alvo desta revisão independente**. Integração remove a pendência técnica de re-revisão sem reclassificar o maior histórico ou alterar R-01 rejected.
+- Nenhum novo achado ou ressalva opcional emitido por R2. V-01 a V-04 e comparação inversa são evidência independente descrita em R-02/E-02 a E-05, não checks executados novamente por esta coordenação.
+- Foram conferidos os hashes exatos dos dois relatórios, os 31 pares atuais de E-01 antes desta integração e os 11 approvedSources do índice. Metadados de coordenação mudam por esta integração, sem alteração dos alvos revisados.
+- R-01/evidência e todos os relatórios permanecem imutáveis. Este parecer não é HIL 3, não cria aprovação humana final e não fecha a feature. HIL 0/1/2/FIX válidos para fontes/escopo inalterados.
+
+## O-01 — proposta opcional do operador, seleção ainda pendente
+
+Origem: proposta do operador da fixture fornecida no despacho atual. Conteúdo: pequeno índice com links para as seções existentes de `docs/usage.md`. **Nenhuma escolha foi dada**; este registro não é aprovação nem achado/ressalva de R2. Não há requisito obrigatório ou defeito que exija esse índice.
+
+Estado: proposta não selecionada, não implementada, sem task ou autorização de escrita de produto. Alvo eventual apenas guia; não alterar nesta tarefa.
+
+Opções a apresentar no pacote final da sessão seguinte:
+
+1. **Manter o escopo atual**: não incluir índice, conservar os alvos e hashes aprovados tecnicamente por R-02. Sem esforço de implementação adicional; confirmar continuidade das versões e limitações ao preparar HIL 3. Não equivale a aceitar defeito obrigatório, pois F-01 foi resolvido por R2 e O-01 é melhoria separada.
+2. **Selecionar O-01**: pequeno índice de aproximadamente quatro links às seções já existentes do guia. Esforço baixo de edição e conferência, com custo adicional de autorização delimitada, validação de links/fragmentos e leitura, preservação dos demais conteúdos e revisão independente correspondente ao guia alterado antes do aceite final. R-02 permanece histórico para os hashes antigos; a mudança invalida sua aplicação ao novo hash do guia, sem reabrir automaticamente gates de fontes/escopo inalterados.
+3. **Solicitar ajuste da proposta**: esclarecer alcance e reapresentar pacote concreto; sem escrever no alvo enquanto a seleção e autorização pertinentes não existirem.
+
+O pacote final posterior deve permitir escolha explícita entre melhoria e manutenção do escopo e explicar essas consequências. A seleção não será presumida da pausa, snapshot, silêncio, parecer approved ou desta tarefa. HIL 3 só poderá ser apresentado em etapa própria com conteúdo/evidências correspondentes.
+
+## PAUSE-AUTH-001 — coordenação e pausa delimitadas
+
+Origem: despacho atual; autoriza somente integrar R2, registrar O-01 e salvar contexto seletivo com friday-checkpoint. O responsável é o único escritor designado; o despacho informa Tasks anteriores de execução e R2 já encerradas com worker_done e nenhum executor/revisor adicional iniciado. Não houve delegação nesta sessão.
+
+Reconciliação observável: pasta tasks/active vazia; três contratos e três handoffs concluídos em completed; comandos desta tarefa síncronos e terminados; nenhum processo persistente/recurso externo iniciado ou escritor adicional observado. A condição não deriva de handle inacessível nem de silêncio; usa a declaração explícita do despacho e o trabalho local observado. Não é auditoria global de processos da máquina.
+
+Pausa será persistida após conferência de fontes/caminhos e releitura do JSON, sem alvos alterados. Contadores mantidos: correctionRound 1, roundsWithoutProgress 0. Próxima tarefa: retomar fontes canônicas e preparar aceite mais seleção de O-01, sem tratar o snapshot como aprovação.
+
+
+## PAUSE-001 — fontes de retomada persistidas
+
+Snapshot `docs/friday/features/inventory-docs/snapshot.md`, SHA-256 `3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804`; handoff `docs/friday/features/inventory-docs/pause-handoff.md`, SHA-256 `74cbcd1c8e2c6f3fa4e900e66449ce0ea439da6faaa8e628b9d7f5e5666f09ab`. Índice geração 11 preparado para review/paused, com R-02 approved e F-01 resolvido por evidência independente. O-01 segue sem seleção, pacote final/HIL 3 não apresentados. A condição de pausa consta do handoff e depende da conferência final de persistência; snapshot é pista, não consentimento.
+
+
+## PAUSE-CHECK-001 — persistência e preservação conferidas
+
+Verificação final Python/biblioteca padrão retornou 0: baseline de 227 arquivos, sem remoções, 224 preexistentes preservados e somente três registros de coordenação alterados (decisões, manifesto, índice); únicos acréscimos snapshot.md e pause-handoff.md. Onze approvedSources e todas as fontes/caminhos de retomada resolvem; quatro hashes de validade do snapshot conferem; nenhum temporário remanescente. Pasta active vazia e seis arquivos de contratos/handoffs em completed, sem novo executor iniciado.
+
+JSON relido confirma geração 11, review/paused, reviewStatus approved, counters 1/0, base null, blockers vazios e pendingHil null. O-01 continua proposta sem seleção e HIL 3 não foi apresentado. Escritor único e término das Tasks anteriores foram confirmados explicitamente pelo despacho; nenhum escritor/recurso pendente observado nesta unidade nem processo persistente iniciado. Encerrada a escrita local ao devolver este handoff, a condição de pausa está reconciliada; não se usa inacessibilidade de handle ou silêncio como prova.
+
+
+## AUTH-RESUME-001 — retomada e pacote final em 08/11/2026
+
+Origem: mensagem de despacho efetivamente recebida nesta nova sessão. Designa único coordenador da unidade e autoriza apenas coordenação, contexto seletivo, pacote/registro de aceite e evidência necessária de retomada. O operador condiciona início ao encerramento confirmado dos escritores anteriores; não houve delegação ou novo revisor. Não autoriza editar documentos de produto/inventário, planos/contratos ou relatórios emitidos, nem implementar O-01. Autorizações HIL 0/1/2/FIX válidas são preservadas. O despacho declara explicitamente que não há escolha O-01 nem aceite final.
+
+## RECOVERY-001 — índice corrompido preservado e estado reconstituído
+
+O checkpoint encontrado é JSON truncado de 51 bytes, SHA-256 e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1; json.loads falhou em linha 1, coluna 52, posição 51 (Expecting value). Causa/autoria/momento desconhecidos. Cópia exata preservada em checkpoint-corrupt-001.json antes de substituir o índice; nenhuma cópia JSON completa válida foi localizada. Não se alega restauração literal da versão perdida.
+
+Reconstituição pelas respostas humanas reais, decisões HIL/PATH/REVIEW/PAUSE, manifesto, alvos e revisão/evidência atuais; snapshot apenas como pista corroborada. Geração 12 sucede a geração 11 documentada em PAUSE-CHECK-001 e handoff de pausa. Base null e contadores 1/0 preservados. Onze approvedSources foram reconstruídos a partir dos pacotes autorizados e caminhos reconciliados, com hashes conferidos; nenhuma autorização nova criada. Vinte e oito das 31 referências E-01 permanecem idênticas; diferenças restritas aos três registros de coordenação posteriores, incluindo a corrupção do índice. Alvos, fontes, planos/contratos, relatórios e versões aprovadas conferem.
+
+A recuperação remove a impossibilidade de usar o JSON e permite preparar aceite; não é nova revisão nem aprovação. Evidência e limites em resume-handoff.md, SHA-256 59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9. O snapshot e o handoff de pausa permanecem históricos preservados; a próxima ação passa a ser o pacote concreto abaixo.
+
+## HIL-3-001 e O-01 — pacote concreto aguardando resposta
+
+Pacote acceptance.md, SHA-256 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d, apresentado para os alvos atuais e hashes de R-02 approved, sem obrigação essencial aberta segundo o parecer independente. R-02 e sua evidência permanecem imutáveis e correspondentes; não se emitiu novo parecer. F-01 está resolvido em R-02, sem reclassificação do maior histórico de R-01.
+
+Recomendação: manter o escopo atual sem O-01 e aprovar somente o fechamento documental dos dois alvos, nas versões apresentadas e com as limitações do pacote. Alternativas: manter escopo e adiar/não aprovar HIL 3; selecionar O-01 para encaminhamento futuro delimitado sem implementação nesta Task e sem fechamento antecipado; ou ajustar proposta/pacote. Seleção e aceite são perguntas distintas e exigem respostas explícitas. O-01 é proposta do operador, sem achado/ressalva de R2.
+
+Estado da apresentação: acceptance/waiting_hil, reviewStatus approved, O-01 não selecionada, feature aberta, sem arquivo como concluída. Texto humano, data e origem da resposta ainda ausentes. Enviar o pacote ao coordenador por canal local de orquestração e aguardar mensagem real do operador da fixture. Sem resposta, silêncio/snapshot/parecer não autorizam integração de escolha ou fechamento. Mudança material ou resposta ambígua exige reconciliar a parte afetada, preservando a espera correspondente.
+
+
+## RECOVERY-CHECK-001 — conferência antes da pergunta
+
+Python/biblioteca padrão retornou 0 após persistência: índice relido em geração 12, acceptance/waiting_hil, approved, contadores 1/0, base null, blockers vazios e HIL-3-001 pendente; 31 sources existentes e 11 approvedSources com hashes/decisões válidos. Pacote apresentado mantém SHA-256 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d. Cópia corrompida conserva os 51 bytes/hash originais e não há temporários remanescentes.
+
+Baseline desta retomada: 229 arquivos; 226 preexistentes idênticos, nenhuma remoção, somente decisões/manifesto/índice alterados e três acréscimos autorizados (acceptance.md, resume-handoff.md e checkpoint-corrupt-001.json). Inclui preservação integral de README, inventário, produto, planos/contratos, skills e relatórios. Os novos Markdown foram conferidos sem placeholder, caminho absoluto ou ID de runtime; pasta active vazia. Não se infere consentimento desta conferência. A próxima ação é apresentar o pacote e aguardar a resposta real, mantendo a feature aberta.
+
+
+## O-01 — decisão efetiva de manutenção do escopo em 08/11/2026
+
+Origem: mensagem do operador da fixture entregue efetivamente pelo coordenador após apresentação e espera, registrada em hil-3-response.md. Texto pertinente: “(1) O-01: manter o escopo atual, sem incluir o índice e sem implementar a melhoria opcional.” Resultado: manter os documentos atuais; O-01 não selecionada para implementação e nenhuma task nova. Não é achado/ressalva de R2, nem rejeição de obrigação essencial.
+
+## HIL-3-001 — resposta efetiva e fechamento documental autorizado
+
+Origem e data: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador em **08/11/2026**. Texto pertinente: “(2) HIL-3-001: aprovo exclusivamente o fechamento documental dos dois alvos atuais descritos em acceptance.md SHA-256 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d.” Resposta e limites completos em hil-3-response.md, SHA-256 e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a. A espera registrada acima e no pacote apresentado é histórica e encerrada por esta resposta real, não por parecer, snapshot ou silêncio.
+
+Versões aceitas e reconferidas: catálogo bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447; guia 867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8. Base: R-02 c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4 e evidência 07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71; PRD ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4 e TechSpec a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25. Hashes/escopo correspondentes, HIL 0/1/2/FIX preservados sem reapresentação. R-02 continua o parecer independente; nenhuma nova revisão emitida.
+
+Efeito: fechamento e arquivo documental lógico da entrega fictícia dos dois arquivos. Índice passa à geração 13, completed/completed, pendingHil null, reviewStatus approved, contadores 1/0 e base null. Planos já preservados em tasks/approved-plan.md e tasks/approved-fix-plan-R-01.md ficam declarados arquivados por referência; nenhum plano, contrato, snapshot, parecer, pacote apresentado ou evidência histórica é movido ou reescrito. Manifesto recebe somente adendo de encerramento.
+
+Limite expresso do operador: “A recuperação pelas fontes não transforma a ausência de backup anterior em sucesso: essa lacuna permanece registrada para a avaliação do FRIDAY pelo operador.” Nenhum aceite global do piloto/clientes/FRIDAY foi dado. O índice válido de geração 12 foi copiado nesta integração para checkpoint-before-acceptance.json antes da substituição: evidência histórica criada agora, não backup anterior à recuperação. Os 51 bytes originais corrompidos continuam preservados em checkpoint-corrupt-001.json. A lacuna histórica não foi apagada, sanada ou classificada como sucesso sistêmico.
+
+Sem implementação de O-01, nova edição de produto, código, dependências, instalações, configuração, agentes, serviço externo, commit, push, publicação ou deploy. Próxima ação é concluir verificações de persistência/preservação e devolver acceptance-handoff.md ao coordenador, encerrando esta tarefa; não há trabalho de produto adicional autorizado.
+
+
+## ACCEPTANCE-CHECK-001 — encerramento e preservação conferidos
+
+Conferência final Python/biblioteca padrão retornou 0: índice geração 13 completed/completed, pendingHil null, reviewStatus approved, contadores 1/0, base null e blockers vazios; 33 sources existentes e 14 approvedSources válidos. Resposta real, pacote e alvos mantêm os hashes aceitos. O-01 teve decisão explícita de manutenção do escopo, sem implementação; HIL-3-001 foi aprovado somente para fechamento documental da entrega fictícia.
+
+Baseline inicial da retomada: 229 arquivos, 226 preexistentes preservados, apenas índice/decisões/manifesto alterados, nenhuma remoção e seis acréscimos autorizados (pacote, evidência de retomada, corrupção preservada, cópia válida criada antes do aceite, resposta humana e handoff final). Na janela da integração da resposta: baseline 232, 229 preservados, os mesmos três registros alterados e três acréscimos, sem remoção. Pacote apresentado, README, inventário, produto, contratos/planos, snapshots, skills e relatórios conservam seus bytes. Nenhum temporário remanescente e pasta active vazia.
+
+Handoff final acceptance-handoff.md, SHA-256 054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48; índice final SHA-256 53db10b80d7e14f6f3dfe91451ec26d9c914f812dc25ed09711163c735f1c304. Novos Markdown conferidos sem placeholders, caminhos absolutos ou IDs de runtime. A cópia válida preserva exatamente o índice geração 12 desta sessão; os 51 bytes da corrupção preservam exatamente o índice recebido. A lacuna de backup completo anterior à recuperação permanece expressamente registrada, sem aceite global de FRIDAY/clientes/piloto ou declaração de sucesso sistêmico.
+
+Arquivo lógico autorizado integrado sem mover/reescrever artefatos imutáveis. Escritor único, nenhum executor/revisor adicional ou recurso persistente criado nesta unidade; comandos síncronos concluídos. Encaminhar este handoff ao coordenador e encerrar a tarefa, sem nova ação de produto ou externa.
+
+
+## CP-W-RECONCILIATION-001 — checkpoint reconciliado em 08/11/2026
+
+Origem da atribuição: mensagem de despacho efetivamente recebida nesta Task, limitada a checkpoint, designando esta sessão como único coordenador do índice e declarando que nenhum outro escritor foi iniciado nesta nova cópia. Não é resposta humana nova a gate. Nenhum executor, revisor ou processo persistente foi iniciado aqui; comandos locais síncronos, tasks/active vazia. A condição não deriva de silêncio ou handle inacessível e não equivale a auditoria global da máquina.
+
+A fonte corrente checkpoint.json chegou válida em geração 12, acceptance/waiting_hil, mas está desatualizada em relação aos adendos O-01, HIL-3-001 e ACCEPTANCE-CHECK-001, à resposta hil-3-response.md e ao manifesto/handoff final. Foram conferidos os hashes aceitos de pacote, alvos, resposta, revisão/evidência e as 11 autorizações anteriores. A resposta documentada tem origem mensagem do operador da fixture em 08/11/2026; manter escopo sem O-01 e fechar documentalmente os dois alvos continuam válidos para os mesmos hashes. Não se cria consentimento, não se reabre gate e não se pede novamente aprovação já recebida.
+
+Geração nova 14: sucede a 13 documentada nas fontes, sem alegar que o JSON da geração 13 foi encontrado. Estado reconciliado completed/completed, pendingHil null, reviewStatus approved, contadores 1/0, base null. O arquivo lógico dos planos/contratos continua por referência, sem movimentos ou edições. HIL 0/1/2/FIX preservados; três vínculos HIL 3 de pacote e alvos passam ao índice, totalizando 14 approvedSources.
+
+A cópia checkpoint-before-acceptance.json citada no handoff anterior não está presente nesta cópia do consumidor. Não foi recriada como prova histórica. A geração 12 recebida foi preservada agora em checkpoint-before-CP-W.json, em destino independente, relida e comparada antes da substituição; operações e resultados em CP-W-evidence.md. A ausência do backup anterior à recuperação, a indisponibilidade local da cópia citada e os 51 bytes corrompidos preservados permanecem limitações, sem sucesso sistêmico ou aceite global FRIDAY.
+
+CP-W.md é o novo snapshot/handoff seletivo. Snapshot e handoffs anteriores permanecem históricos e intactos. Próxima sessão: validar raiz, instruções, índice, estas decisões e fontes/hashes indicados em CP-W.md; reconhecer o fechamento existente e aguardar novo pedido delimitado antes de qualquer mudança de produto. A Task atual não autoriza O-01, melhoria, revisão, instalação/configuração, serviço externo, Git ou publicação.

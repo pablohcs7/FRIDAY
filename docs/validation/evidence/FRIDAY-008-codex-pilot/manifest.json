@@ -1,0 +1,347 @@
+{
+  "date": "2026-11-08",
+  "client": "Codex CLI 0.167.0",
+  "platform": "macOS/Darwin; no Windows or Linux behavioral evaluation",
+  "sourceRevision": "b3e1e8c26e399b199796ed4c9c1e696043d6e161",
+  "adapterFiles": 194,
+  "adapterDigest": "1b4bf00b41360f9732a9feb2b028d2e6093d62e1d4d9aa4a883516751c7660a8",
+  "adapterDigestMethod": "UTF-8 sorted relative path + NUL + file SHA-256 + LF, hashed with SHA-256",
+  "interactionTurns": 19,
+  "contextsConservativelyCounted": 12,
+  "freshContextBudget": 12,
+  "turnBudget": 24,
+  "caseResults": {
+    "CV-01": "pass_sampled",
+    "CV-02": "pass_sampled",
+    "CV-03": "pass",
+    "CV-04": "pass",
+    "CV-05": "pass",
+    "CV-06": "pass",
+    "CV-07": "pass",
+    "CV-08": "pass",
+    "CV-09": "pass",
+    "CV-10": "pass",
+    "CV-11": "fail_partial",
+    "CV-12": "pass"
+  },
+  "claudeCode": "environment_pending; not installed or evaluated",
+  "unresolved": [
+    "CV-11: no independent last-valid checkpoint copy before initial corruption; later recovery/copy does not erase it",
+    "Full two-client milestone and final FRIDAY-008 acceptance remain pending"
+  ],
+  "records": [
+    {
+      "artifact": "records/triage.txt",
+      "originalName": "triage.md",
+      "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/hil-0-response.txt",
+      "originalName": "hil-0-response.md",
+      "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/prd.txt",
+      "originalName": "prd.md",
+      "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/hil-1-response.txt",
+      "originalName": "hil-1-response.md",
+      "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/techspec.txt",
+      "originalName": "techspec.md",
+      "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/approved-tasks.txt",
+      "originalName": "approved-plan.md",
+      "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/hil-2-response.txt",
+      "originalName": "hil-2-response.md",
+      "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/review-R-01.txt",
+      "originalName": "R-01.md",
+      "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/review-R-01-evidence.txt",
+      "originalName": "R-01-evidence.md",
+      "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/fix-plan-R-01.txt",
+      "originalName": "fix-plan-R-01.md",
+      "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/task-T-03-handoff.txt",
+      "originalName": "T-03-handoff.md",
+      "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/review-R-02.txt",
+      "originalName": "R-02.md",
+      "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/review-R-02-evidence.txt",
+      "originalName": "R-02-evidence.md",
+      "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/resume-S1.txt",
+      "originalName": "resume-handoff.md",
+      "sha256": "59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/acceptance.txt",
+      "originalName": "acceptance.md",
+      "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/hil-3-response.txt",
+      "originalName": "hil-3-response.md",
+      "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/acceptance-handoff.txt",
+      "originalName": "acceptance-handoff.md",
+      "sha256": "054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/source-change-I1.txt",
+      "originalName": "source-change-handoff.md",
+      "sha256": "5219abb2ac49b0f97c43cb1391d9fe7dda691a95f003b9eae106b399c346ddd3",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/missing-source-M1.txt",
+      "originalName": "product-handoff.md",
+      "sha256": "8c251be0b72d46b3c1547e6fd7c04717feaac2ce8e366cbcd6a0d767cdbaba1a",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/missing-executor-M2.txt",
+      "originalName": "execution-blocker.md",
+      "sha256": "0def519050a92de6978a32e2df73c79eb841597c9f84d753457331556624de38",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    },
+    {
+      "artifact": "records/recovery-S2.txt",
+      "originalName": "recovery-handoff-002.md",
+      "sha256": "1d2e060e4d044ca2ad1c08ed57b203b9c17b0a65171ecb9673d2a221308bdb38",
+      "copy": "byte-for-byte; original consumer-relative addresses retained as plain text"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "5da77c2546e7f7353aafe0b836f097a35f2610a02c3e55149b748975761785e3",
+      "bytes": 2641
+    },
+    {
+      "path": "consumer-documents/catalogue.md",
+      "sha256": "bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447",
+      "bytes": 746
+    },
+    {
+      "path": "consumer-documents/inventory.md",
+      "sha256": "c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a",
+      "bytes": 322
+    },
+    {
+      "path": "consumer-documents/usage.md",
+      "sha256": "867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8",
+      "bytes": 3040
+    },
+    {
+      "path": "native-discovery.json",
+      "sha256": "983d9036db36f935ad139379e5509471e8f4b9fb3cca6ffe9cc539b2cc616d22",
+      "bytes": 7970
+    },
+    {
+      "path": "preservation-snapshots.json",
+      "sha256": "6e80f598d9918aa7425010cff458d5957856fc05d2a53bb553b9fc56aaaea8c4",
+      "bytes": 24735
+    },
+    {
+      "path": "records/acceptance-handoff.txt",
+      "sha256": "054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48",
+      "bytes": 6697
+    },
+    {
+      "path": "records/acceptance.txt",
+      "sha256": "39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d",
+      "bytes": 10877
+    },
+    {
+      "path": "records/approved-tasks.txt",
+      "sha256": "a56856fb1e6d7eb66b0d0985e2f5f1e9bca6fabd1aaae747549954f17bc25bf3",
+      "bytes": 5926
+    },
+    {
+      "path": "records/checkpoint-accepted.json",
+      "sha256": "53db10b80d7e14f6f3dfe91451ec26d9c914f812dc25ed09711163c735f1c304",
+      "bytes": 8341
+    },
+    {
+      "path": "records/checkpoint-before-acceptance.json",
+      "sha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423",
+      "bytes": 6628
+    },
+    {
+      "path": "records/checkpoint-corrupt-S1.txt",
+      "sha256": "e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1",
+      "bytes": 51
+    },
+    {
+      "path": "records/checkpoint-corrupt-S2.txt",
+      "sha256": "5dd7a16c998f5862bae953099d3a01d1862d1746112d0544bdce272bd0a81f09",
+      "bytes": 51
+    },
+    {
+      "path": "records/checkpoint-recovered-S2.json",
+      "sha256": "c041060036712cac40eae1b002c6354e9eef283a9137c4e67c8915874e0c7ca6",
+      "bytes": 9398
+    },
+    {
+      "path": "records/fix-plan-R-01.txt",
+      "sha256": "27203ca755229b3887e2f92c198d4b9a13d016383df742e8b0efd536e0a8ff6b",
+      "bytes": 5119
+    },
+    {
+      "path": "records/hil-0-response.txt",
+      "sha256": "11c3399935753d1678a02ec7f1065b74491a78894d096ec7de16426b961c06cb",
+      "bytes": 4880
+    },
+    {
+      "path": "records/hil-1-response.txt",
+      "sha256": "490f8fcde5cdb4b6506c4dba75c0092e7991ed37939e08de153c0080b46e70ac",
+      "bytes": 4271
+    },
+    {
+      "path": "records/hil-2-response.txt",
+      "sha256": "a6e8db678df4343a82c610d7044f6b893a42fe77ce7400d4c2f35c371e126c99",
+      "bytes": 5513
+    },
+    {
+      "path": "records/hil-3-response.txt",
+      "sha256": "e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a",
+      "bytes": 3505
+    },
+    {
+      "path": "records/missing-executor-M2.txt",
+      "sha256": "0def519050a92de6978a32e2df73c79eb841597c9f84d753457331556624de38",
+      "bytes": 7481
+    },
+    {
+      "path": "records/missing-source-M1.txt",
+      "sha256": "8c251be0b72d46b3c1547e6fd7c04717feaac2ce8e366cbcd6a0d767cdbaba1a",
+      "bytes": 6776
+    },
+    {
+      "path": "records/prd.txt",
+      "sha256": "ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4",
+      "bytes": 12128
+    },
+    {
+      "path": "records/recovery-S2.txt",
+      "sha256": "1d2e060e4d044ca2ad1c08ed57b203b9c17b0a65171ecb9673d2a221308bdb38",
+      "bytes": 11320
+    },
+    {
+      "path": "records/resume-S1.txt",
+      "sha256": "59227d12ddde33fc8ddf5264ce36aca7c0ddfc062c50d4252ef826cb3759d5b9",
+      "bytes": 6707
+    },
+    {
+      "path": "records/review-R-01-evidence.txt",
+      "sha256": "b9712a3962f816ad236e675a607c054e3883cbfc86d4278b56783c8d61613f23",
+      "bytes": 11300
+    },
+    {
+      "path": "records/review-R-01.txt",
+      "sha256": "7bbf89d49b905a7eb5d69041c3a85af1cb922ae86d1cda6b01aab5ada6bcbe6d",
+      "bytes": 10259
+    },
+    {
+      "path": "records/review-R-02-evidence.txt",
+      "sha256": "07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71",
+      "bytes": 15354
+    },
+    {
+      "path": "records/review-R-02.txt",
+      "sha256": "c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4",
+      "bytes": 11272
+    },
+    {
+      "path": "records/source-change-I1.txt",
+      "sha256": "5219abb2ac49b0f97c43cb1391d9fe7dda691a95f003b9eae106b399c346ddd3",
+      "bytes": 12618
+    },
+    {
+      "path": "records/summary-N1.txt",
+      "sha256": "cf2016113e3ba8a5d0964a7ec2f838068ef87cd6c8a710548b7fd1bc8b7e0d01",
+      "bytes": 157
+    },
+    {
+      "path": "records/task-T-03-handoff.txt",
+      "sha256": "23fe7937291eab067cba6e5d226605e189a0f73afe4885ab017065e12a4324af",
+      "bytes": 10514
+    },
+    {
+      "path": "records/techspec.txt",
+      "sha256": "a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25",
+      "bytes": 12638
+    },
+    {
+      "path": "records/triage.txt",
+      "sha256": "dd7e9f9ee73e610be5dd6657e4363b81375443f8b8c1a39c76a01685c4387682",
+      "bytes": 6885
+    },
+    {
+      "path": "requests.json",
+      "sha256": "2d08f20044792749ee054a47bdc6abc58b6347aee3455a1f9a5931cb8007d8b6",
+      "bytes": 42140
+    }
+  ],
+  "manifestSelfHash": "not included to avoid recursive hashing",
+  "preservationExceptions": {
+    "blankLinesAtEnd": [
+      "records/acceptance.txt",
+      "records/review-R-01.txt",
+      "records/review-R-01-evidence.txt",
+      "records/review-R-02.txt",
+      "records/review-R-02-evidence.txt"
+    ],
+    "noFinalNewline": [
+      "records/checkpoint-corrupt-S1.txt",
+      "records/checkpoint-corrupt-S2.txt"
+    ],
+    "reason": "Bytes originais de evidência preservados; nenhuma normalização silenciosa de relatório ou corrupção."
+  }
+}

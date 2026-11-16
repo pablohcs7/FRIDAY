@@ -21,3 +21,5 @@ Conteúdo da FRIDAY-004 com licença reconciliada na FRIDAY-005, revisão 2, 07/
 ## Licenças e estado
 
 [MIT — Douglas Cunha, 2025](../notices/agents-instructions-MIT.txt) e [MIT — Matheus Gomes, 2026](../notices/vibe-coding-toolkit-MIT.txt) aplicam-se às parcelas upstream identificadas. [MIT — FRIDAY, Pablo Henrique Castelo, 2026](../notices/FRIDAY-MIT.txt) aplica-se ao conteúdo próprio, conforme escolha explícita do mantenedor na FRIDAY-005. Os avisos upstream permanecem aplicáveis às parcelas identificadas. Conteúdo não comprova instalação, descoberta ou execução no host.
+
+A referência `state-and-recovery.md` inclui detalhamento próprio FRIDAY-008/PILOT-F-01 (08/11/2026): cópia independente conferida antes da substituição, temporário validado e releitura de resultado/cópia. Mesmas origens congeladas e avisos MIT; sem runtime/helper.

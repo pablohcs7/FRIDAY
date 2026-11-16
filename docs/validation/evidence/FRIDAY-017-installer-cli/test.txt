@@ -1,0 +1,24 @@
+$ node --test test/*.test.mjs
+✔ catalog and portable paths are validated (6.795458ms)
+✔ JSON errors and previews do not write to target (260.171083ms)
+✔ install, idempotence, list, update and exact remove preserve other agent (354.610625ms)
+✔ manual, modified and extra files are conflicts with bytes preserved (279.047125ms)
+✔ user scope uses injected temporary home and never the real home (11.684333ms)
+✔ symlink parent is rejected before write (66.174917ms)
+✔ fault after backup rolls back old bytes and state (17.668709ms)
+✔ fault after state rolls back; crash leaves journal for explicit recovery (142.605166ms)
+✔ package has no generated source maps or missing notices (0.210333ms)
+✔ remove enforces exact IDs and installed dependencies (203.369458ms)
+✔ compiled package runs without dev dependencies and updates changed local payload (676.128166ms)
+✔ doctor reports selected profile without running a client or writing state (119.194417ms)
+✔ invalid state and existing lock block writes while preserving bytes (117.354958ms)
+✔ committed cleanup interruption keeps installation and recovers safely (65.222709ms)
+✔ orphaned pre-journal lock requires explicit recovery (185.699041ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2570.857875

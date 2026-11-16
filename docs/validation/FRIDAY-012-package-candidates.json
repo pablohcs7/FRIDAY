@@ -1,0 +1,427 @@
+{
+  "date": "2026-11-08",
+  "purpose": "Read-only proposed direct package metadata for HIL 2; no packages resolved/installed",
+  "runtimeObserved": {
+    "node": "24.14.0",
+    "pnpm": "12.4.1",
+    "npm": "11.9.0"
+  },
+  "packages": [
+    {
+      "name": "next",
+      "candidateVersion": "16.4.5",
+      "lookup": "https://registry.npmjs.org/next/latest",
+      "license": "MIT",
+      "engines": {
+        "node": ">=20.9.0"
+      },
+      "peerDependencies": {
+        "sass": "^1.3.0",
+        "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "@playwright/test": "^1.51.1",
+        "@opentelemetry/api": "^1.1.0",
+        "babel-plugin-react-compiler": "*"
+      },
+      "peerDependenciesMeta": {
+        "sass": {
+          "optional": true
+        },
+        "@playwright/test": {
+          "optional": true
+        },
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "babel-plugin-react-compiler": {
+          "optional": true
+        }
+      },
+      "lifecycleScripts": {},
+      "metadataSha256": "8483396571c53bbb6d03ff47cb4f741ebc6fc75b38c2aa95768f90665e4c0391",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "react",
+      "candidateVersion": "19.3.1",
+      "lookup": "https://registry.npmjs.org/react/latest",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "ecf8c02b9096a7813842d87fae50a707a8809c5c3d0ec6b359ac51d40188ff6f",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "react-dom",
+      "candidateVersion": "19.3.1",
+      "lookup": "https://registry.npmjs.org/react-dom/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {
+        "react": "^19.3.1"
+      },
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "2d72d7d33a8b0fea5614e1b415d06470877efa8eebbdf638cee04e5b83c2c7a5",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@mantine/core",
+      "candidateVersion": "9.7.5",
+      "lookup": "https://registry.npmjs.org/@mantine%2Fcore/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
+        "@mantine/hooks": "9.7.5"
+      },
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "e66623b7a58cdf752f5ff3891eb4b53945971fe91f2a2deb8fef9ded8bc13508",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@mantine/hooks",
+      "candidateVersion": "9.7.5",
+      "lookup": "https://registry.npmjs.org/@mantine%2Fhooks/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {
+        "react": "^19.2.0"
+      },
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "4456cc2a1b3ab7dff927c129bd1470b96299b74d876159e14bda52ba20f98910",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "styled-components",
+      "candidateVersion": "6.6.0",
+      "lookup": "https://registry.npmjs.org/styled-components/latest",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 16"
+      },
+      "peerDependencies": {
+        "react": ">= 16.8.0",
+        "react-dom": ">= 16.8.0",
+        "react-native": ">= 0.68.0",
+        "css-to-react-native": ">= 3.2.0"
+      },
+      "peerDependenciesMeta": {
+        "react-dom": {
+          "optional": true
+        },
+        "react-native": {
+          "optional": true
+        },
+        "css-to-react-native": {
+          "optional": true
+        }
+      },
+      "lifecycleScripts": {},
+      "metadataSha256": "49cf4d5471f4120d4fe9e715af56b81d01f113d1ba42b68143aa94ab80b416be",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "react-hook-form",
+      "candidateVersion": "7.91.0",
+      "lookup": "https://registry.npmjs.org/react-hook-form/latest",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18.0.0"
+      },
+      "peerDependencies": {
+        "react": "^16.8.0 || ^17 || ^18 || ^19",
+        "@types/react": "*"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      },
+      "lifecycleScripts": {},
+      "metadataSha256": "9d733b3cbc0cbfe4c740a64f24f866a46bbea0759c500d711b10ac7cacc54e5b",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "zod",
+      "candidateVersion": "4.6.7",
+      "lookup": "https://registry.npmjs.org/zod/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "d6eac84f6c13cbef91acd6ee6b4c1ccbaef774a2f5e7147a0166880ca30ccbbb",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@hookform/resolvers",
+      "candidateVersion": "7.0.3",
+      "lookup": "https://registry.npmjs.org/@hookform%2Fresolvers/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {
+        "ajv": "^8.12.0",
+        "joi": "^17.0.0 || ^18.0.0",
+        "yup": "^1.0.0",
+        "zod": "^3.25.0 || ^4.0.0",
+        "vest": ">=6.0.0",
+        "fp-ts": "^2.7.0",
+        "io-ts": "^2.0.0",
+        "effect": "^4.0.0",
+        "arktype": "^2.0.0",
+        "typebox": "^1.0.0",
+        "valibot": ">=0.31.0 || ^1.0.0-beta.4 || ^1.0.0-rc",
+        "typanion": "^3.3.2",
+        "ajv-errors": "^3.0.0",
+        "ajv-formats": "^2.1.1",
+        "superstruct": ">=0.12.0",
+        "@vinejs/vine": "^2.0.0 || ^3.0.0 || ^4.0.0",
+        "ata-validator": "^1.23.0",
+        "computed-types": "^1.0.0",
+        "nope-validator": ">=0.12.0",
+        "class-validator": ">=0.12.0",
+        "react-hook-form": "^7.55.0",
+        "class-transformer": ">=0.4.0",
+        "fluentvalidation-ts": "^3.0.0",
+        "@standard-schema/spec": "^1.0.0"
+      },
+      "peerDependenciesMeta": {
+        "ajv": {
+          "optional": true
+        },
+        "joi": {
+          "optional": true
+        },
+        "yup": {
+          "optional": true
+        },
+        "zod": {
+          "optional": true
+        },
+        "vest": {
+          "optional": true
+        },
+        "fp-ts": {
+          "optional": true
+        },
+        "io-ts": {
+          "optional": true
+        },
+        "effect": {
+          "optional": true
+        },
+        "arktype": {
+          "optional": true
+        },
+        "typebox": {
+          "optional": true
+        },
+        "valibot": {
+          "optional": true
+        },
+        "typanion": {
+          "optional": true
+        },
+        "ajv-errors": {
+          "optional": true
+        },
+        "ajv-formats": {
+          "optional": true
+        },
+        "superstruct": {
+          "optional": true
+        },
+        "@vinejs/vine": {
+          "optional": true
+        },
+        "ata-validator": {
+          "optional": true
+        },
+        "computed-types": {
+          "optional": true
+        },
+        "nope-validator": {
+          "optional": true
+        },
+        "class-validator": {
+          "optional": true
+        },
+        "class-transformer": {
+          "optional": true
+        },
+        "fluentvalidation-ts": {
+          "optional": true
+        },
+        "@standard-schema/spec": {
+          "optional": true
+        }
+      },
+      "lifecycleScripts": {},
+      "metadataSha256": "43ebc00df33742fbe42a8be5308b65981f32f5f88aa1f5f66f2a625bed867e73",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "typescript",
+      "candidateVersion": "5.9.3",
+      "lookup": "https://registry.npmjs.org/typescript/5.9.3",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=14.17"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "80f0d5d237c08c433b4cee823d75c4f54469beee86cc2fad5e1800f86b6243d8",
+      "status": "candidate; not installed or integration-tested",
+      "latestObservedVersion": "7.0.2",
+      "selectionReason": "Proposed conservative compiler 5.9.3; no need for a TypeScript 7 migration in the first integration fixture.",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@types/react",
+      "candidateVersion": "19.3.0",
+      "lookup": "https://registry.npmjs.org/@types%2Freact/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "eec8e8dd1f72955d2fa12e256cd5ab96d476342594cd2034398679a76cfdcac8",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@types/react-dom",
+      "candidateVersion": "19.3.0",
+      "lookup": "https://registry.npmjs.org/@types%2Freact-dom/latest",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {
+        "@types/react": "^19.3.0"
+      },
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "4d8ed45d8ca1673b9e27017726cc0f97f65a177cb1499efd9d09f484d4e81f5c",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "@types/node",
+      "candidateVersion": "24.10.0",
+      "lookup": "https://registry.npmjs.org/@types%2Fnode/24.10.0",
+      "license": "MIT",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "914908f938a97c530959cf4658d87cdde3d35b95402081af773cbba777186f29",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    },
+    {
+      "name": "vitest",
+      "candidateVersion": "5.1.0",
+      "lookup": "https://registry.npmjs.org/vitest/latest",
+      "license": "MIT",
+      "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+      },
+      "peerDependencies": {
+        "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+        "jsdom": "*",
+        "happy-dom": "*",
+        "@vitest/ui": "5.1.0",
+        "@types/node": "^22.0.0 || >=24.0.0",
+        "@edge-runtime/vm": "*",
+        "@opentelemetry/api": "^1.9.0",
+        "@vitest/coverage-v8": "5.1.0",
+        "@vitest/browser-preview": "5.1.0",
+        "@vitest/coverage-istanbul": "5.1.0",
+        "@vitest/browser-playwright": "5.1.0",
+        "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+      },
+      "peerDependenciesMeta": {
+        "vite": {
+          "optional": false
+        },
+        "jsdom": {
+          "optional": true
+        },
+        "happy-dom": {
+          "optional": true
+        },
+        "@vitest/ui": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "@edge-runtime/vm": {
+          "optional": true
+        },
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "@vitest/coverage-v8": {
+          "optional": true
+        },
+        "@vitest/browser-preview": {
+          "optional": true
+        },
+        "@vitest/coverage-istanbul": {
+          "optional": true
+        },
+        "@vitest/browser-playwright": {
+          "optional": true
+        },
+        "@vitest/browser-webdriverio": {
+          "optional": true
+        }
+      },
+      "lifecycleScripts": {},
+      "metadataSha256": "dff890bc4ddb73e039099d602bc9cacf6392caf475315591c5b573955ac82e21",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": false,
+      "selectionReason": "Not selected: Playwright Test will cover schema/API assertions plus browser integration without a second runner."
+    },
+    {
+      "name": "@playwright/test",
+      "candidateVersion": "1.65.0",
+      "lookup": "https://registry.npmjs.org/@playwright%2Ftest/latest",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=20"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "lifecycleScripts": {},
+      "metadataSha256": "18d4a1c6962a3b9745ee6b7bf9ba067331b26fc3aeaf3da3e0e9915114101f9d",
+      "status": "candidate; not installed or integration-tested",
+      "selectedForProposal": true
+    }
+  ],
+  "limitations": [
+    "Direct package metadata does not establish full peer compatibility, transitive license/security review or working integration.",
+    "A lockfile and real checks are required after concrete execution authorization.",
+    "@types/node 24.10.0 aligns to the observed Node 24 line; this choice is proposed, not installed."
+  ],
+  "proposalDependencies": 14,
+  "installationStatus": "none"
+}

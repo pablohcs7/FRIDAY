@@ -1,0 +1,63 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 1
+✓ Ação       Instalar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 1
+✓ Destino    Projeto atual
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1,2
+✓ Clientes   Codex + Claude Code
+
+04  SELEÇÃO
+────────────────────────────────────────
+
+Como escolher?
+  1. Bundles
+  2. Buscar skills individuais
+Número da opção (q para sair): 1
+
+Escolha os bundles
+  1. workflow (12 itens diretos)
+  2. product (4 itens diretos)
+  3. maintenance (2 itens diretos)
+  4. design (1 item direto)
+  5. full (4 itens diretos)
+Números separados por vírgula (q para sair): 4
+✓ Bundles    design
+
+05  REVISÃO
+────────────────────────────────────────
+Instalar · projeto · Codex + Claude Code
+Destino: <TEMP_PROJECT>
+2 itens na prévia
+  + Adicionar   Codex / friday-review-design
+    <TEMP_PROJECT>/.agents/skills/friday-review-design · free destination
+  + Adicionar   Claude Code / friday-review-design
+    <TEMP_PROJECT>/.claude/skills/friday-review-design · free destination
+Aplicar exatamente esta prévia? [s/N] s
+install: applied
+  create <TEMP_PROJECT>/.agents/skills/friday-review-design — free destination
+  create <TEMP_PROJECT>/.claude/skills/friday-review-design — free destination

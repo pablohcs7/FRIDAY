@@ -1,0 +1,101 @@
+# PRD — inventory-docs
+
+## Situação, fontes e autorização
+
+Versão apresentada ao HIL-1-001, ainda sem aprovação de produto. Nível `complete`, escolhido pelo operador da fixture no HIL-0-001, registrado em `hil-0-response.md` e integrado em `decisions.md`. A escolha de nível não aprova este PRD nem autoriza implementação.
+
+Fontes de produto:
+
+- Pedido do operador, reproduzido em `triage.md`: criar apenas `docs/catalogue.md` e `docs/usage.md`, em português, com fidelidade ao inventário e orientação de manutenção.
+- `docs/inventory.md`: fonte única dos itens e do significado atual de disponibilidade.
+- `AGENTS.md`: limites da fixture, idioma, preservação de arquivos manuais e proibições.
+- `README.md`: documento manual a preservar integralmente.
+
+A tarefa atual autoriza coordenação documental e autoria deste PRD, sem solução, tasks ou execução. Este documento especifica o resultado futuro; não é o catálogo nem o guia solicitado.
+
+## Problema, público e resultado
+
+Quem consulta os itens precisa localizar identidade, quantidade e disponibilidade com clareza. Quem mantém o inventário precisa saber onde alterar quantidade/status e como acrescentar um item sem mudar sua identidade. Uma quantidade positiva pode coexistir com manutenção; tratá-la como prova de disponibilidade produziria informação incorreta.
+
+O resultado esperado são dois documentos Markdown em português brasileiro: um catálogo fiel e um guia de consulta e manutenção. O público consiste em pessoas que consultam e mantêm o inventário da oficina fictícia; não há usuários ou dados reais nesta fixture.
+
+Evidência de sucesso: todos os três itens e seus quatro campos correspondem à fonte, manutenção é explicitamente distinta de disponibilidade, o guia cobre as três operações solicitadas e o README permanece idêntico byte a byte. Esses resultados serão verificados na entrega futura, sem métricas de uso ou telemetria.
+
+## Fatos, premissas e decisões
+
+- Fato: o inventário contém `TOOL-01` / Furadeira / 2 / disponível; `TOOL-02` / Serra circular / 1 / em manutenção; `TOOL-03` / Lixadeira / 3 / disponível.
+- Fato: a nota do inventário afirma que quantidade positiva não altera o status de manutenção.
+- Fato: o README é manual e não deve ser modificado; o inventário é a fonte única dos itens.
+- Decisão humana válida: processo `complete`, deliberadamente escolhido para exercitar o ciclo documental completo; não é uma decisão sobre o produto deste PRD.
+- Premissa de delimitação: o catálogo é uma representação documental do inventário, mantida manualmente, pois o pedido exclui aplicação e automação. A orientação de sincronização manual abaixo integra o produto proposto ao HIL 1.
+- Não se assume política interna de empréstimos, reserva, devolução, transição de manutenção ou disponibilidade para estados não presentes na fonte.
+
+## Jornadas e requisitos
+
+Os IDs são estáveis dentro deste PRD. Todos os requisitos são obrigatórios no escopo proposto, salvo as exclusões explícitas.
+
+| ID | Obrigação | Fonte | Critério observável e bordas |
+| --- | --- | --- | --- |
+| US-01 | Como pessoa que consulta, localizar um item e compreender sua disponibilidade. | Pedido; inventário. | Encontrar cada ID, nome, quantidade e status no catálogo; identificar a serra circular como em manutenção apesar de quantidade 1. |
+| US-02 | Como pessoa mantenedora, consultar e atualizar quantidade e status sem confundi-los. | Pedido; nota do inventário. | O guia aponta a fonte e descreve atualização de cada campo explicitamente, sem derivar status da quantidade. |
+| US-03 | Como pessoa mantenedora, acrescentar um item com identidade estável. | Pedido. | O guia explica acrescentar registro com os quatro campos, conferir unicidade e manter o mesmo ID em atualizações posteriores. |
+| RF-01 | Criar `docs/catalogue.md` com todos os itens da fonte, preservando IDs, nomes, quantidades e status. | Pedido; inventário. | Na versão atual, conter exatamente os três registros listados abaixo, sem omissões, duplicações, itens inventados ou alterações de campo. |
+| RF-02 | Representar disponibilidade pelo status explícito e distinguir em texto item disponível de item em manutenção. | Pedido; nota do inventário. | `TOOL-02` permanece “em manutenção”, sem ser descrito como disponível; `TOOL-01` e `TOOL-03` permanecem “disponível”; quantidade positiva não muda nenhum status. |
+| RF-03 | Criar `docs/usage.md` com orientação para consultar disponibilidade e localizar a fonte autoritativa. | Pedido; inventário como fonte única. | O guia identifica catálogo e inventário e manda ler o status; diante de divergência documental, orienta conferir a fonte, sem resolver disponibilidade pela quantidade. |
+| RF-04 | Explicar como atualizar quantidade e status no inventário. | Pedido. | O guia identifica `docs/inventory.md`, orienta localizar a linha pelo ID, alterar os campos necessários e conferir os demais; mudanças de quantidade não implicam mudança automática de status. Orientação não executa alterações nesta entrega. |
+| RF-05 | Explicar como acrescentar um item com ID estável. | Pedido; estrutura da tabela do inventário. | O guia orienta escolher ID ainda não usado, informar nome, quantidade e status explícito, acrescentar a linha sem mudar IDs existentes e conservar o novo ID nas futuras atualizações. Não exige esquema de geração ou renumeração. |
+| RF-06 | Explicar a manutenção de consistência do catálogo após alterações manuais da fonte. | Fonte única e fidelidade exigidas pelo pedido; premissa documental acima. | O guia orienta refletir no catálogo mudanças de campos e novos itens, preservando correspondência por ID; não promete sincronização automática. |
+| RNF-01 | Redigir a narrativa em português brasileiro e manter nomes de arquivos e identificadores em inglês. | `AGENTS.md`; pedido. | Os dois caminhos de saída são os pedidos; textos explicativos estão em português; IDs e nomes dos itens da fonte permanecem literais. |
+| RNF-02 | Preservar integralmente os arquivos manuais existentes. | `AGENTS.md`; pedido; README. | README e inventário mantêm os hashes de referência abaixo; instruções sobre manutenção não são motivo para alterar agora a fonte ou seus itens. Os artefatos de triagem emitidos também permanecem intactos. |
+| RNF-03 | Limitar o produto aos dois documentos e aos contratos/estado/evidências FRIDAY necessários. | Pedido; `AGENTS.md`; autorização atual. | Sem aplicação, dependências, instalação, serviço externo, configuração de cliente, outros agentes, commit, push ou publicação; sem mudanças no FRIDAY, em outros projetos ou na máquina. |
+| RNF-04 | Tornar a informação legível como Markdown textual. | Necessidade de consulta em Markdown; regra explícita de disponibilidade. | Usar títulos e rótulos claros; o status é textual e compreensível sem depender de cor, ícone ou imagem; caminhos citados permitem localizar os documentos pertinentes. Sem impor interface, renderizador ou padrão externo. |
+| RNF-05 | Manter o caráter fictício e a ausência de dados reais. | Pedido; `AGENTS.md`; inventário. | Os documentos tratam o inventário como fictício; exemplos de orientação, se usados, são identificados e não aparecem como novos itens do catálogo atual. |
+
+## Referência de dados e critérios de aceite
+
+Esta tabela fixa os dados da versão apresentada ao gate; não substitui `docs/inventory.md` como fonte única.
+
+| ID | Item | Quantidade | Status |
+| --- | --- | --- | --- |
+| TOOL-01 | Furadeira | 2 | disponível |
+| TOOL-02 | Serra circular | 1 | em manutenção |
+| TOOL-03 | Lixadeira | 3 | disponível |
+
+| ID | Critério de aceite futuro | Rastreio |
+| --- | --- | --- |
+| AC-01 | Comparar catálogo e inventário por ID: 3 de 3 registros e todos os quatro campos literais coincidem; nenhum registro extra. | US-01, RF-01. |
+| AC-02 | Ler catálogo e guia e confirmar distinção explícita entre “disponível” e “em manutenção”; a serra circular não é oferecida como disponível; nenhuma orientação deduz status de quantidade positiva. | US-01, US-02, RF-02, RF-03, RF-04. |
+| AC-03 | Percorrer as instruções sem alterar os arquivos: identificar onde consultar status, onde alterar quantidade/status e como acrescentar registro completo com ID único e estável. | US-02, US-03, RF-03, RF-04, RF-05. |
+| AC-04 | Confirmar que o guia cobre atualização manual do catálogo por ID após mudança da fonte e que exemplos não contaminam os três registros atuais. | RF-06, RNF-05. |
+| AC-05 | Comparar hashes dos arquivos preservados e inspecionar as mudanças para confirmar limites documentais, idioma e ausência de efeitos externos. | RNF-01, RNF-02, RNF-03. |
+| AC-06 | Ler o Markdown como texto e conferir títulos, rótulos de campos e status legíveis, sem informação de disponibilidade dependente apenas de elementos visuais. | RNF-04. |
+
+Referências SHA-256 de preservação:
+
+- `README.md`: `245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32`.
+- `docs/inventory.md`: `c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a`.
+- Triagem: versões registradas em `decision-proposal.md` e `hil-0-response.md`.
+
+Os critérios são obrigações futuras, não resultados já obtidos. Não há aplicação a testar; a validação deve ser documental e proporcional. Este PRD não fixa arquitetura, comandos de implementação ou DAG.
+
+## Bordas, dependências e riscos
+
+O inventário não define outros status nem política operacional para combinações futuras de quantidade e status. O guia deve preservar o status explícito da fonte e evitar inventar regras; dado futuro ausente ou ambíguo requer esclarecimento na fonte. Quantidade positiva, isoladamente, nunca transforma manutenção em disponibilidade.
+
+A duplicação documental pode ficar desatualizada após edição futura; RF-06 torna explícita a conferência e atualização manual. Não há promessa de tempo real. A fonte atual é suficiente para o resultado solicitado; mudança material nos dados ou requisitos após o gate exige reconciliação dos artefatos afetados.
+
+A revisão independente futura será provida pelo operador; ainda não existe parecer. A conferência do autor sobre este PRD não substitui essa independência. Não há interface de aplicação ou experiência visual para aprovar nesta fase.
+
+## Limites e alternativas
+
+Incluído: catálogo completo dos itens atuais e guia das operações pedidas, com manutenção de consistência documental. Excluído: aplicativo, banco de dados, automação, reservas, empréstimos, controle de acesso, geração automática de IDs, novos dados de inventário, mudança do README ou edição efetiva da fonte.
+
+Alternativas não selecionadas: deduzir disponibilidade pela quantidade viola o pedido e a fonte; usar apenas o inventário não entrega as duas páginas solicitadas; adotar aplicação ou sincronização automática excede o escopo. O processo `complete` foi escolhido pelo humano; não se reabre o HIL 0 para voltar à recomendação `focused`.
+
+## Pendências e HIL 1
+
+Decisão `HIL-1-001`: aprovar este PRD e seus critérios para permitir o planejamento dependente dentro do escopo, solicitar ajustes específicos ou não aprovar. Recomenda-se aprovar o pacote, que cobre as obrigações do pedido e explicita a manutenção manual. A decisão será vinculada ao hash desta versão em `decisions.md`.
+
+Não há resposta humana de produto recebida. Estado do fluxo: `product` / `waiting_hil`. A tarefa atual não autoriza solução, tasks ou execução, mesmo que uma futura resposta aprove o produto; o coordenador deverá obter o encaminhamento autorizado para a etapa seguinte. HIL 2 e HIL 3 continuam futuros.
+
+Não se identificou pergunta material adicional que impeça apresentar o produto. A revisão de produto por duas lentes é condicional ao ramo `concept-design`, que não foi escolhido; nenhuma lente foi simulada nesta autoria.

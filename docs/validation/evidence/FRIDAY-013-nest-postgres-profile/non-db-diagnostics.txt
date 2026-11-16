@@ -1,0 +1,8 @@
+docker desktop status:
+Name                Value
+Status              paused
+SessionID           322d0e2e-3858-44a8-b041-f5a333b26e4f
+database port 35413 listener: none
+{"type":"postgres","synchronize":false,"migrationsRun":false,"initialized":false}
+TypeORM CLI help: passed (no DB command invoked)
+Compose config: passed

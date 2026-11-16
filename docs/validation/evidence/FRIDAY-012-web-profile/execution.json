@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-08",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "macOS": "26.5.2",
+    "node": "24.14.0",
+    "pnpm": "12.4.1"
+  },
+  "directPackages": [
+    {
+      "name": "@hookform/resolvers",
+      "version": "7.0.3",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "@mantine/core",
+      "version": "9.7.5",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "@mantine/hooks",
+      "version": "9.7.5",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "next",
+      "version": "16.4.5",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "react-hook-form",
+      "version": "7.91.0",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "styled-components",
+      "version": "6.6.0",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "kind": "dependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.65.0",
+      "kind": "devDependencies",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.10.0",
+      "kind": "devDependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.0",
+      "kind": "devDependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "kind": "devDependencies",
+      "license": "MIT"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "kind": "devDependencies",
+      "license": "Apache-2.0"
+    }
+  ],
+  "compilerAdjustment": {
+    "proposed": "5.9.3",
+    "executed": "6.0.3",
+    "reason": "Next URLPatternInput/URLPatternOptions declarations require newer DOM types; ES lib changed to esnext; Node types retained at 24.10.0 after unsuccessful 24.19.2 probe."
+  },
+  "typecheckScript": "next typegen && tsc --noEmit",
+  "strict": true,
+  "skipLibCheck": false,
+  "allowJs": false,
+  "browser": "Chrome Headless Shell 158.0.8127.18 / Playwright 1.65.0",
+  "browserInstall": "task-local Chromium headless + FFmpeg, no system/global install",
+  "cleanCopy": "No .next/next-env/node_modules; frozen install, typegen+tsc, production build and all 16 tests passed. Uses already downloaded task store; no claim of offline/fresh-network installation.",
+  "testWorkers": 1,
+  "testRetries": 0,
+  "coldFixtureSourceHashComparison": "see preservation checks; same source/lock files copied, generated outputs ignored",
+  "nextNoticeSha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+  "nextNoticeSource": "next@16.4.5/license.md",
+  "nextNoticeExact": true,
+  "limitations": [
+    "macOS arm64 only; Chromium headless only; Orca embedded browser additionally inspected",
+    "No Claude, other profiles, installer, release or durable persistence tested",
+    "Transitive package licensing/security not comprehensively audited; no bundled release"
+  ]
+}

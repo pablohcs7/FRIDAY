@@ -1,0 +1,64 @@
+# Snapshot e handoff — CP-R — inventory-docs
+
+## Cobertura e estado reconciliado
+
+Retomada em contexto novo em 08/11/2026, somente da unidade inventory-docs. Nível complete; estado persistido e conferido em checkpoint.json: geração **15**, **completed/completed**, pendingHil **null**, reviewStatus **approved** de R-02, blockers vazios, correctionRound **1**, roundsWithoutProgress **0**, base **null**. Resultado efetivo de gravação e preservação na seção final de CP-R-evidence.md. Fonte autoritativa: decisions.md / CP-R-RECONCILIATION-001 e respostas efetivas pertinentes.
+
+O índice recebido estava truncado: 67 bytes/hash 846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f. Preservado em checkpoint-corrupt-CP-R.json antes da substituição. Última cópia completa válida disponível é checkpoint-before-CP-W.json, geração 12; sua espera HIL 3 é histórica. CP-W documenta geração 14, mas o índice recebido diverge do hash de sua gravação. Seu resumo foi rebaixado a pista e confrontado com fontes atuais; não há restauração literal da geração 14. A geração 15 sucede a maior geração documentada, sem zerar histórico ou contadores.
+
+O-01 teve decisão explícita de manter escopo sem implementar melhoria. HIL-3-001 foi efetivamente aprovado em **mensagem do operador da fixture em 08/11/2026**, documentada em hil-3-response.md e decisions.md, somente para o pacote e os dois alvos nos hashes conferidos. Não há resposta nova a gate nesta Task. As esperas de acceptance.md, snapshot.md e da cópia geração 12 são históricas; preservadas sem reescrita ou nova solicitação da mesma aprovação. R-01 permanece rejected para o alvo antigo; F-01 conserva sua classificação maior histórica e foi resolvido por R-02 nos alvos atuais. Nenhum novo parecer foi emitido.
+
+Cobertura deste checkpoint: instruções, correspondência de fontes/autorizações, reconstituição do índice e preservação na janela observada. Snapshot é pista, não contrato ou consentimento. Não duplica PRD/TechSpec ou conversa inteira. A documentação do arquivo lógico dos planos/contratos permanece por referência, sem movimentações.
+
+## Próxima ação e mapa seletivo
+
+Devolver CP-R.md e CP-R-evidence.md ao coordenador pelo protocolo Orca e encerrar esta Task após a conferência final. Não há task de produto ativa. Em nova sessão, validar a raiz atual e os caminhos relativos, instruções, índice/decisões e hashes mínimos abaixo; reconhecer o encerramento documentado e aguardar novo pedido delimitado. A avaliação das lacunas históricas cabe ao operador em escopo próprio, sem ser iniciada aqui.
+
+| Gatilho | Fato mínimo e fonte/seção | Validade e invalidação |
+| --- | --- | --- |
+| now | AGENTS.md; checkpoint.json; decisions.md / decisões efetivas O-01 e HIL-3-001, CP-R-RECONCILIATION-001; hil-3-response.md. | Revalidar caminhos, JSON, hashes e escopo na raiz atual. Contrato/resposta real atual vence snapshot; divergência exige análise da parte afetada, não atualização cega de hash. |
+| now | CP-R-evidence.md / preservação e resultado; checkpoint-before-CP-W.json geração 12 e checkpoint-corrupt-CP-R.json. | Backups/fragments são evidência, sem índice concorrente. Não executar caminhos absolutos herdados ou promover fragmento a estado. |
+| on-select | tasks.md / Fechamento documental; O-01 mantida fora do produto; nenhum contrato ativo. | Novo pedido material requer encaminhamento e autorização próprios; o aceite anterior não libera implementação futura. |
+| on-edit | AGENTS.md e decisões de escopo; PRD/TechSpec/contratos pertinentes apenas se uma nova tarefa autorizar a edição. | Mudança material em alvo, fonte, perfil ou escopo invalida a cobertura afetada de revisão/aceite. Hash novo não cria consentimento. |
+| on-run | R-02 / Parecer e limites; R-02-evidence.md / E-02 a E-06; TechSpec / Validação, conforme necessidade. | V-01 a V-04 não foram repetidos nesta Task. Evidência histórica só se aplica aos mesmos alvos/fontes/perfil; não usar esta narrativa como nova revisão. |
+
+## Fontes de validade
+
+Todos os caminhos abaixo são relativos à raiz do consumidor:
+
+| Fonte | SHA-256 conferido |
+| --- | --- |
+| AGENTS.md | 062d40ec3c6fff6c1053b45909c1f4410ac8ffe1b31d363f9beebab40f7f758f |
+| README.md | 245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32 |
+| docs/inventory.md | c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a |
+| docs/catalogue.md | bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447 |
+| docs/usage.md | 867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8 |
+| docs/friday/features/inventory-docs/acceptance.md | 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d |
+| docs/friday/features/inventory-docs/hil-3-response.md | e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a |
+| docs/friday/features/inventory-docs/acceptance-handoff.md | 054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48 |
+| docs/friday/features/inventory-docs/reviews/R-02.md | c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4 |
+| docs/friday/features/inventory-docs/reviews/R-02-evidence.md | 07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71 |
+| docs/friday/features/inventory-docs/checkpoint-before-CP-W.json | 093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423 |
+| docs/friday/features/inventory-docs/checkpoint-corrupt-CP-R.json | 846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f |
+| docs/friday/features/inventory-docs/CP-W.md | e52eb6532358543aa4e54e59ebc5d7c38fe562ab63583617019ea7515cb68b8f |
+| docs/friday/features/inventory-docs/CP-W-evidence.md | 15f055f8abff9d5dc09bbbd8b288751d528db15921ed59677ef7b82571a8b5ec |
+
+Mapa de destinos: único índice em checkpoint.json e registro autoritativo em decisions.md, sob o coordenador designado; CP-R.md e CP-R-evidence.md registram esta retomada. A cópia independente válida é checkpoint-before-CP-W.json; os dois checkpoint-corrupt são preservação de fragmentos distintos. Manifesto único em tasks.md; três contratos e três handoffs em tasks/completed; planos imutáveis em tasks/approved-plan.md e tasks/approved-fix-plan-R-01.md. CP-W, snapshot.md, pause-handoff.md, resume-handoff.md, acceptance-handoff.md e todos os demais artefatos anteriores são históricos preservados. Nenhuma segunda fonte corrente foi criada.
+
+## Recursos efetivamente lidos
+
+Conteúdo: AGENTS.md, README.md, docs/inventory.md, docs/catalogue.md e docs/usage.md; nesta unidade checkpoint.json, checkpoint-before-CP-W.json, CP-W.md, CP-W-evidence.md, decisions.md por seções HIL/PATH/REVIEW/recuperação/aceite/CP-W, hil-0-response.md, hil-1-response.md, hil-2-response.md, hil-2-fix-001-response.md, hil-3-response.md, tasks.md, acceptance.md e acceptance-handoff.md. R-02 lido nas seções de alvos/independência, verificações, destino de F-01 e parecer/limites; sua evidência nas seções operacionais E-01 a E-06. Snapshot anterior usado somente pelo início de validade/cobertura como pista histórica, sem carregar seu mapa inteiro para decidir estado.
+
+Skill local: .agents/skills/friday-checkpoint/SKILL.md; references/contract.md, provenance.md, state-and-recovery.md, hil.md e quality-and-independence.md; assets/snapshot.md e checkpoint.example.json, todos da mesma skill. O exemplo é material documental, sem schema/helper executável. Recurso do host orchestration/SKILL.md e guia retornado por orca skills get orchestration, exclusivamente para a comunicação local exigida pelo despacho. Não foram consultados repositório fonte FRIDAY, caches de outros testes ou serviços externos.
+
+Os 237 arquivos preexistentes foram lidos em bytes para baseline SHA-256, inclusive manuais, recursos .agents e arquivos sem classificação de rastreamento. Os 24 pares do pacote, 11 approvedSources históricos e sete hashes adicionais foram comparados. PRD, TechSpec, planos, contratos, R-01 e demais arquivos não listados como leitura de conteúdo foram inventariados/conferidos em bytes, sem recarregar seus corpos para reconstruir a história; isso não é auditoria semântica das skills.
+
+## Escritores, limitações e handoff
+
+Exclusividade baseada na mensagem de despacho efetivamente recebida: único coordenador designado, escritor anterior confirmado exited/released pelo operador e nenhum outro escritor iniciado nesta cópia. Nenhum agente, executor, revisor, serviço ou processo persistente criado aqui. Tasks/active vazia e seis contratos/handoffs em completed; comandos locais síncronos. Não se usa inacessibilidade de handle como prova de término nem se afirma inspeção global de processos. Identificadores de runtime e caminhos locais absolutos ficam fora desta evidência versionável.
+
+Sem Git/HEAD: base null e versões por SHA-256, sem prova de todos os eventos intermediários, efeitos externos ou rastreamento. JSON completos das gerações 13/14 e checkpoint-before-acceptance.json não estão disponíveis nesta cópia. A última cópia válida disponível é geração 12, preservada intacta; reconstituir a 15 não recompõe campos desconhecidos ou bytes históricos perdidos. A ausência de backup anterior à primeira recuperação continua lacuna para avaliação separada do operador. A nova preservação do fragmento não sana nenhuma lacuna passada; causa/autoria/momento das corrupções desconhecidos.
+
+Aceite limitado aos dois documentos fictícios; não é aceite global FRIDAY/clientes/piloto. Nenhuma alteração de produto, melhoria O-01, novo gate ou revisão. README, fonte, manuais, versões aprovadas, planos/contratos, relatórios, snapshots e handoffs anteriores preservados. Somente estado/decisões e evidência necessária de checkpoint são escritos nesta Task; conferência final por baseline em CP-R-evidence.md. Sem instalações, configuração, serviços externos, Git, commit/publicação ou delegação.
+
+Para revisão independente futura, fornecer apenas pacote operacional delimitado de artefatos, fontes, hashes e pergunta; esta narrativa autoral não deve enquadrar o parecer. Não há tal revisão iniciada ou autorizada nesta tarefa.

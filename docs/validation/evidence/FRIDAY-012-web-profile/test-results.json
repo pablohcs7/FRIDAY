@@ -1,0 +1,352 @@
+{
+  "first": {
+    "stats": {
+      "startTime": "2026-11-08T20:02:25.731Z",
+      "duration": 6306.967,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "file": "api.spec.ts",
+        "line": 3,
+        "title": "W-04: HTTP boundary validates independently and preserves zero/maintenance",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "api.spec.ts",
+        "line": 12,
+        "title": "W-04: malformed JSON and invalid direct payloads receive 400 without stack",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "failed"
+        ],
+        "errors": [
+          "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 2\n\n  Object {\n-   \"error\": \"JSON inválido.\",\n+   \"error\": \"Dados inválidos.\",\n+   \"fields\": Object {},\n  }"
+        ]
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 4,
+        "title": "W-04/W-05: empty form quantity becomes null; zero and status retain meaning",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity -1",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity 1.5",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity 1000",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity NaN",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity Infinity",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 19,
+        "title": "W-04: rejects invalid names, status, extra fields and unconverted wire quantity",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 3,
+        "title": "W-01: styled HTML is usable before JavaScript",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 19,
+        "title": "W-02/W-07: hydration, route navigation and current desktop render",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 35,
+        "title": "W-03/W-05: themed portal, focus trap, blur errors and defaults/reset",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 63,
+        "title": "W-04/W-05: form payload converts blank to null and renders explicit status",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 78,
+        "title": "W-04: numeric control rejects negative/fractional, then accepts zero",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 97,
+        "title": "W-06: pending submit prevents duplicates and modal dismissal",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 114,
+        "title": "W-06/W-07: mobile network failure retains values, retry uses real endpoint",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "failed"
+        ],
+        "errors": [
+          "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('alert')\nExpected substring: \"Seus dados foram mantidos\"\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <div role=\"alert\" id=\"mantine-fz44cj2o6\" class=\"m_66836ed3 mantine-Alert-root\" aria-describedby=\"mantine-fz44cj2o6-body\">…</div> aka getByRole('alert', { description: 'Não foi possível validar o item. Seus dados foram mantidos. Tente novamente.', exact: true })\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\n  - waiting for getByRole('alert')\n    - locator resolved to <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div>\n    - unexpected value \"\"\n"
+        ]
+      }
+    ],
+    "normalization": "Only paths/PIDs/ANSI removed; test statuses and messages retained. Raw results and traces remain private."
+  },
+  "finalCleanCopy": {
+    "stats": {
+      "startTime": "2026-11-08T20:12:56.752Z",
+      "duration": 5050.925,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "file": "api.spec.ts",
+        "line": 3,
+        "title": "W-04: HTTP boundary validates independently and preserves zero/maintenance",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "api.spec.ts",
+        "line": 12,
+        "title": "W-04: malformed JSON and invalid direct payloads receive 400 without stack",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 4,
+        "title": "W-04/W-05: empty form quantity becomes null; zero and status retain meaning",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity -1",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity 1.5",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity 1000",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity NaN",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 14,
+        "title": "W-04: rejects out-of-contract quantity Infinity",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "schema.spec.ts",
+        "line": 19,
+        "title": "W-04: rejects invalid names, status, extra fields and unconverted wire quantity",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 3,
+        "title": "W-01: styled HTML is usable before JavaScript",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 19,
+        "title": "W-02/W-07: hydration, route navigation and current desktop render",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 35,
+        "title": "W-03/W-05: themed portal, focus trap, blur errors and defaults/reset",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 64,
+        "title": "W-04/W-05: form payload converts blank to null and renders explicit status",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 79,
+        "title": "W-04: numeric control rejects negative/fractional, then accepts zero",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 98,
+        "title": "W-06: pending submit prevents duplicates and modal dismissal",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      },
+      {
+        "file": "web.spec.ts",
+        "line": 115,
+        "title": "W-06/W-07: mobile network failure retains values, retry uses real endpoint",
+        "expectedStatus": "passed",
+        "actualStatuses": [
+          "passed"
+        ],
+        "errors": []
+      }
+    ],
+    "normalization": "Only paths/PIDs/ANSI removed; test statuses and messages retained. Raw results and traces remain private."
+  }
+}

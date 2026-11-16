@@ -1,0 +1,31 @@
+catalogVersion: 1
+kitVersion: 0.1.0
+sourceRevision: FRIDAY-004+FRIDAY-016
+bundles:
+  workflow: [friday-flow, friday-triage, friday-specify-product, friday-design-solution, friday-plan-tasks, friday-run-tasks, friday-execute-task, friday-review, friday-plan-fixes, friday-apply-fixes, friday-checkpoint, friday-accept]
+  product: [friday-discover, friday-plan-product, friday-bootstrap, friday-adopt]
+  maintenance: [friday-plan-refactor, friday-plan-remediation]
+  design: [friday-review-design]
+  full: [workflow, product, maintenance, design]
+skills:
+  friday-flow:
+    requires: []
+    requiresWhen: [friday-triage, friday-discover, friday-plan-product, friday-bootstrap, friday-adopt, friday-specify-product, friday-design-solution, friday-review-design, friday-plan-tasks, friday-run-tasks, friday-review, friday-plan-fixes, friday-apply-fixes, friday-plan-refactor, friday-plan-remediation, friday-checkpoint, friday-accept]
+  friday-triage: {requires: [], requiresWhen: []}
+  friday-discover: {requires: [], requiresWhen: [friday-plan-product, friday-specify-product]}
+  friday-plan-product: {requires: [], requiresWhen: [friday-specify-product]}
+  friday-bootstrap: {requires: [], requiresWhen: [friday-specify-product, friday-design-solution, friday-plan-tasks, friday-review]}
+  friday-adopt: {requires: [], requiresWhen: [friday-specify-product, friday-design-solution, friday-plan-tasks]}
+  friday-specify-product: {requires: [], requiresWhen: [friday-review-design, friday-design-solution]}
+  friday-design-solution: {requires: [], requiresWhen: [friday-plan-tasks, friday-review-design]}
+  friday-review-design: {requires: [], requiresWhen: []}
+  friday-plan-tasks: {requires: [], requiresWhen: [friday-run-tasks]}
+  friday-run-tasks: {requires: [friday-execute-task], requiresWhen: [friday-review, friday-checkpoint]}
+  friday-execute-task: {requires: [], requiresWhen: []}
+  friday-review: {requires: [], requiresWhen: []}
+  friday-plan-fixes: {requires: [], requiresWhen: [friday-apply-fixes]}
+  friday-apply-fixes: {requires: [friday-run-tasks, friday-execute-task], requiresWhen: [friday-review]}
+  friday-plan-refactor: {requires: [], requiresWhen: [friday-plan-tasks]}
+  friday-plan-remediation: {requires: [], requiresWhen: [friday-specify-product, friday-plan-refactor, friday-plan-fixes]}
+  friday-checkpoint: {requires: [], requiresWhen: []}
+  friday-accept: {requires: [], requiresWhen: []}

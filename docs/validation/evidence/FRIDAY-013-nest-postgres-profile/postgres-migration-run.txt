@@ -1,0 +1,26 @@
+$ node ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = $1 AND "table_name" = $2 -- PARAMETERS: ["public","migrations"]
+query: CREATE TABLE "migrations" ("id" SERIAL NOT NULL, "timestamp" bigint NOT NULL, "name" character varying NOT NULL, CONSTRAINT "PK_8c82d7f526340ab734260ea46be" PRIMARY KEY ("id"))
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+0 migrations are already loaded in the database.
+1 migrations were found in the source code.
+1 migrations are new migrations must be executed.
+query: START TRANSACTION
+query: 
+      CREATE TABLE "items" (
+        "id" SERIAL NOT NULL,
+        "name" character varying(80) NOT NULL,
+        "quantity" integer,
+        "status" character varying(16) NOT NULL,
+        CONSTRAINT "PK_items_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CHK_items_quantity" CHECK ("quantity" IS NULL OR ("quantity" >= 0 AND "quantity" <= 999)),
+        CONSTRAINT "CHK_items_status" CHECK ("status" IN ('available', 'maintenance'))
+      )
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1762800000000,"CreateItems1762800000000"]
+Migration CreateItems1762800000000 has been executed successfully.
+query: COMMIT
+
+exit_code=0

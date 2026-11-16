@@ -1,0 +1,9 @@
+$ tsc --noEmit
+node_modules/.pnpm/@mantine+hooks@9.7.5_react@19.3.1/node_modules/@mantine/hooks/lib/use-set/use-set.d.ts(1,56): error TS2552: Cannot find name 'ReadonlySetLike'. Did you mean 'ReadonlySet'?
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/client/components/segment-cache/cache.d.ts(161,21): error TS2304: Cannot find name 'PromiseWithResolvers'.
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/dynamic-rendering-utils.d.ts(120,35): error TS2304: Cannot find name 'PromiseWithResolvers'.
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(2,17): error TS2552: Cannot find name 'URLPatternInput'. Did you mean 'URLPatternInit'?
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(2,67): error TS2304: Cannot find name 'URLPatternOptions'.
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(3,18): error TS2552: Cannot find name 'URLPatternInput'. Did you mean 'URLPatternInit'?
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.10.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(3,45): error TS2304: Cannot find name 'URLPatternOptions'.
+[ELIFECYCLE] Command failed with exit code 2.

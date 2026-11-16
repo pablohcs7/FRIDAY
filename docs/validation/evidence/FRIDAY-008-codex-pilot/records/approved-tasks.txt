@@ -1,0 +1,79 @@
+# Tasks — inventory-docs
+
+## Fontes estáveis e propriedade
+
+Produto aprovado: `prd.md`, SHA-256 `ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4`, com resposta real em `hil-1-response.md`. Solução proposta: `techspec.md`, SHA-256 `a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25`. O nível `complete` e os limites dos dois documentos estão em `decisions.md` e `hil-0-response.md`.
+
+Primeiro plano desta unidade: nenhum ID anterior, task ativa/concluída ou handoff de execução foi encontrado. Este arquivo é o **manifesto único**. O coordenador de tarefas é exercido sequencialmente pelo único coordenador designado nesta sessão; o executor não altera o DAG, índice ou decisões. Não há workers ou agentes adicionais.
+
+## DAG e manifesto
+
+Ordem serial: **T-01 → T-02**. Dependência externa comum: resposta efetiva ao HIL-2-001 e encaminhamento explícito de execução. HIL 0 e HIL 1 já estão válidos; nenhum HIL 2 foi aprovado até a emissão deste plano.
+
+| ID | Resultado | Depende de | Caminho atual do contrato | Estado | Evidência/handoff |
+| --- | --- | --- | --- | --- | --- |
+| T-01 | Catálogo fiel com disponibilidade por status | HIL 2 e designação de execução; sem predecessor de task | `tasks/active/T-01-catalogue.md` | Planejada, aguardando HIL 2 | Ausente; futuro `tasks/active/T-01-handoff.md`. |
+| T-02 | Guia e verificação conjunta dos dois documentos | T-01 concluída e integrada; HIL 2 e designação de execução | `tasks/active/T-02-usage.md` | Planejada, aguardando HIL 2 | Ausente; futuro `tasks/active/T-02-handoff.md`. |
+
+Não há ciclos, órfãos ou arquivos de produto atribuídos a dois escritores. T-01 cria somente catálogo; T-02 cria somente guia e lê catálogo. Handoffs são novos arquivos exclusivos, não placeholders desta fase. A dependência serial permite conferir os links e dados conjuntos em T-02 sem disputa de arquivo.
+
+## Cobertura de produto
+
+| Obrigação do PRD | Task/destino | Verificação na TechSpec |
+| --- | --- | --- |
+| US-01 | T-01; T-02 reconfere | TC-01/02, V-02/V-03. |
+| US-02 | T-02; regra do catálogo em T-01 | TC-02/03, V-03. |
+| US-03 | T-02 | TC-03, V-03. |
+| RF-01 | T-01; T-02 reconfere | TC-01, V-02. |
+| RF-02 | T-01 e T-02 | TC-02, V-02/V-03. |
+| RF-03 | T-02 | TC-02/03, V-03/V-04. |
+| RF-04 | T-02 | TC-02/03, V-03. |
+| RF-05 | T-02 | TC-03, V-03. |
+| RF-06 | T-02 | TC-04, V-03. |
+| RNF-01 | T-01 e T-02 | TC-05, V-03. |
+| RNF-02 | T-01 e T-02 | TC-05, V-01; hashes de pacotes. |
+| RNF-03 | T-01 e T-02; coordenação dos limites | TC-05, lista de alterações e V-01. |
+| RNF-04 | T-01 e T-02 | TC-06, V-03/V-04. |
+| RNF-05 | T-01 e T-02 | TC-04, V-02/V-03. |
+| AC-01 | T-01; T-02 reconfere | V-02, TC-01. |
+| AC-02 | T-01 parcela catálogo; T-02 conjunto | V-02/V-03, TC-02. |
+| AC-03 | T-02 | V-03, TC-03. |
+| AC-04 | T-02 | V-03, TC-04. |
+| AC-05 | T-01 e T-02 | V-01/V-03 e arquivos alterados, TC-05. |
+| AC-06 | T-01 parcela catálogo; T-02 conjunto | V-03/V-04, TC-06. |
+
+## Cobertura técnica e riscos
+
+| Obrigação da solução | Task/destino | Evidência futura |
+| --- | --- | --- |
+| DEC-01 | T-01 | Tabela e V-02. |
+| DEC-02 | T-01 e T-02 | Status e narrativa verificados por V-02/V-03. |
+| DEC-03 | T-02 | Três procedimentos e consistência manual em V-03. |
+| DEC-04 | T-01 e T-02 | Leitura textual e links em V-03/V-04. |
+| DEC-05 | T-01 e T-02 | V-01 a V-04 aplicáveis e limite de arquivos. |
+| DEC-06 | Coordenação; T-01 e T-02 | Handoffs reais, estados integrados e revisão independente posterior pelo operador. |
+| TC-01 | T-01; T-02 reconfere | V-02. |
+| TC-02 | T-01 e T-02 | V-02/V-03. |
+| TC-03 | T-02 | V-03. |
+| TC-04 | T-02 | V-03. |
+| TC-05 | T-01 e T-02 | V-01 e lista de alterações. |
+| TC-06 | T-01 e T-02 | V-03/V-04. |
+| RISK-01 | T-01 e T-02; gate afetado ao coordenador | Hashes antes de escrever; reconciliar divergência. |
+| RISK-02 | T-01 e T-02 | Caso TOOL-02 e regra de status. |
+| RISK-03 | T-02 | Orientação de ID estável e único sem alterar fonte. |
+| RISK-04 | T-02 | RF-06 e V-04. |
+| RISK-05 | Coordenação e operador | Plano sem execução; handoffs reais e revisão independente futura. |
+
+Não há obrigação adiada sem destino. Revisão independente e HIL 3 são etapas posteriores, não tasks de implementação disfarçadas nem autorização desta fase.
+
+## Autorização, pré-requisitos e integração
+
+As duas tasks estão impedidas de iniciar enquanto o HIL-2-001 e o encaminhamento de execução não existirem. Após ambos, a primeira elegível será T-01. T-02 só poderá iniciar após prova real da conclusão e integração de T-01. Não há impedimento técnico de ambiente observado; saídas futuras ausentes não são falha de teste ou prova de conclusão.
+
+Cada contrato contém arquivos atribuídos, fontes, pré-requisitos, passos, verificações e critério de handoff. O coordenador conferirá fonte/versão, resultados e limites antes de atualizar estados ou mover contrato/handoff de `tasks/active/` para `tasks/completed/`; preservar bytes e registrar reconciliação de caminhos. Movimento não equivale a conclusão ou aceite.
+
+Falha essencial mantém a unidade pendente e bloqueia somente dependentes; achado em arquivo fora da atribuição vai ao coordenador para autorização de correção pertinente. Não reescrever produto aprovado ou emitir aprovação própria. Após as tasks, preparar o pacote de entrega para revisão independente fornecida pelo operador e posteriormente HIL 3.
+
+## HIL 2
+
+Pacote: TechSpec, este manifesto, T-01, T-02 e `planning-handoff.md`, mais fontes aprovadas e baselines em `decisions.md`. Recomenda-se aprovar solução/plano e autorizar a execução futura delimitada, ou solicitar ajustes específicos/não aprovar. A tarefa corrente não executa as tasks, mesmo após eventual aprovação; deverá devolver o handoff e respeitar o próximo despacho.

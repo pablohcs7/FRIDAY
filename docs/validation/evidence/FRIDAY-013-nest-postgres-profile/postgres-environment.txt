@@ -1,0 +1,26 @@
+FRIDAY-013 PostgreSQL integration environment
+Date: 2026-11-10
+Working directory: docs/validation/fixtures/nest-postgres-profile
+
+Preflight
+- `docker info --format '{{.ServerVersion}}'` -> exit 0; Docker Server 29.2.0.
+- `docker ps -a --filter label=com.docker.compose.project=friday013 --format ...` -> exit 0; no pre-existing friday013 containers.
+- `lsof -nP -iTCP:35413 -sTCP:LISTEN` -> exit 1; no listener before startup.
+- `docker compose -p friday013 --file compose.yaml config --format json` -> exit 0; only service `db`, bind 127.0.0.1:35413 -> 5432, tmpfs `/var/lib/postgresql`, no volume, restart disabled.
+
+Service identity after `docker compose -p friday013 --file compose.yaml up -d --wait db`
+- Compose up/wait -> exit 0; container reported Healthy.
+- Inspect -> name `/friday013-db-1`; project label `friday013`; service label `db`; configured image `postgres:18.6-alpine`; image ID `sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395`; host binding `127.0.0.1:35413`; no mounts.
+- `docker exec friday013-db-1 psql -U friday -d friday -Atc 'select version(); select current_database(), current_user;'` -> exit 0; PostgreSQL 18.6 on aarch64-unknown-linux-musl; database/user `friday|friday`.
+- Pulled image RepoDigest after teardown: `postgres@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395`.
+
+Execution outcomes (full command output in sibling logs)
+- Frozen install, typecheck, build, offline suite before service startup -> exit 0; 9 tests, 8 pass, 0 fail, 1 skip (integration skipped because DATABASE_URL was unset).
+- `DATABASE_URL=postgres://friday:friday@127.0.0.1:35413/friday pnpm run migration:run` -> exit 0; `CreateItems1762800000000` applied transactionally.
+- Same DATABASE_URL scoped to `pnpm test` -> exit 0; 9 tests, 9 pass, 0 fail, 0 skipped; HTTP create/read, persistence, invalid payload and no-extra-row assertions ran against PostgreSQL.
+- Same DATABASE_URL scoped to `pnpm run migration:revert` -> exit 0; `CreateItems1762800000000` reverted transactionally.
+- Post-revert SQL -> exit 0; `items_absent|0` (items table absent; migrations table contains zero records).
+- `docker compose -p friday013 --file compose.yaml down --volumes --remove-orphans` -> exit 0; only `friday013-db-1` and `friday013_default` removed.
+- Post-cleanup `docker ps -a --filter label=com.docker.compose.project=friday013` -> exit 0, no rows. Listener check on 35413 -> exit 1, no listener.
+
+The fixture container had no mounted volumes and used tmpfs. The image remains cached locally; no persistent database volume was created. No other container was stopped or removed. No production/consumer project or real data was used. The `DATABASE_URL` value and credentials are public fixture-only values and were supplied inline for each individual command, not persisted into a shell profile.

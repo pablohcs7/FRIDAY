@@ -1,0 +1,6 @@
+$ tsc --noEmit
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(2,17): error TS2552: Cannot find name 'URLPatternInput'. Did you mean 'URLPatternInit'?
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(2,67): error TS2304: Cannot find name 'URLPatternOptions'.
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(3,18): error TS2552: Cannot find name 'URLPatternInput'. Did you mean 'URLPatternInit'?
+node_modules/.pnpm/next@16.4.5_@playwright+test@1.65.0_@types+node@24.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/web/spec-extension/url-pattern.d.ts(3,45): error TS2304: Cannot find name 'URLPatternOptions'.
+[ELIFECYCLE] Command failed with exit code 2.

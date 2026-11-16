@@ -1,0 +1,31 @@
+Docker was already active; no start/resume was issued.
+
+$ docker info --format {{.ServerVersion}} {{.OSType}}/{{.Architecture}}
+29.2.0 linux/aarch64
+exit=0
+
+$ docker compose -p friday014-mongodb --file compose.yaml config --quiet
+(empty)
+exit=0
+
+$ docker ps -a --filter label=com.docker.compose.project=friday014-mongodb --format {{.Names}}
+(empty)
+exit=0
+
+$ docker volume ls --filter label=com.docker.compose.project=friday014-mongodb --format {{.Name}}
+(empty)
+exit=0
+
+$ docker network ls --filter label=com.docker.compose.project=friday014-mongodb --format {{.Name}}
+(empty)
+exit=0
+
+$ lsof -nP -iTCP:35414 -sTCP:LISTEN
+(empty)
+exit=1
+
+$ docker volume inspect feebd80a110c658f82afdab7a62b58412584af88164f5dc032728761da3cf9f8 --format {{.Name}}
+
+Error response from daemon: get feebd80a110c658f82afdab7a62b58412584af88164f5dc032728761da3cf9f8: no such volume
+exit=1
+

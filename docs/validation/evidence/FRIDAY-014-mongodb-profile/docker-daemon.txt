@@ -1,0 +1,4 @@
+$ docker info --format {{.ServerVersion}} {{.OSType}}/{{.Architecture}}
+29.2.0 linux/aarch64
+exit=0
+

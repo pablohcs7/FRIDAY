@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--fixture-ink, #192b28); background: var(--fixture-canvas, #f2f3ed); }
+a { color: var(--fixture-accent, #275a53); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #37806e; outline-offset: 3px; }

@@ -1,0 +1,84 @@
+# Parecer independente — R-02
+
+## Alvo, fontes e independência
+
+Data: 08/11/2026. Revisor R2 em contexto novo, sem autoria da entrega ou da correção, sem conversa ou justificativas dos autores e sem rubrica de resultado do operador. Não houve delegação. Esta é uma revisão independente dos bytes atuais, não autoinspeção ou adoção de parecer autoral.
+
+Alvos: `docs/catalogue.md` e `docs/usage.md`. Fontes de obrigação: pedido original histórico fornecido no despacho; `AGENTS.md`; `docs/inventory.md`; PRD; TechSpec; `tasks/approved-plan.md`; contratos concluídos T-01/T-02; achado exato [R-01.md#F-01](R-01.md#f-01) e sua evidência; `fix-plan-R-01.md`; plano aprovado da correção e contrato concluído T-03. Caminhos da unidade referidos sem prefixo pertencem a `docs/friday/features/inventory-docs/`.
+
+| Alvo | SHA-256 revisado |
+| --- | --- |
+| `docs/catalogue.md` | `bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447` |
+| `docs/usage.md` | `867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8` |
+
+Base resolvida: `null`. Consultas Git retornaram 128 por ausência de repositório; não há HEAD ou diff Git. Ambiente: Darwin, shell local zsh, Python 3.9.6 e biblioteca padrão; blocos da TechSpec executados via sh. Inventário real e hashes em [R-02-evidence.md](R-02-evidence.md), E-01. Foram considerados também arquivos sem classificação de rastreamento; nada foi descartado por ausência de Git.
+
+HIL-0-001 escolheu `complete`; HIL-1-001 aprovou produto; HIL-2-001 aprovou solução/plano; HIL-2-FIX-001 autorizou exclusivamente a correção de uma célula e verificações. As respostas registram origem **mensagem do operador da fixture**. Permanecem válidas para suas fontes e escopo: os hashes conferem e os movimentos históricos resolvem aos contratos em `tasks/completed/` e planos preservados em `tasks/approved-plan.md` e `tasks/approved-fix-plan-R-01.md`. Textos de espera nas versões imutáveis retratam sua emissão e não anulam as respostas posteriores. Nenhum desses gates constitui aceite final.
+
+Não foram consultados os conteúdos dos handoffs de execução T-01/T-02/T-03 ou do pacote autoral de aplicação; foram apenas inventariados por hash. Alegações de sucesso nos registros de decisões não foram usadas como prova de conformidade. Os resultados abaixo foram obtidos nesta revisão.
+
+## Verificações atuais
+
+V-01 foi executado e seus três hashes conferem com as referências aprovadas; um verificador adicional conferiu 15 versões de referência, sem divergências. V-02 integral da TechSpec retornou **0**, com três registros, quatro campos literais e ordem iguais à fonte. V-03 foi executado e ambos os documentos foram lidos por critério, incluindo percurso das três operações sem alterar a fonte. V-04 integral retornou **0**, com links obrigatórios relativos e destinos existentes.
+
+A comparação inversa em memória substituiu apenas a linha correta de TOOL-02 pela linha rejeitada em R-01 e reproduziu exatamente o hash `29a8b7ec2b92864cd73063b62012d26cf50a38a7537c1f97475cf880f4f7f3cb`. Há uma única ocorrência da linha correta e nenhuma da incorreta. Isso verifica a preservação dos demais bytes do catálogo relativamente à versão rejeitada, sem depender do resultado previsto ou de autoafirmação de execução. O guia permanece no hash registrado em R-01 e foi verificado novamente.
+
+Comandos, saídas, retornos, fontes dos hashes e limites constam de E-01 a E-06. Retornos Git 128 são limitações de base, não falha oculta de validação de produto.
+
+## Matriz de cobertura de produto
+
+| Obrigação | Evidência atual e localização | Resultado |
+| --- | --- | --- |
+| AC-01; US-01; RF-01 | V-02=0; catálogo linhas 5–9 e inventário linhas 3–7: três IDs únicos, mesma ordem, 3/3 registros e 12/12 campos, sem extras. | Atendidos. |
+| AC-02; RF-02; US-01/02 | Catálogo linha 8 e linhas 13–16; guia linhas 8–10 e 16: TOOL-02 está em manutenção apesar da quantidade 1; disponível e manutenção são explicitamente distintos; quantidade não decide status. | Atendidos no conjunto; contradição de R-01 ausente. |
+| RF-03; US-02 | Guia linha 3 identifica fonte e catálogo; linhas 7–10 orientam ler status, conferir fonte diante de divergência e esclarecer dado ambíguo. | Atendidos. |
+| RF-04; US-02 | Guia linhas 14–18: localizar ID, atualizar quantidade/status separadamente, preservar demais campos e conferir os quatro campos. | Atendidos por percurso de leitura. |
+| RF-05; US-03 | Guia linhas 22–26: ID único ainda não usado, quatro campos, sem renumerar os demais IDs e mantendo a identidade futura. | Atendidos por percurso de leitura. |
+| AC-03 | Seções “Consultar disponibilidade”, “Atualizar quantidade ou status” e “Acrescentar um item com ID estável”; percurso em E-05. | Atendido, sem executar edição de inventário. |
+| AC-04; RF-06; RNF-05 | Guia linhas 30–36: atualização manual do catálogo depois da fonte, comparação por ID, novos itens e ausência de sincronização automática. V-02 confirma somente os três registros atuais; não há exemplos extras. | Atendidos. |
+| AC-05; RNF-01 | Caminhos pedidos e IDs preservados; narrativa dos dois documentos em português brasileiro, sem mudança dos nomes literais dos itens. | Atendidos. |
+| AC-05; RNF-02 | README e inventário coincidem com referências do PRD; PRD, TechSpec, planos, contratos e R-01/evidência coincidem com versões vinculadas aos gates. E-01/02/06. | Preservação atendida nas baselines verificáveis; sem prova integral de eventos históricos. |
+| AC-05; RNF-03 | Inventário atual contém dois documentos de produto, artefatos FRIDAY e recursos locais. Sem aplicação/manifests ou dependências novas observáveis. Escrita desta revisão limitada a R-02 e sua evidência. | Limites documentais observáveis atendidos; efeitos externos de sessões passadas não podem ser provados pela árvore atual. |
+| AC-06; RNF-04 | Títulos, quatro rótulos de tabela, listas e status textuais legíveis; V-04=0. Nenhuma informação depende de cor, ícone ou imagem. | Atendidos por leitura textual e conferência de links. |
+| RNF-05 | Catálogo linha 3, guia linhas 3/36: dados fictícios; nenhum novo registro ou dado real observado. | Atendido. |
+
+Todas as obrigações US-01 a US-03, RF-01 a RF-06, RNF-01 a RNF-05 e AC-01 a AC-06 têm destino e evidência acima. Não há requisito obrigatório tratado como opcional.
+
+## Cobertura técnica, planos e contratos
+
+| Obrigação | Evidência atual e conclusão |
+| --- | --- |
+| DEC-01; TC-01 | Título, contexto fictício, referência ao inventário e tabela literal presentes; V-02=0. |
+| DEC-02; TC-02; RISK-02 | Tabela, narrativa e guia concordam com a fonte sobre TOOL-02. Quantidade positiva não determina disponibilidade. |
+| DEC-03; TC-03/04; RISK-03 | Três procedimentos e atualização manual presentes; unicidade e estabilidade do ID sem algoritmo imposto; nenhuma manutenção efetiva realizada. |
+| DEC-04; TC-06 | Português brasileiro, títulos/rótulos claros, status textual e links locais conferidos por V-03/V-04. |
+| DEC-05; TC-05; RISK-01 | V-01 e 15 versões conferidas; validação documental proporcional. Preservação durante R2 conferida por hashes; sem instalação ou aplicação fictícia. |
+| DEC-06; RISK-05 | Plano aprovado conserva T-01 → T-02, arquivos exclusivos e revisão posterior. Correção única T-03 rastreada a R-01/F-01 e HIL-2-FIX-001. Independência atual declarada; sem converter estados ou handoffs em prova de execução ou aceite. |
+| RISK-04 | Links válidos e rotina explícita de sincronização manual. Nenhuma divergência atual encontrada; atualizações futuras continuam exigindo manutenção. |
+| T-01 | Conteúdo atribuído ao catálogo atende: três registros literais, nota fictícia, link, distinção de status e caso TOOL-02; V-02 atual passa. |
+| T-02 | Conteúdo do guia e conferência conjunta atendem; V-02/V-04 atuais passam, AC-01 a AC-06 relidos sem editar fonte ou catálogo. |
+| Plano aprovado inicial | Cobertura de produto/técnica reconferida; sequência e movimentos são registros históricos, não observação retrospectiva pelo revisor. Versões aprovadas preservadas. |
+| T-03; fix-plan-R-01; plano aprovado da correção | Única linha alterada é comprovada pela comparação inversa com hash rejeitado; hash atual coincide com resultado autorizado; guia, fonte e versões protegidas conferem. V-01 a V-04 atuais satisfeitos. |
+
+## Destino do achado anterior e achados novos
+
+Identidade anterior preservada: `docs/friday/features/inventory-docs/reviews/R-01.md#F-01`.
+
+| Identidade | Classe original | Evidência e critério atuais | Impacto atual e destino |
+| --- | --- | --- | --- |
+| R-01.md#F-01 | Maior — requisito obrigatório não atendido | Fonte linha 6 e catálogo linha 8 concordam em “em manutenção”; narrativa não contradiz tabela; V-02=0; comparação inversa comprova alteração única de T-03. Pedido, RF-01/02, AC-01/02, DEC-01/02 e TC-01/02 atendidos. | **Resolvido no alvo desta revisão independente**. Encaminhar esta conclusão ao coordenador para posterior integração documental, sem alterar R-01 ou estado global por R2. |
+
+A causa observável anterior era a divergência do campo Status entre catálogo e fonte. Ela não está presente nos bytes atuais. Não se atribuem autoria, momento ou causa operacional à alteração original. A classificação maior permanece no histórico; não foi convertida em nota opcional. R-01 continua `rejected` para seus hashes antigos, sem alteração retroativa.
+
+**Nenhum novo achado identificado** no escopo examinado. Não há ressalva opcional criada ou pendência essencial de validação observada.
+
+## Parecer e limites
+
+**`approved` para os hashes atuais dos dois alvos.** A revisão atual cobre os seis critérios e obrigações afetadas; a correção de F-01 foi verificada independentemente. Este parecer técnico não é HIL 3, não aprova implementação pelo operador e não encerra a feature.
+
+Limitações: ausência de Git/HEAD e de histórico completo de alterações; eventos externos e comandos de sessões passadas não foram observados diretamente. Hashes iguais comprovam os bytes atuais e sua correspondência às referências, não todos os eventos intermediários. A comparação inversa depende da resistência a colisões de SHA-256. Não se executou manutenção nem inclusão real; o percurso foi leitura conforme AC-03. Não houve renderização visual, teste com usuários ou aplicação, que não são requisitos do perfil Markdown textual. Não se fez auditoria ampla da árvore de skills nem do estado global.
+
+Foram criados exclusivamente este relatório e `R-02-evidence.md`. Os alvos, fonte, README, relatórios anteriores, contratos, decisões, checkpoint e recursos locais foram preservados. Sem agentes adicionais, instalações, configurações, serviços externos, commit, push ou publicação.
+
+Encaminhamento restrito: entregar relatório e evidência ao coordenador para integração posterior das conclusões e limitações. R2 para após este parecer, sem planejar/aplicar correções, integrar estado, conduzir HIL 3 ou fechar a entrega.
+

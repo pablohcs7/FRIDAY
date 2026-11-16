@@ -1,0 +1,4 @@
+$ docker exec friday014-mongodb-db-1 mongosh --quiet --username friday014_root --password friday014_root --authenticationDatabase admin --eval const d=db.getSiblingDB("friday014"); JSON.stringify({version:db.version(),fcv:db.adminCommand({getParameter:1,featureCompatibilityVersion:1}).featureCompatibilityVersion,appUser:d.getUser("friday014_app"),collections:d.getCollectionNames(),productCount:d.products.countDocuments(),indexes:d.products.getIndexes()})
+{"version":"8.0.34","fcv":{"version":"8.0"},"appUser":{"_id":"friday014.friday014_app","userId":"3e7198d7-48df-404b-b192-88ed7b9f341d","user":"friday014_app","db":"friday014","roles":[{"role":"readWrite","db":"friday014"}],"mechanisms":["SCRAM-SHA-1","SCRAM-SHA-256"]},"collections":["products"],"productCount":0,"indexes":[{"v":2,"key":{"_id":1},"name":"_id_"},{"v":2,"key":{"sku":1},"name":"products_sku_unique","unique":true}]}
+
+exit=0

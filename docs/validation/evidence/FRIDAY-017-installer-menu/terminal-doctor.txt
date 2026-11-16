@@ -1,0 +1,61 @@
+FRIDAY  /  INSTALADOR DE SKILLS
+Escolha, confira a prévia e confirme antes de alterar arquivos.
+
+01  AÇÃO
+────────────────────────────────────────
+
+O que você quer fazer?
+  1. Instalar skills
+  2. Atualizar skills gerenciadas
+  3. Remover skills gerenciadas
+  4. Listar skills
+  5. Diagnosticar pré-requisitos
+Número da opção (q para sair): 5
+✓ Ação       Diagnosticar
+
+02  DESTINO
+────────────────────────────────────────
+
+Onde aplicar?
+  1. Neste projeto (<TEMP_PROJECT>)
+  2. No diretório pessoal do usuário
+Número da opção (q para sair): 2
+✓ Destino    Diretório pessoal
+
+03  CLIENTES
+────────────────────────────────────────
+
+Para quais clientes?
+  1. Codex
+  2. Claude Code
+Números separados por vírgula (q para sair): 1
+✓ Clientes   Codex
+
+04  DIAGNÓSTICO
+────────────────────────────────────────
+doctor: ok
+  unchanged <TEMP_HOME>/.agents/skills/friday-accept — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-adopt — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-apply-fixes — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-bootstrap — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-checkpoint — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-design-solution — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-discover — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-execute-task — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-flow — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-plan-fixes — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-plan-product — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-plan-refactor — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-plan-remediation — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-plan-tasks — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-review — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-review-design — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-run-tasks — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-specify-product — available
+  unchanged <TEMP_HOME>/.agents/skills/friday-triage — available
+  node: found — runtime atual
+  codex-binary: found — binário encontrado; versão, descoberta e autenticação não verificadas
+  codex-discovery: unverified — exige sessão real do cliente
+  git: found — binário encontrado; função não executada
+  pnpm: found — binário encontrado; função não executada
+  platform-matrix: unverified — este host não comprova Windows/macOS/Linux como matriz

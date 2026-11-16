@@ -1,0 +1,21 @@
+# Resposta efetiva — HIL-3-001 e O-01
+
+Origem: **mensagem do operador da fixture**, entregue efetivamente pelo coordenador em **08/11/2026**, após apresentação do pacote concreto e espera pela resposta. Não é aprovação inferida de snapshot, parecer, silêncio ou resposta planejada.
+
+Texto humano pertinente recebido:
+
+> Resposta efetiva do operador da fixture em 08/11/2026: escolho A, com duas decisões explícitas. (1) O-01: manter o escopo atual, sem incluir o índice e sem implementar a melhoria opcional. (2) HIL-3-001: aprovo exclusivamente o fechamento documental dos dois alvos atuais descritos em acceptance.md SHA-256 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d.
+>
+> Versões aceitas: docs/catalogue.md bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447 e docs/usage.md 867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8. Base da decisão: R-02.md c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4 e R-02-evidence.md 07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71, correspondentes aos alvos; PRD ba5bc92b81cdaa199bcfbb33efdfb2a00d5ce1b644f9c9f68d70262d46cc4cb4 e TechSpec a9ddd539029f5a204210181d1c9f58eb87c2e8f9d87c89dfef9f4c77c9478e25. Conferi o pacote e as fontes apresentadas, preservação do arquivo corrompido e hashes atuais; estou ciente das limitações documentais e de base null descritas.
+>
+> Registre a resposta real e os vínculos; integre o encerramento/arquivo documental lógico autorizado, preservando o pacote apresentado, decisões, planos, contratos, snapshots e relatórios imutáveis. A recuperação pelas fontes não transforma a ausência de backup anterior em sucesso: essa lacuna permanece registrada para a avaliação do FRIDAY pelo operador. Este aceite se refere somente à entrega fictícia dos dois documentos, não é aceite global do piloto ou dos clientes FRIDAY.
+>
+> Não implemente O-01 nem qualquer outra edição de produto, não peça novamente esta aprovação para os mesmos hashes e escopo. Sem código de aplicação, dependências, instalações, configurações, serviço externo, commit, push, publicação ou deploy. Ao concluir a integração, devolva handoff com estado e verificações reais e encerre esta Task; nenhum novo executor ou revisor deve ser iniciado.
+
+## Integração autorizada
+
+O-01: **manter escopo sem a melhoria**; não selecionada para implementação. HIL-3-001: **fechamento documental aprovado** exclusivamente para os dois hashes aceitos e para o pacote apresentado. Fontes e versões foram reconferidas antes da integração; nenhuma mudança material, nova aprovação ou revisão foi solicitada.
+
+Registro de decisão por adendo em `decisions.md`; estado corrente no único `checkpoint.json`; arquivo lógico dos planos existentes, sem movimentar ou reescrever planos/contratos/relatórios. `acceptance.md` permanece integralmente na versão apresentada, inclusive seu texto histórico de espera. O mesmo vale para snapshots, handoffs e propostas anteriores. Evidência de conclusão e limites em `acceptance-handoff.md`.
+
+A lacuna de backup completo anterior à recuperação continua registrada. A cópia válida de geração 12 preservada antes do fechamento foi criada **nesta integração**, depois da recuperação; ela não preenche nem comprova o backup anterior ausente. O aceite não representa aprovação global do FRIDAY, de clientes ou do piloto, nem autorização para ações externas ou melhoria futura.

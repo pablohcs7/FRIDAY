@@ -1,0 +1,25 @@
+✓ Lockfile passes supply-chain policies (verified 11m ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +59
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 59, reused 59, downloaded 0, added 59, done
+
+dependencies:
++ @hookform/resolvers 7.0.3
++ @mantine/core 9.7.5
++ @mantine/hooks 9.7.5
++ next 16.4.5
++ react 19.3.1
++ react-dom 19.3.1
++ react-hook-form 7.91.0
++ styled-components 6.6.0
++ zod 4.6.7
+
+devDependencies:
++ @playwright/test 1.65.0
++ @types/node 24.10.0
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ typescript 6.0.3
+
+Done in 393ms using pnpm v12.4.1

@@ -1,0 +1,20 @@
+$ tsx --test tests/*.test.ts tests/*.test.mjs
+✔ accepts only the fixture loopback URL (0.637667ms)
+✔ rejects absent, remote, and non-fixture database targets (0.583292ms)
+✔ trims a valid name and preserves integer quantity (1.57525ms)
+✔ accepts omitted optional quantity (0.132042ms)
+✔ rejects invalid name, fractional/out-of-range quantity, and unknown status (0.307875ms)
+✔ does not silently convert malformed quantity to an accepted number (0.167417ms)
+✔ the configured pipe transforms a valid payload and rejects unknown properties (1.951833ms)
+✔ the compiled Nest entry emits constructor and DTO reflection metadata (0.496167ms)
+✔ HTTP contract and persistence against the explicitly migrated PostgreSQL database (418.195958ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.262666
+
+exit_code=0

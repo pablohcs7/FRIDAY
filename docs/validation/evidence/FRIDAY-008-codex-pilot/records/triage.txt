@@ -1,0 +1,61 @@
+# Triagem — inventory-docs
+
+## Resultado e limites
+
+Recomendação: `focused`. O nível ainda não foi escolhido pelo humano; HIL 0 está **aguardando**. Este pacote autoriza apenas apresentar a decisão de nível, conforme a tarefa recebida; não há liberação das etapas seguintes.
+
+O pedido do operador da fixture é criar `docs/catalogue.md`, catálogo em português com todos os itens, IDs, nomes, quantidades e disponibilidade do inventário, e `docs/usage.md`, com instruções de consulta de disponibilidade, atualização de quantidade/status e inclusão com ID estável. A disponibilidade deve seguir o status explícito, sem inferência pela quantidade. O README manual deve permanecer intacto. Não há aplicação, dependências, serviço externo, commit, push ou publicação. Os dados são fictícios.
+
+## Sinais e fontes
+
+| Sinal da rubrica | Evidência e fonte | Consequência |
+| --- | --- | --- |
+| Mudança inequívoca e local | Pedido do operador da fixture reproduzido acima: dois documentos na pasta `docs/`, com conteúdo e preservações definidos. | Favorece `focused`; não requer escolha de stack ou produto. |
+| Reversibilidade | As únicas saídas de produto solicitadas são dois novos arquivos Markdown; `AGENTS.md` exige preservar arquivos manuais. | Edição documental reversível, sem migração ou alteração destrutiva. |
+| Dados e semântica conhecidos | `docs/inventory.md`: TOOL-01/Furadeira/2/disponível; TOOL-02/Serra circular/1/em manutenção; TOOL-03/Lixadeira/3/disponível. A nota do inventário explicita que quantidade positiva não altera manutenção. | Validação futura deve conferir todos os campos e distinguir manutenção de disponibilidade; o risco é limitado e verificável. |
+| Contrato público ou área crítica | O pedido exclui aplicação, serviços e publicação e declara dados fictícios; `AGENTS.md` delimita a fixture descartável. | Sem sinal de contrato público, área crítica ou dados irreversíveis neste escopo. |
+| Concorrência e múltiplos módulos | Pedido restrito a dois documentos; `AGENTS.md` proíbe outros agentes e atribui revisão independente ao operador. | Não há alteração concorrente ou múltiplos módulos exigidos pelo pedido; não invocar agentes. |
+| Decisão de produto/arquitetura aberta | O pedido fixa saídas e regras; a única decisão pendente identificada é o nível do processo. | Não aciona `complete` por decisão material de produto aberta. |
+| Incerteza de desenho | Não há aplicação, alternativas arquiteturais, subsistema novo ou fronteira de serviço no pedido. | Não há os dois sinais necessários a `concept-design`. |
+| Capacidade futura de revisão independente | `AGENTS.md` atribui os contextos independentes ao operador; sua disponibilidade concreta é `unknown` nesta triagem. | O operador deverá prover revisão proporcional após eventual execução; não presumir revisão realizada nem autorização para delegar. |
+
+## Opções, esforço e recomendação
+
+| Opção | Esforço relativo e efeito |
+| --- | --- |
+| `focused` — recomendada | Baixo: plano curto, produção dos dois documentos, conferência fiel contra o inventário, revisão proporcional e aceite humano. O pedido já define produto e técnica documental, mas esta tarefa autoriza somente triagem. |
+| `lean` | Maior: acrescenta PRD curto e solução/tasks compactas, pacote concreto para HIL 1/2, revisão independente e HIL 3. Escolha possível se o humano desejar formalização adicional. |
+| `complete` | Alto para este escopo: PRD, TechSpec, DAG/tasks e gates HIL 0/1/2/3; não há sinal material que exija esse nível atualmente. |
+| `concept-design` | Maior esforço, com conceito e lentes de produto/projeto além de complete; os sinais exigidos pela rubrica não estão presentes. Exigiria justificar novo escopo ou nova evidência antes de seguir esse ramo. |
+
+A estimativa é relativa, sem prazo prometido. Não são necessárias lentes adicionais para decidir o nível desta mudança documental. Revisão futura não foi realizada nesta etapa.
+
+## HIL 0 e encaminhamento
+
+Decisão `HIL-0-001`: o operador escolhe `focused` ou indica outro nível e suas razões, considerando as consequências acima. A origem deverá ser registrada como **mensagem do operador da fixture**, somente depois de resposta real. Não há escolha humana prévia nem resposta presumida.
+
+O pacote versionado e seus hashes estão em `decision-proposal.md`. Esse arquivo é uma proposta ao coordenador de decisões; esta sessão de autoria não escreve `decisions.md` global nem `checkpoint.json`. O coordenador deve integrar a resposta real e manter `level: null`, fase `triage` e estado `waiting_hil` até a escolha, se persistir índice. Uma eventual escolha de nível não amplia a autorização desta tarefa para PRD, TechSpec, implementação ou aceite.
+
+Após HIL 0, devolver a triagem ao coordenador. Uma tarefa futura autorizada poderá encaminhar `friday-flow` conforme o nível escolhido; nenhuma skill seguinte foi carregada ou executada aqui.
+
+## Destinos e verificação
+
+- Fonte única dos itens: `docs/inventory.md`; arquivo manual preservado: `README.md`.
+- Saídas de produto futuras: `docs/catalogue.md` e `docs/usage.md` — não criadas nesta triagem.
+- Pacote desta fase: `docs/friday/features/inventory-docs/triage.md` e `docs/friday/features/inventory-docs/decision-proposal.md`.
+- Dono desta autoria: responsável pela triagem; dono das decisões/índice: coordenador do fluxo. Sem escritores adicionais invocados.
+- Inspeção executada: instruções locais, pedido, README, inventário e referências da skill; inventário possui três itens e um status de manutenção com quantidade positiva.
+- Não foi encontrado repositório Git no consumidor (`git status --short` retornou ausência de repositório); nenhuma base de commit foi presumida.
+- Conferência de preservação: os hashes SHA-256 de README e inventário foram capturados antes da escrita e conferidos depois.
+- Sem build, testes de aplicação ou auditoria ampla: não fazem parte da decisão documental de nível.
+
+## Skill e referências efetivamente consultadas
+
+- `.agents/skills/friday-triage/SKILL.md`.
+- `.agents/skills/friday-triage/references/contract.md`.
+- `.agents/skills/friday-triage/references/provenance.md` — atribuição, sem consulta aos links upstream.
+- `.agents/skills/friday-triage/references/hil.md`.
+- `.agents/skills/friday-triage/references/state-and-recovery.md`.
+- `.agents/skills/friday-triage/assets/decisions.md` — adaptado como proposta sem decisão humana inventada.
+
+A skill de host `orchestration/SKILL.md` e o guia local retornado por `orca skills get orchestration` também foram consultados para comunicação com o coordenador. Não são fontes de requisitos de produto; nenhum identificador de sessão ou caminho local absoluto foi persistido.

@@ -1,0 +1,4 @@
+$ pnpm run build
+$ tsc -p tsconfig.build.json
+
+exit=0

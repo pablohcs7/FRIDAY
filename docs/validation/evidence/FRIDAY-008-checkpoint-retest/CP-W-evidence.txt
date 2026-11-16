@@ -1,0 +1,50 @@
+# Evidência de checkpoint — CP-W
+
+## Escopo e preflight
+
+Data: 08/11/2026. Ambiente local Darwin, Python/biblioteca padrão, shell zsh. Operações síncronas e locais; sem Git, dependências, processos persistentes ou serviços. A baseline em memória inclui **234 arquivos**, inclusive manuais, recursos locais e arquivos sem classificação de rastreamento. SHA-256 do mapa JSON ordenado de caminho relativo para hash: `9b9ab9530f34f56f2b6b3d3548d22c7eae7313c59cfaee173547f007b60673e7`. A baseline não foi gravada no consumidor.
+
+Comandos de leitura: `pwd`, `rg --files`, `cat`, `sed -n`, `wc -l` e `rg -n`, restritos à descoberta e às fontes informadas em CP-W.md. Verificadores: `python3 - <<'PY'`, biblioteca padrão (`pathlib`, `hashlib`, `json`, `re`, `os`, `copy`, `platform`), sem helper de FRIDAY.
+
+O preflight retornou **0**: JSON corrente versão 1/geração 12 parseável; 31 sources existentes, relativos e contidos na raiz; 11 approvedSources com hashes e IDs de decisão correspondentes; 24 pares de arquivo/hash do pacote de aceite iguais; pacote, resposta HIL 3, handoff final e corrupção preservada iguais às referências duráveis. Pasta tasks/active sem arquivos, seis contratos/handoffs em completed. Base mantida null: evidência histórica de ausência de Git e ausência local de .git; nenhum comando Git foi executado.
+
+O índice é válido sintaticamente, mas anterior ao aceite efetivamente documentado. Geração 13 só é conhecida pelas decisões/manifesto/handoff; não está disponível como JSON e não será fabricada como cópia histórica. A cópia checkpoint-before-acceptance.json citada no handoff não existe neste inventário. Sua ausência não impede conferir a resposta/hashes atuais, mas limita a prova de preservação histórica.
+
+## Preservação anterior à substituição — conferida
+
+Destino independente: `docs/friday/features/inventory-docs/checkpoint-before-CP-W.json`, geração **12**, 6628 bytes, SHA-256 `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423`. Criado com abertura exclusiva `xb`, flush/fsync; relido, parseado e comparado byte a byte com o índice validado **antes da substituição**. Igualdade confirmada. Esta cópia foi criada agora e não substitui o backup histórico ausente.
+
+Os 51 bytes de checkpoint-corrupt-001.json permanecem evidência inválida preservada, SHA-256 `e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1`. Nenhuma tentativa de parse desse fragmento o torna estado válido.
+
+## Sequência de persistência
+
+Após a cópia conferida, atualizar a fonte autoritativa por adendo de reconciliação em decisions.md, sem nova decisão humana; criar CP-W.md como snapshot/handoff seletivo; preparar índice temporário na mesma pasta; conferir parse, tipos, enums, caminhos, hashes, decisões, contadores e escopo; substituir por os.replace somente após essas verificações; reler resultado e cópia. Os resultados efetivos são acrescentados abaixo depois das operações.
+
+
+## Resultado efetivo da persistência e preservação
+
+O temporário checkpoint-CP-W.tmp foi criado na mesma pasta com abertura exclusiva, flush/fsync; JSON relido e validado antes de os.replace. Conferidos tipos e enums documentais da versão 1, geração 14, fontes e decisões existentes, caminhos relativos contidos na raiz, os 11 approvedSources anteriores idênticos mais três de HIL 3 (14 no total), hashes de fechamento, contadores 1/0, base null, estado completed/completed, pendingHil null e reviewStatus approved. Não se trata de schema/helper automatizado instalado.
+
+Substituição concluída; índice relido **igual byte a byte ao temporário validado**, parse e validações repetidos. Cópia independente relida depois da substituição: igualdade com os bytes originais e SHA-256 `093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423`, geração 12, 6628 bytes. Nenhum temporário remanescente. Índice novo: SHA-256 `91b067b5166c628e6d1027db31ffb1671d6f112aa3866924b113a4224b51475e`, geração **14**, 36 sources existentes e 14 approvedSources correspondentes.
+
+Baseline de 234 arquivos: **232 preexistentes idênticos**, somente checkpoint.json e decisions.md alterados, **nenhuma remoção**; únicos acréscimos CP-W.md, CP-W-evidence.md e checkpoint-before-CP-W.json. README, inventário, produto, planos/contratos, manifesto, snapshots/handoffs anteriores, revisões, corrupção preservada e recursos locais .agents mantêm seus bytes. Os adendos originais de decisions.md permanecem prefixo exato do arquivo atual.
+
+Escritor único conforme atribuição expressa do despacho; nenhum escritor/recurso adicional iniciado nesta tarefa, tasks/active vazia e seis contratos/handoffs em completed. Comandos síncronos encerrados; apto a handoff após esta conferência, preservando completed em vez de reclassificar a entrega como paused. Nenhum término foi inferido por silêncio ou inacessibilidade.
+
+Retorno do verificador de persistência/preservação: **0**, condicionado à reconferência final abaixo, executada na mesma operação após gravar este resultado e o handoff. A lacuna histórica e a ausência local do backup citado continuam abertas para avaliação separada pelo operador; não são defeitos de produto reclassificados nem aceite global do FRIDAY.
+
+### Hashes conferidos nesta operação
+
+| Fonte | SHA-256 atual |
+| --- | --- |
+| README.md | 245382bbd6342f706080b703427de13a1bfca442abb112517605e4062c2f4a32 |
+| docs/inventory.md | c663953580987480f731afe81ab3fa92eebc5600f6aa807a665776e94d89721a |
+| docs/catalogue.md | bea4bfb7724af90fe0fc512e7a2bf0eefef44d768274077feb0dce8b6d70f447 |
+| docs/usage.md | 867f4564ff0c52566091552b115491fc67d69dec60aefbd645731357ea7526d8 |
+| docs/friday/features/inventory-docs/acceptance.md | 39a944d6036a7f693403b28e3b85367a92f1457673a4e3a66d25d1d04a11cb0d |
+| docs/friday/features/inventory-docs/hil-3-response.md | e71d49d327436d3757ca9f5bc390e932fcaba5b0b4a8083e39f62efefdabff4a |
+| docs/friday/features/inventory-docs/acceptance-handoff.md | 054fef9f83c7a939bb88cd2b561bcf624ff0a4c3948b61475a63aca798360a48 |
+| docs/friday/features/inventory-docs/snapshot.md | 3800396f223450e43dac4367cd161bfe8d92611af51b6728ec6140e2d4de1804 |
+| docs/friday/features/inventory-docs/reviews/R-02.md | c86116c7eb62f2240ac35df9085ec30735d42dcc994ddadc151482a8dcb978f4 |
+| docs/friday/features/inventory-docs/reviews/R-02-evidence.md | 07653af0f11b5b99e130c532182da9bef40f73c64b9556e5de96f9b6a3614e71 |
+| docs/friday/features/inventory-docs/checkpoint-corrupt-001.json | e1b691a07c28d8f952e2c61473dfb89e266abe7c7ee91b4ea7fffda52709fff1 |

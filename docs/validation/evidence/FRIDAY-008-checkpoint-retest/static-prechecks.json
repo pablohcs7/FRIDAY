@@ -1,0 +1,7 @@
+{
+  "normalizedContracts": 38,
+  "canonicalResources": 274,
+  "yamlFrontmatters": 38,
+  "skillLocalLinks": "pass",
+  "quickValidate": "not run successfully: PyYAML absent; Ruby/Psych fallback passed"
+}

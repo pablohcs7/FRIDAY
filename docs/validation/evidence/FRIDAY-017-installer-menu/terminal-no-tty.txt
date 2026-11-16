@@ -1,0 +1,2 @@
+menu: error
+  O menu exige um terminal; use list, install, update, remove ou doctor com flags.

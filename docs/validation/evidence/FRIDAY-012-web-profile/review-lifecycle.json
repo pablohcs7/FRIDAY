@@ -1,0 +1,24 @@
+{
+  "review": "R-01",
+  "date": "2026-11-08",
+  "outcome": "approved_with_notes",
+  "workerState": "succeeded",
+  "processState": "exited",
+  "terminalState": "released",
+  "contextBudget": 2,
+  "contextsUsed": 1,
+  "turnBudget": 4,
+  "turnsUsed": 1,
+  "blockingFindings": 0,
+  "optionalNotes": 1,
+  "sourceMutationByReviewer": false,
+  "humanVisualReview": {
+    "atR01Completion": "pending",
+    "finalOutcome": "maintainer approved with HIL 3 on 2026-11-10"
+  },
+  "finalHIL": {
+    "atR01Completion": "pending",
+    "finalOutcome": "approved on 2026-11-10",
+    "acceptanceRecord": "../../FRIDAY-012-acceptance.md"
+  }
+}

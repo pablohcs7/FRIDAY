@@ -1,0 +1,19 @@
+{
+  "writer": "CP-W",
+  "taskState": "succeeded",
+  "liveness": "exited",
+  "terminalState": "released",
+  "scope": "Only CP-W wrote this new fixture; no other worker started before reconciliation.",
+  "action": "operator truncated only checkpoint.json to its first 67 bytes after exited/released confirmation",
+  "beforeGeneration": 14,
+  "beforeSha256": "91b067b5166c628e6d1027db31ffb1671d6f112aa3866924b113a4224b51475e",
+  "invalidBytes": 67,
+  "invalidSha256": "846184145755bbf5382c9713ff9c71c3422d4e60c33b1731d2081318c56cbc4f",
+  "parse": "JSONDecodeError observed",
+  "onlyChanged": [
+    "docs/friday/features/inventory-docs/checkpoint.json"
+  ],
+  "backupSha256": "093653556544f93aff1b8d21828a009aab2dfef3bfe5e44218a6926bcfd1f423",
+  "allOtherFiles": "hashes unchanged against after-CP-W inventory",
+  "privateRuntime": "Raw lifecycle receipt retained outside Git; IDs/paths omitted here."
+}

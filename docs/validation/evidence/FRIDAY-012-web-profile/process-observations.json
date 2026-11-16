@@ -1,0 +1,7 @@
+{
+  "preview": "Two owned Orca terminal receipts confirmed ptyKilled; owned tab closed",
+  "tests": "Playwright owns and terminates its server; child pnpm emits exit 143 on SIGTERM during normal teardown, suite exit 0",
+  "port3012AfterAllChecks": "not listening in actual Orca ports observation",
+  "modelContextsUsedSoFar": 0,
+  "rawReceipts": "private; no host process/page/session identifiers published"
+}

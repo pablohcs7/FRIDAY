@@ -1,6 +1,6 @@
 # FRIDAY-019 — publicação do código-fonte para testes comunitários
 
-**Estado:** preparação concluída; commit/push e conferência remota pendentes neste checkpoint.
+**Estado:** código-fonte publicado e conferido em `origin/main` em 16/11/2026.
 
 ## Escopo preparado
 
@@ -28,4 +28,6 @@ Na primeira extração do index em temporário, typecheck/build/24 testes passar
 
 ## Publicação e verificação remota
 
-Pendente. Registrar aqui commit, SHA remoto e comparação da árvore após push; não declarar publicado antes dessa conferência.
+O commit `7055b6ead22a3da1df4328ff1a05d439235198d5` (`feat: publish FRIDAY kit and experimental installer source`) reuniu 573 arquivos alterados e foi enviado a `origin/main` sem força. `git ls-remote` confirmou o mesmo SHA. Um clone raso limpo do remoto retornou o mesmo HEAD e a mesma árvore Git `5b2380a42799bc452f44f3bcf72d34ae3ed97150` da publicação local.
+
+No clone, `pnpm install --offline --frozen-lockfile --ignore-scripts`, typecheck, build, 24 testes Node e os onze cenários PTY em modo colorido passaram. O clone e seu projeto temporário foram removidos ao fim da verificação. Nenhum pacote npm, tag, GitHub Release ou CI foi criado; nenhuma skill foi instalada em cliente real. A publicação permite feedback, mas não valida Windows/Linux nem Node 26.

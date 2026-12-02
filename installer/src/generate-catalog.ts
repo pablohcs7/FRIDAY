@@ -2,7 +2,7 @@ import { copyFile, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:f
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'yaml';
-import { agents, fileHash, safeRelative, safeSegment, uniquePortable, validateCatalog } from './model.js';
+import { agents, fileHash, safeRelative, safeSegment, skillName, uniquePortable, validateCatalog } from './model.js';
 
 const installerRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(installerRoot, '..');
@@ -69,9 +69,11 @@ for (const id of ids) {
     const match = /^---\n([\s\S]*?)\n---/u.exec(frontmatter);
     if (!match) throw new Error(`missing frontmatter: ${id}/${agent}`);
     const meta = parseDocument(match[1]!, { uniqueKeys: true }).toJS() as { name: string; description: string };
-    if (meta.name !== id || !meta.description) throw new Error(`invalid metadata: ${id}/${agent}`);
-    if (description && description !== meta.description) throw new Error(`description mismatch: ${id}`);
-    description = meta.description;
+    if (meta.name !== skillName(agent, id) || !meta.description) throw new Error(`invalid metadata: ${id}/${agent}`);
+    if (agent !== 'gemini-cli') {
+      if (description && description !== meta.description) throw new Error(`description mismatch: ${id}`);
+      description = meta.description;
+    }
     for (const file of files[agent]!) {
       const target = path.join(out, 'payload', agent, id, ...file.path.split('/'));
       await mkdir(path.dirname(target), { recursive: true });

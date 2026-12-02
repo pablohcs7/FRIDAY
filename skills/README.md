@@ -2,7 +2,7 @@
 
 [English](../docs/en/skills.md)
 
-A primeira implementação de conteúdo está na bancada: **19 contratos comuns e 19 entradas para cada cliente, Codex e Claude Code**. As árvores locais passaram por verificações estáticas de metadata, recursos e paridade. A FRIDAY-008 teve recorte documental Codex aceito pelo mantenedor e Claude explicitamente adiado; a FRIDAY-004 foi aceita para versionamento/publicação na FRIDAY-005. Isso não atesta todos os contratos em todos os clientes.
+A primeira implementação de conteúdo está na bancada: **19 contratos comuns e 19 entradas para cada cliente, Codex, Claude Code e Gemini CLI experimental**. As árvores locais passaram por verificações estáticas de metadata, recursos e paridade. A FRIDAY-008 teve recorte documental Codex aceito pelo mantenedor e Claude explicitamente adiado; a FRIDAY-004 foi aceita para versionamento/publicação na FRIDAY-005. Isso não atesta todos os contratos em todos os clientes.
 
 ## Onde está cada peça
 
@@ -11,7 +11,7 @@ A primeira implementação de conteúdo está na bancada: **19 contratos comuns 
 - [Referências](core/references): HIL, estado/recuperação e qualidade/independência; ler por contexto.
 - [Perfis condicionais](core/profiles/catalog.md): TypeScript, React web e formulários, copiados somente às capacidades pertinentes; combinação e limites explícitos.
 - [Templates](core/templates): materiais para os artefatos do consumidor, incluindo exemplo JSON sem schema ou helper executável.
-- [Adapter Codex](adapters/codex) e [adapter Claude Code](adapters/claude-code): SKILL.md por capacidade com recursos locais autocontidos.
+- [Adapter Codex](adapters/codex), [adapter Claude Code](adapters/claude-code) e [adapter Gemini CLI](adapters/gemini-cli): SKILL.md por capacidade com recursos locais autocontidos.
 - [Origem por arquivo e avisos](../docs/research/CONTENT-PROVENANCE.md) e [verificações/limitações](../docs/validation/FRIDAY-004-content-checks.md).
 
 As saídas são cópias reconciliadas do núcleo; não há gerador mantido das skills. O CLI e o menu locais tiveram HIL 3 nos recortes macOS temporários registrados na FRIDAY-017, sem instalação aceita em clientes reais; a [migração bilíngue FRIDAY-020](../docs/validation/FRIDAY-020-acceptance.md) recebeu aceite final no seu recorte documentado. Cada skill leva apenas seu contrato e recursos necessários, sem depender do clone FRIDAY, repositório upstream, symlink ou pasta irmã. Metadata usa somente name/description; o texto específico de cada host fica na entrada. Não há configuração, hook ou pré-autorização de tools embutida.

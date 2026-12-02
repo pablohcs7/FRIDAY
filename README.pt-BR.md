@@ -10,7 +10,7 @@
 
 **Da ideia ao produto, uma etapa de cada vez.**
 
-FRIDAY é um kit de skills para **Codex e Claude Code** que organiza o trabalho com agentes de IA: entender o problema, definir o que construir, planejar, executar, revisar e conferir o resultado com você.
+FRIDAY é um kit de skills para **Codex e Claude Code**, com um adapter experimental para Gemini CLI. Ele organiza o trabalho com agentes de IA: entender o problema, definir o que construir, planejar, executar, revisar e conferir o resultado com você.
 
 Você traz uma ideia, um projeto em andamento ou uma task. Antes de construir, o agente ajuda a definir o que precisa ser feito e como conferir se deu certo: é o **desenvolvimento guiado por especificações (`SDD`)**. Você participa das decisões ao longo do caminho (`HIL`<sup><a href="#nota-hil">*</a></sup>). O planejamento acompanha o tamanho e o risco da mudança, e as decisões ficam no repositório para o trabalho continuar na próxima sessão.
 
@@ -24,7 +24,7 @@ Você traz uma ideia, um projeto em andamento ou uma task. Antes de construir, o
   <a href="#estado-e-documentacao">ESTADO E DOCUMENTAÇÃO</a>
 </p>
 
-> **Na bancada:** o conteúdo das 19 skills existe para os dois clientes. O piloto documental no Codex foi aceito no recorte observado; a validação no Claude Code foi adiada por falta de acesso. Os exemplos abaixo explicam os contratos atuais e não representam cenários de aplicação já testados. O CLI local do instalador e seu [menu interativo](docs/validation/FRIDAY-017-menu-acceptance.md) foram aceitos no recorte temporário macOS; as correções de lógica receberam revisão independente com notas, e os ajustes visuais foram revistos pelo autor. Não há release ou instalação aceita em clientes reais. [Estado e limites](docs/plans/EXECUTION-STATE.md#client-validation-status).
+> **Na bancada:** o conteúdo das 19 skills existe para Codex, Claude Code e Gemini CLI experimental. O piloto documental no Codex foi aceito no recorte observado; a validação no Claude Code foi adiada por falta de acesso. A descoberta das skills no Gemini CLI passou em projeto descartável; ativação, consentimento e fluxo ainda não foram validados. Os exemplos abaixo explicam os contratos atuais e não representam cenários de aplicação já testados. O CLI local do instalador e seu [menu interativo](docs/validation/FRIDAY-017-menu-acceptance.md) foram aceitos no recorte temporário macOS; as correções de lógica receberam revisão independente com notas, e os ajustes visuais foram revistos pelo autor. Não há release ou instalação aceita em clientes reais. [Estado e limites](docs/plans/EXECUTION-STATE.md#client-validation-status).
 
 ## 00 / Escolha por onde entrar
 
@@ -42,7 +42,7 @@ Você traz uma ideia, um projeto em andamento ou uma task. Antes de construir, o
 
 ## 01 / Prepare o cliente
 
-Abra Codex ou Claude Code na raiz do **projeto em que você vai trabalhar**, com acesso aos arquivos e às ferramentas necessárias à tarefa. As skills são instruções com referências e templates; os comandos de validação vêm do projeto consumidor.
+Abra o cliente escolhido na raiz do **projeto em que você vai trabalhar**, com acesso aos arquivos e às ferramentas necessárias à tarefa. As skills são instruções com referências e templates; os comandos de validação vêm do projeto consumidor.
 
 O conteúdo está separado por cliente. Para experimentar a cópia manual por projeto, use o adapter correspondente:
 
@@ -52,8 +52,11 @@ Quem quiser experimentar o instalador pode seguir o [roteiro de teste comunitár
 | --- | --- | --- | --- |
 | Codex | [skills/adapters/codex](skills/adapters/codex) | `.agents/skills/<skill-name>/` | `$friday-flow` |
 | Claude Code | [skills/adapters/claude-code](skills/adapters/claude-code) | `.claude/skills/<skill-name>/` | `/friday-flow` |
+| Gemini CLI (experimental) | [skills/adapters/gemini-cli](skills/adapters/gemini-cli) | `.gemini/skills/friday-gemini-<name>/` | Peça `friday-gemini-flow` pelo nome |
 
-Copie cada pasta de skill **inteira**, incluindo seus recursos e avisos. Para explorar todos os exemplos, disponibilize as 19 pastas do adapter escolhido. Preserve conteúdo manual e resolva colisões antes de copiar. Depois, confira no cliente se as skills aparecem e se ele consegue ler seus recursos. Essa preparação manual ainda não equivale a suporte validado nas duas ferramentas.
+O Gemini CLI também descobre as skills Codex em `.agents/skills/`. Com os dois adapters presentes, peça a skill Gemini pelo nome; a seleção automática ainda não foi validada. Na execução observada, a descoberta de skills do projeto exigiu uma workspace confiável. O instalador seleciona os IDs lógicos `friday-*` com `--agent gemini-cli` e grava nomes Gemini distintos.
+
+Copie cada pasta de skill **inteira**, incluindo seus recursos e avisos. Para Gemini CLI, renomeie cada pasta de destino conforme o nome `friday-gemini-*` no frontmatter. Para explorar todos os exemplos, disponibilize as 19 pastas do adapter escolhido. Preserve conteúdo manual e resolva colisões antes de copiar. Depois, confira no cliente se as skills aparecem e se ele consegue ler seus recursos. Essa preparação manual ainda não equivale a comportamento validado em todos os clientes.
 
 Os prompts abaixo usam linguagem natural, prevista nos dois adapters. Se o cliente não descobrir uma skill, registre a pendência antes de seguir. O [catálogo](skills/core/catalog.md) detalha quais capacidades cada ramo requer; uma fonte existente e válida pode dispensar recriar a etapa que a produziu.
 

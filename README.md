@@ -6,9 +6,9 @@
 
 **From idea to product, one step at a time.**
 
-FRIDAY is a skills kit for Codex and Claude Code. It helps you understand a request, decide what to build, plan, implement, review, and check the outcome with the person responsible for the work. Specifications guide development (SDD), and human decision gates (HIL) keep scope and acceptance explicit. Plans and decisions stay in the repository so work can continue in another session.
+FRIDAY is a skills kit for Codex and Claude Code, with an experimental Gemini CLI adapter. It helps you understand a request, decide what to build, plan, implement, review, and check the outcome with the person responsible for the work. Specifications guide development (SDD), and human decision gates (HIL) keep scope and acceptance explicit. Plans and decisions stay in the repository so work can continue in another session.
 
-> **Current state:** The 19 skill contracts have local adapters for both clients. A documentary Codex pilot was accepted within its recorded scope; Claude Code client validation was deferred for lack of access. The local installer CLI and [interactive menu](docs/validation/FRIDAY-017-menu-acceptance.md) were accepted only in the recorded macOS temporary-root scope. Logic fixes received independent review with notes; later visual refinements were reviewed by the author. No release or real-client installation has been accepted. The examples below illustrate contracts, not validated application scenarios. See [execution state and limits](docs/plans/EXECUTION-STATE.md#client-validation-status).
+> **Current state:** The 19 skill contracts have local adapters for Codex, Claude Code, and experimental Gemini CLI. A documentary Codex pilot was accepted within its recorded scope; Claude Code client validation was deferred for lack of access. Gemini CLI discovery passed in a disposable project; activation, consent, and workflow behavior remain unverified. The local installer CLI and [interactive menu](docs/validation/FRIDAY-017-menu-acceptance.md) were accepted only in the recorded macOS temporary-root scope. Logic fixes received independent review with notes; later visual refinements were reviewed by the author. No release or real-client installation has been accepted. The examples below illustrate contracts, not validated application scenarios. See [execution state and limits](docs/plans/EXECUTION-STATE.md#client-validation-status).
 
 ## 00 / Choose a starting point
 
@@ -22,14 +22,17 @@ FRIDAY is a skills kit for Codex and Claude Code. It helps you understand a requ
 
 ## 01 / Prepare the client
 
-Open Codex or Claude Code at the root of the consuming project, with access to the files and tools the task requires. The skills provide instructions, references, and templates. Validation commands come from the consuming project.
+Open the selected client at the root of the consuming project, with access to the files and tools the task requires. The skills provide instructions, references, and templates. Validation commands come from the consuming project.
 
 | Client | Source in this kit | Destination in the consuming project | Explicit selection supported by the adapter |
 | --- | --- | --- | --- |
 | Codex | [skills/adapters/codex](skills/adapters/codex) | `.agents/skills/<skill-name>/` | `$friday-flow` |
 | Claude Code | [skills/adapters/claude-code](skills/adapters/claude-code) | `.claude/skills/<skill-name>/` | `/friday-flow` |
+| Gemini CLI (experimental) | [skills/adapters/gemini-cli](skills/adapters/gemini-cli) | `.gemini/skills/friday-gemini-<name>/` | Request `friday-gemini-flow` by name |
 
-For a manual project copy, copy each complete skill directory, including its resources and notices. Make all 19 directories of the chosen adapter available to explore every example. Preserve manual files and resolve collisions first. Then check whether the client discovers the skills and can read their resources. If discovery fails, record that open item before continuing. This manual preparation is not proof of support in both clients. The [catalog](skills/core/catalog.md) lists capabilities and dependencies. An existing valid artifact may satisfy a phase without recreating it.
+Gemini CLI also discovers Codex skills in `.agents/skills/`. With both adapters present, name the Gemini skill explicitly; automatic selection has not been validated. A trusted workspace is required for project skill discovery in the observed CLI run. The installer selects logical `friday-*` IDs with `--agent gemini-cli` and writes distinct Gemini names.
+
+For a manual project copy, copy each complete skill directory, including its resources and notices. For Gemini CLI, rename each destination directory to match its `friday-gemini-*` frontmatter name. Make all 19 directories of the chosen adapter available to explore every example. Preserve manual files and resolve collisions first. Then check whether the client discovers the skills and can read their resources. If discovery fails, record that open item before continuing. This manual preparation is not proof of behavior in every client. The [catalog](skills/core/catalog.md) lists capabilities and dependencies. An existing valid artifact may satisfy a phase without recreating it.
 
 The experimental installer can be exercised in a temporary project using the [community testing guide](docs/validation/FRIDAY-019-community-testing.md). A [local platform-matrix report](docs/validation/FRIDAY-018-installer-platform-matrix.md) records macOS arm64 and Linux Docker temporary-root checks; Linux amd64 was emulated. Independent review 01 rejected the initial matrix, and [review 02](docs/validation/evidence/FRIDAY-018-installer-platform-matrix/review-independent-02.md) approved the corrective round with notes. [HIL 3](docs/validation/FRIDAY-018-acceptance.md) accepted only that local scope. Windows, native Linux x64, real-client installation, and a published installation package remain unverified.
 

@@ -31,7 +31,7 @@ const heading = (number: string, title: string): void => {
   write(`\n${tone('36;1', `${number}  ${title.toUpperCase()}`)}\n${tone('2', '────────────────────────────────────────')}\n`);
 };
 const note = (label: string, value: string): void => { write(`${tone('32', '✓')} ${label.padEnd(10)} ${value}\n`); };
-const agentName = (agent: Agent): string => agent === 'codex' ? 'Codex' : 'Claude Code';
+const agentName = (agent: Agent): string => agent === 'codex' ? 'Codex' : agent === 'claude-code' ? 'Claude Code' : 'Gemini CLI';
 const actionName: Record<Action, string> = { install: 'Instalar', update: 'Atualizar', remove: 'Remover', list: 'Listar', doctor: 'Diagnosticar' };
 const changeName = { create: 'Adicionar', replace: 'Atualizar', remove: 'Remover', unchanged: 'Sem mudança', conflict: 'Conflito' } as const;
 const changeSymbol = { create: '+', replace: '↻', remove: '−', unchanged: '=', conflict: '!' } as const;
@@ -112,7 +112,7 @@ export async function wizard(execute: Execute, suggestedLanguage: Language): Pro
     note('Destino', scope === 'project' ? 'Projeto atual' : 'Diretório pessoal');
     heading('03', 'Clientes');
     const agents = await selectMany('Para quais clientes?', [
-      { label: 'Codex', value: 'codex' }, { label: 'Claude Code', value: 'claude-code' },
+      { label: 'Codex', value: 'codex' }, { label: 'Claude Code', value: 'claude-code' }, { label: 'Gemini CLI', value: 'gemini-cli' },
     ]) as Agent[];
     note('Clientes', agents.map(agentName).join(' + '));
     const cwd = process.cwd();

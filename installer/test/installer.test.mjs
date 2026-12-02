@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CliError, apply, prepare, recover } from '../dist/engine.js';
-import { expandSelection, safeRelative, validateCatalog } from '../dist/model.js';
+import { expandSelection, safeRelative, skillName, validateCatalog } from '../dist/model.js';
 import { resolveLanguage } from '../dist/locale.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -96,7 +96,7 @@ test('language precedence, invalid flags, and JSON prose stay canonical', async 
 
 test('adapter contracts remap core links and packaged Markdown resources resolve locally', async () => {
   const source = path.resolve(here, '..');
-  for (const agent of ['codex', 'claude-code']) {
+  for (const agent of ['codex', 'claude-code', 'gemini-cli']) {
     const adapter = path.resolve(source, '../skills/adapters', agent);
     for (const id of Object.keys(catalog.skills)) {
       const core = await readFile(path.resolve(source, '../skills/core/contracts', `${id}.md`), 'utf8');
@@ -104,6 +104,11 @@ test('adapter contracts remap core links and packaged Markdown resources resolve
       assert.equal(contract, core.replaceAll('../templates/', '../assets/').replaceAll('../profiles/', 'profiles/'), `${agent}/${id}`);
       const provenance = await readFile(path.join(adapter, id, 'references/provenance.md'), 'utf8');
       assert.match(provenance, /\| \[references\/language\.md\]\(\.\.\/references\/language\.md\) \| Original FRIDAY-020 work \|/u, `${agent}/${id}`);
+      if (agent === 'gemini-cli') {
+        const entry = await readFile(path.join(adapter, id, 'SKILL.md'), 'utf8');
+        assert.match(entry, new RegExp(`^name: ${skillName(agent, id)}$`, 'mu'));
+        assert.match(entry, /`ask_user`/u);
+      }
       const root = path.join(source, 'dist/payload', agent, id);
       const visit = async directory => {
         for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -251,7 +256,7 @@ await apply(o,await prepare(o));`;
 }));
 
 test('package has no generated source maps or missing notices', async () => {
-  for (const agent of ['codex', 'claude-code']) for (const skill of Object.values(catalog.skills)) {
+  for (const agent of ['codex', 'claude-code', 'gemini-cli']) for (const skill of Object.values(catalog.skills)) {
     assert.ok(skill.files[agent].some(x => x.path === 'SKILL.md'));
     for (const notice of skill.notices) assert.ok(skill.files[agent].some(x => x.path === notice));
     assert.ok(skill.files[agent].every(x => !x.path.endsWith('.map')));
@@ -332,6 +337,105 @@ test('doctor reports selected profile without running a client or writing state'
   const invalid = invoke(['doctor', ...args, '--profile', 'unknown']);
   assert.equal(invalid.code, 2);
   assert.deepEqual(await readdir(root), []);
+}));
+
+test('Gemini names, discovery destination, and state migration preserve prior clients', async () => temp(async root => {
+  assert.equal(skillName('gemini-cli', 'friday-triage'), 'friday-gemini-triage');
+  const args = (agent, command, extra = []) => [command, '--agent', agent, '--scope', 'project', '--cwd', root,
+    '--skill', 'friday-triage', ...extra];
+  const codex = invoke(args('codex', 'install', ['--yes']));
+  assert.equal(codex.code, 0);
+  assert.equal(codex.data.schemaVersion, 1);
+  const codexFile = path.join(root, '.agents/skills/friday-triage/SKILL.md');
+  const original = await readFile(codexFile);
+  const stateFile = path.join(root, '.friday/installer/state.json');
+  assert.equal(JSON.parse(await readFile(stateFile, 'utf8')).schemaVersion, 1);
+  const preview = invoke(args('gemini-cli', 'install', ['--dry-run']));
+  assert.equal(preview.code, 0);
+  assert.equal(preview.data.schemaVersion, 2);
+  assert.equal(JSON.parse(await readFile(stateFile, 'utf8')).schemaVersion, 1);
+  const gemini = invoke(args('gemini-cli', 'install', ['--yes']));
+  assert.equal(gemini.code, 0);
+  assert.equal(gemini.data.schemaVersion, 2);
+  const geminiFile = path.join(root, '.gemini/skills/friday-gemini-triage/SKILL.md');
+  assert.match(await readFile(geminiFile, 'utf8'), /name: friday-gemini-triage/u);
+  assert.deepEqual(await readFile(codexFile), original);
+  const state = JSON.parse(await readFile(stateFile, 'utf8'));
+  assert.equal(state.schemaVersion, 2);
+  assert.deepEqual(state.managedSkills.map(item => item.agent).sort(), ['codex', 'gemini-cli']);
+  const claude = invoke(args('claude-code', 'install', ['--yes']));
+  assert.equal(claude.code, 0);
+  assert.equal(JSON.parse(await readFile(stateFile, 'utf8')).schemaVersion, 2);
+  const removed = invoke(args('gemini-cli', 'remove', ['--yes']));
+  assert.equal(removed.code, 0);
+  assert.deepEqual(await readFile(codexFile), original);
+  assert.equal((await readdir(path.join(root, '.claude/skills'))).includes('friday-triage'), true);
+  assert.equal((await readdir(path.join(root, '.gemini/skills'))).includes('friday-gemini-triage'), false);
+}));
+
+test('Gemini manual destination blocks install without changing prior state', async () => temp(async root => {
+  const manual = path.join(root, '.gemini/skills/friday-gemini-triage');
+  await mkdir(manual, { recursive: true });
+  await writeFile(path.join(manual, 'SKILL.md'), 'manual\n');
+  const result = invoke(['install', '--agent', 'gemini-cli', '--scope', 'project', '--cwd', root,
+    '--skill', 'friday-triage', '--yes']);
+  assert.equal(result.code, 3);
+  assert.equal(result.data.changes[0].action, 'conflict');
+  assert.equal(await readFile(path.join(manual, 'SKILL.md'), 'utf8'), 'manual\n');
+  assert.equal((await readdir(root)).includes('.friday'), false);
+}));
+
+test('Gemini transaction failure restores v1 state and leaves Codex intact', async () => temp(async root => {
+  const codex = opts(root, 'install');
+  await apply(codex, await prepare(codex));
+  const stateFile = path.join(root, '.friday/installer/state.json');
+  const before = await readFile(stateFile);
+  const codexFile = path.join(root, '.agents/skills/friday-triage/SKILL.md');
+  const original = await readFile(codexFile);
+  const gemini = opts(root, 'install', { agents: ['gemini-cli'], testFault: phase => {
+    if (phase === 'destination') throw new Error('Gemini fault probe');
+  } });
+  const initial = await prepare(gemini);
+  await assert.rejects(() => apply(gemini, initial), /Gemini fault probe/u);
+  assert.deepEqual(await readFile(stateFile), before);
+  assert.deepEqual(await readFile(codexFile), original);
+  assert.equal((await readdir(path.join(root, '.gemini/skills'))).includes('friday-gemini-triage'), false);
+  assert.equal((await readdir(path.join(root, '.friday/installer'))).includes('journal.json'), false);
+}));
+
+test('Gemini doctor keeps discovery unverified', async () => temp(async root => {
+  const result = invoke(['doctor', '--agent', 'gemini-cli', '--scope', 'project', '--cwd', root]);
+  assert.equal(result.code, 0);
+  assert.ok(result.data.diagnostics.some(item => item.id === 'gemini-cli-discovery' && item.status === 'unverified'));
+  assert.deepEqual(await readdir(root), []);
+}));
+
+test('Gemini update replaces only its owned payload', async () => temp(async root => {
+  const packageRoot = await clonePackage(root);
+  const target = path.join(root, 'target'); await mkdir(target);
+  const packageCli = path.join(packageRoot, 'dist/cli.js');
+  const run = (command, agent) => {
+    const result = spawnSync(process.execPath, [packageCli, command, '--agent', agent,
+      '--scope', 'project', '--cwd', target, '--skill', 'friday-triage', '--yes', '--json'], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  run('install', 'codex'); run('install', 'gemini-cli');
+  const codexFile = path.join(target, '.agents/skills/friday-triage/SKILL.md');
+  const codexBefore = await readFile(codexFile);
+  const geminiFile = path.join(target, '.gemini/skills/friday-gemini-triage/SKILL.md');
+  const payloadFile = path.join(packageRoot, 'dist/payload/gemini-cli/friday-triage/SKILL.md');
+  const revised = Buffer.concat([await readFile(payloadFile), Buffer.from('\n<!-- Gemini update probe -->\n')]);
+  await writeFile(payloadFile, revised);
+  const catalogFile = path.join(packageRoot, 'dist/catalog.json');
+  const localCatalog = JSON.parse(await readFile(catalogFile, 'utf8'));
+  const entry = localCatalog.skills['friday-triage'].files['gemini-cli'].find(item => item.path === 'SKILL.md');
+  entry.sha256 = hash(revised); entry.size = revised.length;
+  await writeFile(catalogFile, `${JSON.stringify(localCatalog, null, 2)}\n`);
+  const updated = run('update', 'gemini-cli');
+  assert.equal(updated.changes[0].action, 'replace');
+  assert.deepEqual(await readFile(geminiFile), revised);
+  assert.deepEqual(await readFile(codexFile), codexBefore);
 }));
 
 test('invalid state and existing lock block writes while preserving bytes', async () => temp(async root => {

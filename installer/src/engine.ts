@@ -4,7 +4,7 @@ import { copyFile, lstat, mkdir, readFile, readdir, realpath, rename, rm, writeF
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agents, expandSelection, fileHash, payloadDigest, safeRelative, safeSegment, sha256, stateSchema, validateCatalog } from './model.js';
+import { agents, expandSelection, fileHash, payloadDigest, safeRelative, safeSegment, sha256, skillName, stateSchema, validateCatalog } from './model.js';
 import type { Action, Agent, Catalog, ManagedSkill, Scope, State } from './model.js';
 
 export class CliError extends Error { constructor(message: string, public readonly exitCode: number) { super(message); } }
@@ -101,7 +101,8 @@ async function verifyPayload(catalog: Catalog, agent: Agent, id: string): Promis
 }
 function destination(root: string, agent: Agent, id: string): string {
   safeSegment(id);
-  return path.join(root, agent === 'codex' ? '.agents' : '.claude', 'skills', id);
+  const parent = agent === 'codex' ? '.agents' : agent === 'claude-code' ? '.claude' : '.gemini';
+  return path.join(root, parent, 'skills', skillName(agent, id));
 }
 async function loadState(root: string, scope: Scope): Promise<{ state: State; bytes: Buffer | null }> {
   const file = path.join(root, stateName, 'state.json');
@@ -399,7 +400,8 @@ export async function apply(options: Options, initial: Awaited<ReturnType<typeof
     for (const op of ops) if (op.action !== 'remove') await copyPayload(catalog, op.agent, op.skillId, path.join(txn, 'stage', op.agent, op.skillId));
     options.testFault?.('staged');
     const now = new Date().toISOString();
-    const next: State = { ...state, generation: state.generation + 1, kitVersion: catalog.kitVersion, catalogDigest: plan.catalogDigest,
+    const next: State = { ...state, schemaVersion: state.schemaVersion === 2 || ops.some(op => op.agent === 'gemini-cli') ? 2 : 1,
+      generation: state.generation + 1, kitVersion: catalog.kitVersion, catalogDigest: plan.catalogDigest,
       managedSkills: state.managedSkills.filter(x => !ops.some(op => op.agent === x.agent && op.skillId === x.skillId)) };
     for (const op of ops) if (op.action !== 'remove') {
       const previous = state.managedSkills.find(x => x.agent === op.agent && x.skillId === op.skillId);

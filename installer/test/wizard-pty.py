@@ -135,6 +135,21 @@ def main() -> None:
         assert (target / ".friday/installer/state.json").is_file()
         assert not (home / ".agents").exists() and not (home / ".claude").exists()
 
+        gemini_install = [
+            ("q para sair", "1"),
+            ("q para sair", "1"),
+            ("q para sair", "3"),
+            ("q para sair", "1"),
+            ("q para sair", "4"),
+            ("Aplicar exatamente esta prévia? [s/N] ", "s"),
+        ]
+        code_gemini, transcript_gemini = session(target, home, gemini_install, "Gemini install")
+        assert code_gemini == 0, transcript_gemini
+        assert "Gemini CLI / friday-review-design" in clean(transcript_gemini, target, home)
+        assert (target / ".gemini/skills/friday-gemini-review-design/SKILL.md").is_file()
+        assert (target / ".agents/skills/friday-review-design/SKILL.md").is_file()
+        assert (target / ".claude/skills/friday-review-design/SKILL.md").is_file()
+
         cancel = [
             ("q para sair", "1"),
             ("q para sair", "1"),
@@ -276,6 +291,7 @@ def main() -> None:
         assert not (home / ".agents").exists() and not (home / ".claude").exists()
 
         print("wizard PTY: install bundle design for both clients: PASS")
+        print("wizard PTY: Gemini installation preserves Codex and Claude Code: PASS")
         print("wizard PTY: cancel individual skill before apply: PASS")
         print("wizard PTY: skill description and requirements: PASS")
         print("wizard PTY: Ctrl-C cancels with exit 130: PASS")

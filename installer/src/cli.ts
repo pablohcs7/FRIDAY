@@ -9,6 +9,7 @@ import { wizard } from './wizard.js';
 import { humanReason, humanToken, resolveLanguage, tr } from './locale.js';
 import type { Language } from './locale.js';
 import type { Options, Plan } from './engine.js';
+import { agents as supportedAgents } from './model.js';
 import type { Agent, Scope } from './model.js';
 
 const append = (value: string, previous: string[]): string[] => [...previous, value];
@@ -31,8 +32,9 @@ const wantsJson = process.argv.includes('--json');
 let language: Language = resolveLanguage(undefined);
 function output(command: string, status: string, plan: unknown, diagnostics: unknown[], recovery: unknown = null): void {
   emitted = true;
-  const envelope = { schemaVersion: 1, command, scope: (plan as { scope?: string } | null)?.scope ?? null,
-    agents: (plan as { agents?: string[] } | null)?.agents ?? [], catalogVersion: (plan as { catalogVersion?: number } | null)?.catalogVersion ?? null,
+  const planAgents = (plan as { agents?: string[] } | null)?.agents ?? [];
+  const envelope = { schemaVersion: planAgents.includes('gemini-cli') ? 2 : 1, command, scope: (plan as { scope?: string } | null)?.scope ?? null,
+    agents: planAgents, catalogVersion: (plan as { catalogVersion?: number } | null)?.catalogVersion ?? null,
     status, plan, changes: (plan as { changes?: unknown[] } | null)?.changes ?? [], diagnostics, recovery };
   if (wantsJson) process.stdout.write(`${JSON.stringify(envelope)}\n`);
   else {
@@ -62,7 +64,7 @@ async function run(command: Options['command'], raw: Record<string, unknown>, ex
   if (scope !== 'project' && scope !== 'user') throw new CliError('--scope project|user is required', 2);
   if (scope === 'user' && raw.cwd) throw new CliError('--cwd applies only to project scope', 2);
   const agents = (raw.agent as string[] | undefined) ?? [];
-  if (agents.some(a => a !== 'codex' && a !== 'claude-code')) throw new CliError('invalid --agent', 2);
+  if (agents.some(a => !supportedAgents.includes(a as Agent))) throw new CliError('invalid --agent', 2);
   const options: Options = { command, scope: scope as Scope, cwd: String(raw.cwd ?? process.cwd()), agents: agents as Agent[],
     skills: (raw.skill as string[] | undefined) ?? [], bundles: (raw.bundle as string[] | undefined) ?? [],
     dryRun: Boolean(raw.dryRun), yes: Boolean(raw.yes), recover: Boolean(raw.recover) };

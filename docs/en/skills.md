@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../../skills/README.md) · [Language index](README.md)
 
-The instructional kit has **19 shared contracts and 19 entries for each client, Codex and Claude Code**. Local trees passed static metadata, resource, and parity checks. A documentary Codex scope was accepted in FRIDAY-008; Claude Code validation was deferred. FRIDAY-004 was accepted for versioning and publication in FRIDAY-005. These decisions do not establish every contract in both clients. The FRIDAY-020 English migration is under way; its independent semantic review remains pending.
+The instructional kit has **19 shared contracts and 19 entries for each client, Codex, Claude Code, and experimental Gemini CLI**. Local trees passed static metadata, resource, and parity checks. A documentary Codex scope was accepted in FRIDAY-008; Claude Code validation was deferred. FRIDAY-004 was accepted for versioning and publication in FRIDAY-005. These decisions do not establish every contract in both clients. The FRIDAY-020 English migration is under way; its independent semantic review remains pending.
 
 ## Where each part lives
 
@@ -11,7 +11,7 @@ The instructional kit has **19 shared contracts and 19 entries for each client, 
 - [References](../../skills/core/references): HIL, state/recovery, and quality/independence, loaded by context.
 - [Conditional profiles](../../skills/core/profiles/catalog.md): TypeScript, React web, forms, and other relevant technical guidance, copied only into applicable skill trees, with explicit combination and validation limits.
 - [Templates](../../skills/core/templates): consumer artifacts, including a documentary JSON example without an executable schema or helper.
-- [Codex adapter](../../skills/adapters/codex) and [Claude Code adapter](../../skills/adapters/claude-code): self-contained local resources per skill.
+- [Codex adapter](../../skills/adapters/codex), [Claude Code adapter](../../skills/adapters/claude-code), and [Gemini CLI adapter](../../skills/adapters/gemini-cli): self-contained local resources per skill.
 - [Content provenance](research/CONTENT-PROVENANCE.md) and [historical content checks](../validation/FRIDAY-004-content-checks.md).
 
 Adapters contain reconciled copies of the core; there is no maintained skill generator. The local CLI and menu received HIL 3 only for their recorded macOS temporary-root scopes in FRIDAY-017. No real-client installation was accepted. Each skill carries only its needed contract and resources, with no runtime dependency on the FRIDAY clone, upstream repositories, symlinks, or sibling directories. Metadata uses only `name` and `description`; host-specific text lives in the entry. No tool preauthorization, hooks, or client settings are embedded.

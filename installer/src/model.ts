@@ -3,8 +3,11 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 
-export const agents = ['codex', 'claude-code'] as const;
+export const agents = ['codex', 'claude-code', 'gemini-cli'] as const;
 export type Agent = (typeof agents)[number];
+export function skillName(agent: Agent, id: string): string {
+  return agent === 'gemini-cli' ? `friday-gemini-${id.replace(/^friday-/u, '')}` : id;
+}
 export const scopes = ['project', 'user'] as const;
 export type Scope = (typeof scopes)[number];
 export type Action = 'create' | 'replace' | 'remove' | 'unchanged' | 'conflict';
@@ -13,10 +16,10 @@ const fileSchema = z.strictObject({ path: z.string(), sha256: z.string().regex(/
 const skillSchema = z.strictObject({
   id: z.string(), description: z.string(), requires: z.array(z.string()), requiresWhen: z.array(z.string()),
   sourceRevision: z.string(), license: z.string(), notices: z.array(z.string()),
-  files: z.strictObject({ codex: z.array(fileSchema), 'claude-code': z.array(fileSchema) }),
+  files: z.strictObject({ codex: z.array(fileSchema), 'claude-code': z.array(fileSchema), 'gemini-cli': z.array(fileSchema) }),
 });
 export const catalogSchema = z.strictObject({
-  catalogVersion: z.literal(1), kitVersion: z.string(), skills: z.record(z.string(), skillSchema),
+  catalogVersion: z.literal(2), kitVersion: z.string(), skills: z.record(z.string(), skillSchema),
   bundles: z.record(z.string(), z.array(z.string())), profiles: z.array(z.string()),
   agentAdapters: z.array(z.enum(agents)), requirements: z.array(z.string()),
 });
@@ -28,10 +31,10 @@ const managedSkill = z.strictObject({
   installedFiles: z.array(stateFile), installedAt: z.string(), updatedAt: z.string(),
 });
 export const stateSchema = z.strictObject({
-  schemaVersion: z.literal(1), generation: z.number().int().nonnegative(), kitVersion: z.string(),
+  schemaVersion: z.union([z.literal(1), z.literal(2)]), generation: z.number().int().nonnegative(), kitVersion: z.string(),
   catalogDigest: z.string().regex(/^[a-f0-9]{64}$/), scope: z.enum(scopes), installationId: z.string(),
   managedSkills: z.array(managedSkill),
-});
+}).refine(state => state.schemaVersion === 2 || state.managedSkills.every(item => item.agent !== 'gemini-cli'), 'Gemini requires state schemaVersion 2');
 export type State = z.infer<typeof stateSchema>;
 export type ManagedSkill = z.infer<typeof managedSkill>;
 

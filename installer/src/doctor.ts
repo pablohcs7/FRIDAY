@@ -26,7 +26,7 @@ export async function diagnose(catalog: Catalog, agents: Agent[], profiles: stri
   checks.push({ id: 'node', status: nodeCompatible ? 'found' : 'incompatible', required: true, observed: process.version,
     reason: nodeCompatible ? 'current runtime' : 'candidate range: Node 24.14+ or 26' });
   for (const agent of agents) {
-    const binary = agent === 'codex' ? 'codex' : 'claude';
+    const binary = agent === 'codex' ? 'codex' : agent === 'claude-code' ? 'claude' : 'gemini';
     const found = await onPath(binary);
     checks.push({ id: `${agent}-binary`, status: found ? 'found' : 'missing', required: false,
       ...(found ? { observed: found } : {}), reason: found ? 'binary found; version, discovery, and authentication unverified' : 'binary not found on PATH' });

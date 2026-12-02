@@ -1,56 +1,54 @@
 # friday-design-solution
 
-## Acionamento
+## Trigger
 
-Desenhar TechSpec rastreável a PRD aprovado e código atual; decomposição em tasks pertence a plan-tasks e implementação exige autorização.
+Design a TechSpec traceable to an approved PRD and current code. Task decomposition belongs to plan-tasks; implementation requires authorization.
 
-- Exemplo positivo: “Desenhe a solução técnica deste PRD aprovado.”
-- Fora deste contrato: “Crie novos requisitos de produto sem validar o recorte.”
+- Positive example: “Design the technical solution for this approved PRD.”
+- Outside this contract: “Create new product requirements without validating the slice.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-PRD aprovado, decisões, contratos/código atuais, restrições e perfis pertinentes.
+Approved PRD, decisions, current contracts and code, constraints, and applicable profiles.
 
-techspec.md com decisões/alternativas, componentes, contratos/dados, testes, riscos, observabilidade e rollout pertinentes.
+Own `techspec.md` with decisions and alternatives, components, contracts and data, tests, risks, observability, and relevant rollout.
 
-## Procedimento
+## Procedure
 
-1. Confira PRD, autorização de planejamento, código atual e TechSpec anterior. Preserve IDs; plano histórico de outra feature não comprova comportamento implementado.
-2. Mapeie cada obrigação a consequência técnica, componente/interface e validação. Inspecione callers, dados, erros, concorrência e configuração atingidos; escolha mudança mínima coerente.
-3. Reutilize arquitetura/UI e selecione perfil condicional com motivo e versões. Consulte docs oficiais para APIs/compatibilidade; candidato sem execução não se torna integração comprovada.
-4. Documente alternativas reais, impactos materiais, segurança, migrations e reversão. Decisão material aberta vai ao humano com proposta; sem credencial/serviço, registre cenário e evidência faltante.
-5. Defina comandos reais ou bloqueios, baseline e testes proporcionais, incluindo visual/manual pertinente. No concept-design, detalhe alterações por arquivo e encaminhe revisão de projeto com tasks.
-6. Encaminhe a plan-tasks; HIL 2 recebe TechSpec + DAG + tasks já concretos. Não implemente nem trate documento técnico isolado como autorização de execução.
+1. Check the PRD, planning authorization, current code, and any prior TechSpec. Preserve IDs; a historical plan for another feature does not prove implemented behavior.
+2. Map every obligation to a technical consequence, component or interface, and verification. Inspect affected callers, data, errors, concurrency, and configuration; choose the smallest coherent change.
+3. Reuse architecture and UI and select conditional profiles with reasons and versions. Consult official documentation for APIs and compatibility; an unexecuted candidate is not a proven integration.
+4. Document real alternatives, material impacts, security, migrations, and reversal. Bring an open material decision to the human with a proposal; without a credential or service, record the missing scenario and evidence.
+5. Define actual commands or blockers, baseline, and proportional tests, including applicable visual/manual checks. At concept-design level, detail changes by file and route a design review with tasks.
+6. Route to plan-tasks. HIL 2 receives a concrete TechSpec, DAG, and tasks. Do not implement or treat a standalone technical document as execution authorization.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- DAG e contratos de tasks: `friday-plan-tasks`.
-- revisão aprofundada de projeto: `friday-review-design`.
+- DAG and task contracts: `friday-plan-tasks`.
+- In-depth design review: `friday-review-design`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
+- Only when TypeScript, web, forms, backend, or data is in scope: [profile catalog](profiles/catalog.md); load only applicable profiles. Reuse the consuming project's stack and do not treat fixtures as universal defaults.
+- When the contract chooses a NestJS API with MongoDB/Mongoose documents: also load [mongodb-mongoose](profiles/mongodb-mongoose.md) with `nestjs-api`; do not assume fixture persistence or topology in consuming projects.
+- For Expo/React Native, load [expo-mobile](profiles/expo-mobile.md); check SDK, native modules, and target platform without inferring web UI or Kotlin.
+- For native Kotlin/Jetpack Compose Android, load [android-native](profiles/android-native.md); check Gradle, AGP, Kotlin, and SDK without inferring Expo or web UI.
 
-- Somente quando o escopo selecionar TypeScript/web/formulários/backend/dados: [catálogo de perfis](profiles/catalog.md); carregue apenas os perfis pertinentes. Reuse a stack do consumidor e não trate as fixtures como default universal.
-- Quando o contrato selecionar API NestJS com documentos MongoDB/Mongoose: carregue também [mongodb-mongoose](profiles/mongodb-mongoose.md) junto de `nestjs-api`; não presuma persistência ou topologia de fixture em projetos consumidores.
+## Supporting outputs
 
-- Quando o escopo selecionar Expo/React Native, carregue [expo-mobile](profiles/expo-mobile.md); verifique SDK, módulos nativos e plataforma alvo sem inferir UI web ou Kotlin.
-- Quando o escopo selecionar Android nativo Kotlin/Jetpack Compose, carregue [android-native](profiles/android-native.md); confira Gradle/AGP/Kotlin/SDK e não infira Expo ou UI web.
-
-## Saídas de apoio
-
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [techspec.md](../assets/techspec.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Cobertura integral do PRD e dependências/efeitos claros; testes com comandos/ambiente ou impedimentos, decisões materiais resolvidas antes da execução.
+The PRD is fully covered, dependencies and effects are clear, tests have commands and environment or explicit blockers, and material decisions are resolved before execution.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

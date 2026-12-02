@@ -1,23 +1,23 @@
-# Adoção — {{projectId}}
+# Adoption — {{projectId}}
 
-## Estado observado
+## Observed state
 
-Raiz e instruções; arquitetura, UI/tokens, manifests/lock, ferramentas, comandos reais e alterações manuais. Registrar fonte e data; não incluir segredos.
+Root and instructions; architecture, UI/tokens, manifests/lockfile, tools, actual commands, and manual changes. Record source and date without secrets.
 
-## Mapa de destinos
+## Destination map
 
-| Artefato | Destino canônico existente ou escolhido | Dono |
+| Artifact | Existing or chosen canonical destination | Owner |
 | --- | --- | --- |
 | {{artifact}} | {{path}} | {{owner}} |
 
-Sem fonte duplicada ou migração por preferência.
+Do not duplicate sources or migrate by preference alone.
 
-## Lacunas e proposta
+## Gaps and proposal
 
-| Necessidade | Evidência | Patch proposto | Efeito e reversão | Autorização |
+| Need | Evidence | Proposed patch | Effect and reversal | Authorization |
 | --- | --- | --- | --- | --- |
 | {{need}} | {{source}} | {{patch}} | {{impact}} | {{decision}} |
 
-## Evidências e continuidade
+## Evidence and continuity
 
-Checks antes/depois, limitações e próximo passo. Não regenerar o projeto nem instalar o catálogo inteiro por efeito da adoção.
+Before/after checks, limits, and next step. Do not regenerate the project or install the entire catalog as a side effect of adoption.

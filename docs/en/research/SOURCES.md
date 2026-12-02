@@ -1,0 +1,110 @@
+<a id="fontes-e-definicoes-do-friday"></a>
+
+> **English translation of the [Portuguese original](../../research/SOURCES.md).** Dates, approvals, source revisions, and validation limits describe the original record; this translation is not new evidence.
+
+# FRIDAY sources and definitions
+
+<a id="estado-deste-registro"></a>
+## Status of this record
+
+This document preserves the choices confirmed by the maintainer and the references of the initial planning. FRIDAY-003 deepened the documentary study of the two frozen revisions and produced the maintainer-approved design specification in 07/11/2026, in the decisions HIL-003-01 to 07. FRIDAY-004 materialized the 19 contracts and 38 local content entries, with references/templates and static checks, and was accepted for versioning/publication in FRIDAY-005. The Codex documentary pilot and its checkpoint retest were executed in FRIDAY-008 and accepted by the maintainer in the observed scope; Claude was explicitly delayed due to lack of access. FRIDAY-012 implemented and had accepted the first web fixture, with local types/build/tests and independent review. In FRIDAY-013, after the maintainer's authorization to use the already active Docker, the fixture passed typecheck/build and 9/9 integrated HTTP/persistence tests against PostgreSQL 18.6; migration run/revert also passed. R-013-04 approved the revision of the artifacts with a resolved editorial note, and the maintainer approved HIL 3 in the registered scope. FRIDAY-014 passed the frozen installation, typecheck/build and offline/integrated tests against MongoDB 8.0.34 in the local scope; the independent review follow-up approved the P3 corrections, and HIL-014-ACCEPT-001 accepted the observed local scope. Validation remains local and does not generalize to production, other versions or platforms. The scopes and limits are in the corresponding reports. Documentary reference, declared compatibility and practical validation are different evidence. Delivery and its limits are in [provenance](CONTENT-PROVENANCE.md) and [Content validation](../../validation/FRIDAY-004-content-checks.md).
+
+The current package is in [KIT-SPECIFICATION](KIT-SPECIFICATION.md): approved catalog of 19 skills, contracts, state/HIL and decisions HIL-003-01 to 07. Evidence and details: [Study and matrix](UPSTREAM-STUDY.md), [Dependencies](DEPENDENCIES.md), [profiles](TECHNICAL-PROFILES.md), [installation](INSTALLER-SPECIFICATION.md), [source manifest](../../research/source-manifest.json) and [snapshot npm](../../research/dependency-snapshot.json). Acceptance adds the design decisions registered in the specification and preserves the confirmed definitions below; candidate libraries and observed combinations do not become selected versions or verified integrations.
+
+FRIDAY-015 preparation consulted [Expo SDK 58 documentation](https://docs.expo.dev/versions/v58.0.0/), [Project creation](https://docs.expo.dev/get-started/create-a-project/), [Development builds](https://docs.expo.dev/develop/development-builds/introduction/), [package compatibility and CLI](https://docs.expo.dev/more/expo-cli/), [Expo Router](https://docs.expo.dev/versions/v58.0.0/sdk/router/), [SQLite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/) and [Jest tests](https://docs.expo.dev/develop/unit-testing/) on 10/11/2026, as well as npm metadata to fix a specific proposal. Expo recommends keeping the SDK and its modules in compatible versions; the SDK documentation informs React Native 0.88 and React 19.3 and recommends Router/SQLite versions. The SDK table lists Node 22.13.x; `expo@58` accepts Node 24 from 24.3. The proposal limits real app proof to a locally configured arm64 Android; iOS requires full Xcode and remains outside current practical validation. See [FRIDAY-015](../../specs/FRIDAY-015-expo-mobile-profile.md); the later fixture installed packages and passed checks documented in [FRIDAY-015](../../validation/FRIDAY-015-expo-mobile-profile.md); Android build and interaction in the AVD were exercised after HIL-015-NET-002; HIL-015-ACCEPT-001 accepted the observed scope. See the report for intermediate failures, combination and limits.
+
+FRIDAY-016 consulted in 11/11/2026 [AGP 9.2](https://developer.android.com/build/releases/agp-9-2-0-release-notes), [Kotlin integrated in AGP 9](https://developer.android.com/build/migrate-to-built-in-kotlin), [Compose BOM](https://developer.android.com/develop/ui/compose/bom), [Compose Compiler](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler), [state](https://developer.android.com/develop/ui/compose/state-saving), [Compose tests](https://developer.android.com/develop/ui/compose/testing), [AndroidX Test](https://developer.android.com/jetpack/androidx/releases/test), [SDK auto-download](https://developer.android.com/studio/intro/update) and [Gradle checksums](https://gradle.org/release-checksums/). HIL-016-EXEC-001 only authorized the local Kotlin/Compose fixture with network/SDK/AVD limits. Build, unit tests, instrumentation and interaction in the AVD passed the combination of [report](../../validation/FRIDAY-016-android-native-profile.md); intermediate failures and limits remain explicit. [HIL-016-ACCEPT-001](../../validation/FRIDAY-016-acceptance.md) only accepted the observed local combination; this work does not extend the Expo acceptance nor prove client Claude or production.
+
+FRIDAY-017 consulted on 11–12/11/2026 [Node release cycle](https://nodejs.org/en/about/previous-releases), [filesystem documentation](https://nodejs.org/api/fs.html) and [Test runner](https://nodejs.org/api/test.html), [Commander 15](https://github.com/tj/commander.js/releases), [yaml](https://github.com/eemeli/yaml/releases) and [Clack](https://github.com/bombshell-dev/clack/blob/main/packages/prompts/README.md) documentation, as well as npm metadata of candidate versions. HIL-017-EXEC-001 authorized option A of [package](../../specs/FRIDAY-017-installer-cli.md). The local CLI package was implemented, resolved lock and passed typecheck/build/24 tests on macOS arm64 and temporary directories, as per [report](../../validation/FRIDAY-017-installer-cli.md). [HIL-017-ACCEPT-001](../../validation/FRIDAY-017-acceptance.md) accepted only this scope, and [R-017-03](../../validation/evidence/FRIDAY-017-installer-cli/review-independent-03.md) approved the last fix with notes. Documentation and metadata do not prove Windows/Linux, Claude discovery, distributed package or future absence of advisories.
+
+<a id="bases-do-estudo"></a>
+## Study bases
+
+|Base|Consulted review|Intended use|
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+|[Vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit/tree/21b71b68679c11184f49c23168852014bf6dde8b)|`21b71b68679c11184f49c23168852014bf6dde8b`|Discovery, product planning, bootstrap and adoption of existing projects.|
+|[agents-instructions](https://github.com/ColibriAgile/agents-instructions/tree/9c8ca3b1baca119aa2c2f6ded46454530d3e587a)|`9c8ca3b1baca119aa2c2f6ded46454530d3e587a`|SDD, HIL bundle, specifications, tasks, review, checkpoints and recovery.|
+
+Both repositories have MIT license on the consulted revisions: [Matheus Gomes, 2026](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/LICENSE) and [Douglas Cunha, 2025](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/LICENSE). FRIDAY-003 did not incorporate its skills or executable code. FRIDAY-004 adapted contracts, references and templates according to the approved design, with file-based origin and complete MIT notices in the core and local outputs. No upstream executable code was incorporated. Subsequent incorporations should preserve applicable attributions/notices and verify the licenses of external components. The maintainer chose MIT for the own content in FRIDAY-005, preserving the notices from both bases; see [LICENSE](../../../LICENSE).
+
+The flow map and the reuse/adapt/replace/exclude matrix were produced in FRIDAY-003, with origin and justification. The specification was approved in HIL; execution remains dependent on a concrete authorized task, as per HIL-003-07. The bases remain frozen in these revisions; additional queries to current dependencies were logged separately, without changing the comparison target.
+
+<a id="decisoes-confirmadas"></a>
+## Confirmed decisions
+
+|Theme|Definition|
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|Name|FRIDAY, in honor of Marvel's F.R.I.D.A.Y.|
+|Organization|Own repository and separate skills kit.|
+|Initial agents|Codex and Claude Code.|
+|Future scope|Discovery, planning, creation, execution, review, corrections, acceptance and resumption; new products and existing projects.|
+|Dependencies|Independent core, with external tools and conditional integrations.|
+|Human decisions|HIL according to the Colibri concept, preserving valid authorizations and explicitly handling material changes.|
+|History|Save specifications, decisions, plans and completed evidence instead of removing them automatically. Current durable code, tests and documentation establish the implemented behavior.|
+|Jira|It will not be a requirement of the flow.|
+|Technologies|Preferences by profile, activated by the need of the product and respecting the existing stack.|
+|Existing UI|Reuse components, tokens, visual references and available conventions.|
+|UI absent|Develop a consistent provisional appearance, with components necessary to the scope and complete states, until receiving a definitive visual direction.|
+|Web without a component base|Mantine + styled-components.|
+|Web forms|React Hook Form + Zod + `@hookform/resolvers`; do not add `@mantine/form` by default.|
+|Kotlin|Native Android; Kotlin backend and Kotlin Multiplatform were not selected.|
+|Installer|Dedicated CLI targeted at Windows, macOS and Linux, responsible for the skills and the diagnosis of prerequisites.|
+|Publication|Public development status on GitHub authorized on FRIDAY-005; does not equate to validated release or practical support.|
+
+<a id="participacao-humana"></a>
+### Human participation
+
+Preserve the process level screening (HIL 0), product approval (HIL 1), technical solution and execution approval (HIL 2) and final acceptance (HIL 3). Exceptions, reservations, visual review and the additional concept and design gates belong to the relevant cases and levels of the flow. Do not activate an autonomous approval mode by inference. The detailed contract will be defined in the skills specification.
+
+<a id="estilizacao-web"></a>
+### Web styling
+
+Mantine provides ready-made components and a theme. styled-components will be used in custom layouts and components, sharing tokens. To change internal Mantine components, prioritize theme, variants, and Styles API. Mantine documentation recommends CSS Modules for styling and records limits on styled-components selectors in elements rendered by portals. [Style compatibility](https://mantine.dev/styles/css-modules/), [Styles API](https://mantine.dev/styles/styles-api/), [Next.js](https://mantine.dev/guides/next/).
+
+Controlled fields will be connected to the React Hook Form by `Controller` or `useController` as needed. Zod will be integrated by `zodResolver` from the resolver package. Check input and output types, empty fields and callbacks in the actually used version. [Controller](https://react-hook-form.com/docs/usecontroller/controller), [resolvers](https://github.com/react-hook-form/resolvers).
+
+<a id="perfis-tecnicos-confirmados-e-bibliotecas-propostas"></a>
+## Confirmed technical profiles and proposed libraries
+
+The presence in this table does not install or make a dependency mandatory. The versions and examples must be resolved, tested and registered in the task that implements each profile. The libraries below are proposed documentation; the chosen technologies and the web preference described above have already been confirmed.
+
+|Profile|Proposed technologies and libraries|Reference source|
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|Base|Strict TypeScript, pnpm and Git; ESLint, typescript-eslint, Prettier and Zod.|[TypeScript](https://www.typescriptlang.org/), [pnpm](https://pnpm.io/), [Git](https://git-scm.com/), [Zod](https://zod.dev/)|
+|Web|React, Next.js, Mantine, styled-components and Lucide.|[React](https://react.dev/), [Next.js](https://nextjs.org/docs), [Mantine](https://mantine.dev/getting-started/), [styled-components](https://styled-components.com/docs), [Lucide](https://lucide.dev/)|
+|Forms|React Hook Form, Zod and `@hookform/resolvers`.|[React Hook Form](https://react-hook-form.com/), [resolvers](https://github.com/react-hook-form/resolvers)|
+|Interactive data and tables|TanStack Query for remote state on the client; TanStack Table when the table complexity justifies it.|[Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Table](https://tanstack.com/table/latest/docs/overview)|
+|Backend|NestJS and its relevant integrations; class-validator and class-transformer in the DTO profile with ValidationPipe.|[NestJS](https://docs.nestjs.com/), [validation](https://docs.nestjs.com/techniques/validation)|
+|Relational data|PostgreSQL, TypeORM, pg and `@nestjs/typeorm` in NestJS applications.|[PostgreSQL](https://www.postgresql.org/docs/), [TypeORM](https://github.com/typeorm/typeorm)|
+|Document data|MongoDB, Mongoose and `@nestjs/mongoose` in NestJS applications.|[MongoDB in NestJS](https://docs.nestjs.com/techniques/mongodb)|
+|Mobile|Expo and React Native; Expo Router, SecureStore, SQLite and native modules as needed.|[Expo Libraries](https://docs.expo.dev/workflow/using-libraries/)|
+|Native Android|Kotlin, Jetpack Compose, Material 3 and AndroidX; coroutines/Flow, Room, DataStore, WorkManager and Hilt when necessary. Retrofit/OkHttp and kotlinx.serialization for the relevant network contracts.|[Compose](https://developer.android.com/compose), [Kotlin](https://kotlinlang.org/docs/home.html), [Retrofit](https://github.com/lysine-dev/retrofit), [OkHttp](https://github.com/lysine-dev/okhttp)|
+|Infrastructure|AWS and Docker; AWS SDK for JavaScript v3 with clients of the effectively chosen services; Docker Compose for applicable environments.|[AWS SDK](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html), [Compose](https://docs.docker.com/compose/)|
+|Messaging|RabbitMQ; `@nestjs/microservices`, amqplib and amqp-connection-manager in the NestJS profile.|[RabbitMQ on NestJS](https://docs.nestjs.com/microservices/rabbitmq)|
+|Cache and jobs|Redis; redis for direct access, NestJS cache integration with Keyv. BullMQ and `@nestjs/bullmq` only for jobs that justify this choice; distinguish its role from RabbitMQ in the technical HIL.|[node-redis](https://redis.io/docs/latest/develop/clients/nodejs/), [cache](https://docs.nestjs.com/techniques/caching), [jobs](https://docs.nestjs.com/techniques/queues)|
+|Validation|Vitest and Testing Library on the web; Playwright in the relevant flows; NestJS testing tools; jest-expo and React Native Testing Library on mobile; Kotlin/Compose tests on Android. Testcontainers for integrations that need isolated services. Preserve compatible existing runners.|[Next.js tests](https://nextjs.org/docs/app/guides/testing), [Expo tests](https://docs.expo.dev/develop/unit-testing/), [Compose tests](https://developer.android.com/develop/ui/compose/testing), [Testcontainers](https://node.testcontainers.org/)|
+
+New technologies may be added by concrete need and technical decision, without transforming the catalog into a universal installation.
+
+<a id="dependencias-e-integracoes-a-aprofundar"></a>
+## Dependencies and integrations to be deepened
+
+The toolkit references Superpowers, Ponytail, Caveman, RTK, Context7 and Graphify, as well as browser extensions, memory, review, observability and evaluation. SDD references its own skills, `grilling`, `commit`, independent review and integration with ContextBrake. Colibri's Node.js installer uses `skills`, Commander, `@clack/prompts` and `yaml`; the legacy flow includes PowerShell and fzf. [Toolkit tools](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/tools/README.md), [SDD bundle](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/bundles.yaml), [Colibri installer](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/package.json).
+
+The future inventory should distinguish necessary, conditional and dispensable dependencies, with origin, review, license, transitory requirements, platforms, authentication, costs, altered files and alternative when unavailable. Do not assume that the license of the root of a repository covers all distribution or all external component. Do not adopt an integration just because it appears in the source repositories.
+
+<a id="fontes-da-homenagem"></a>
+## Sources of the tribute
+
+- The [Marvel AI list](https://www.marvel.com/comics/discover/2500/every-major-a-i-in-the-marvel-universe) presents Friday among the artificial assistants of its universe. The relationship of the replacement of J.A.R.V.I.S. in cinema is also described by the [Nerdist](https://nerdist.com/article/visionquest-who-are-mcu-ai-characters-marvel-jarvis-dum-e-friday/).
+- The **Female Replacement Intelligent Digital Assistant Youth** expansion is associated with the Avengers Campus variant. The [Specialized wiki](https://marvelcinematicuniverse.fandom.com/wiki/List_of_Instances_of_Citogenesis) documents the attribution to the comic; it is a secondary source. The [Disneyland Paris](https://fans.disneylandparis.com/decouvrez-un-comic-marvel-inedit-pour-louverture-de-marvel-avengers-campus/) confirms the existence of the 2022 publication, but this news does not prove the text of each panel. Do not attribute the expansion without reservation to the original comics or to all continuities.
+- The character's relationship with "girl Friday" is discussed by [ComicBook.com](https://comicbook.com/comicbook/news/avengers-age-of-ultron-featured-cameo-by-little-known-marvel-cha/), a secondary source.
+- [Merriam-Webster: man Friday](https://www.merriam-webster.com/dictionary/man%20Friday) defines the expression and relates its etymology to the character of Daniel Defoe in _Robinson Crusoe_ (1719); it records the use of the expression around 1809. [Girl Friday](https://www.merriam-webster.com/dictionary/girl%20Friday) derives from "man Friday" and has its first recorded use in 1928 in this dictionary. The README does not state that the expressions originated in 1719.
+- The [Folger Shakespeare Library](https://www.folger.edu/explore/the-stuart-and-mimi-rose-collection/daniel-defoe/) identifies a first edition of _Robinson Crusoe_, from 1719.
+
+<a id="continuidade"></a>
+## Continuity
+
+Check [Execution status](../../plans/EXECUTION-STATE.md) and [Completed plan FRIDAY-003](../../plans/completed/FRIDAY-003-kit-specification.md). The maintainer approved HIL-003-01 to 07 decisions in 07/11/2026; do not reopen these decisions for unchanged scope. The maintainer authorized local execution of [FRIDAY-004 plan](../../plans/completed/FRIDAY-004-contracts-and-adapters.md) by answering "sim" (yes) to the question about this plan. The content was accepted for versioning/publication by the subsequent public repository request and commit. [FRIDAY-005](../../plans/completed/FRIDAY-005-github-publication.md) authorizes commit/remote/push of this state and records the MIT choice. After this milestone, prepare task for real discovery/documentation flow in the clients. CLI, tool/skill installation and client changes remain outside scope.
+
+FRIDAY-014 deepened the MongoDB/Mongoose proposal with [NestJS documentation](https://docs.nestjs.com/data/mongodb), [Peers and adapter releases](https://github.com/nestjs/mongoose/releases), [Mongoose releases and requirements](https://github.com/Automattic/mongoose/releases), [Node/MongoDB driver compatibility](https://www.mongodb.com/docs/drivers/compatibility/), [8.0 server patches](https://www.mongodb.com/docs/v8.0/release-notes/8.0/), [Support cycle](https://www.mongodb.com/legal/support-policy/lifecycles), [Digest of the official image](https://hub.docker.com/layers/library/mongo/8.0.34-noble/images/sha256-8d7ff5cd8f6034e8cdcf52f57f2cd0296de428cd258f19bcfc87ca3c1ab0bf76) and [Community Server license](https://www.mongodb.com/legal/licensing/community-edition). Npm metadata was consulted without installing dependencies; the approved combination was installed and exercised in [Report FRIDAY-014](../../validation/FRIDAY-014-nest-mongodb-profile.md) with local evidence. Typecheck, build, 6 offline tests and 7 integrated tests passed; the follow-up of the independent review confirmed the fixes, and [HIL-014-ACCEPT-001](../../validation/FRIDAY-014-acceptance.md) accepted only the observed local scope. The evidence is limited to the macOS arm64 host, Linux arm64 server and fixed versions; it does not generalize to production, other versions/platforms or Codex/Claude clients.

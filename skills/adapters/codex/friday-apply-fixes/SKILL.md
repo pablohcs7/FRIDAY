@@ -1,14 +1,19 @@
 ---
 name: friday-apply-fixes
-description: "Executar correções já planejadas e autorizadas, integrar evidências e encaminhar re-revisão independente; não cria ou reclassifica achados."
+description: "Apply planned and authorized fixes, integrate evidence, and request another independent review; do not create or reclassify findings."
 ---
 
 # friday-apply-fixes
 
-Em Codex, use seleção em linguagem natural ou menção explícita `$friday-apply-fixes` quando suportada. Perguntas/progresso usam tool nativa disponível ou texto com IDs e artefatos.
+In Codex, use natural-language selection or explicit `$friday-apply-fixes` mention when supported.
 
-Leia o [contrato desta capacidade](references/contract.md) ao acioná-la. Siga entradas, propriedade, procedimento e aceite; carregue referências e templates somente nos casos indicados no contrato. Não carregue corpos de outras skills para começar.
+When a user answer is needed, present context and call the native question tool (such as `request_user_input` or `request_user_input_async`) if exposed and callable in this session. For clear alternatives, label the recommended option first and include other options and free response when supported. For open questions, use a free-text question. If the tool is unavailable, ask in clear text and record the limitation when relevant. Defaults and silence never approve. If a native question tool returns before an answer, preserve the ordered questions and options and keep the turn open with a supported wait until submission when the form would otherwise disappear. If no wait can keep it answerable, use clear text and record the limitation. On the next turn, check the actual question set against the reply before asking again or advancing. Use native progress tools when available.
 
-Preserve instruções e autorizações do projeto. Use somente capacidades reais do host; delegação depende de autorização e suporte. Invocação da skill não aprova gates, instalação ou publicação. Sem uma capacidade exigida pelo ramo, registre a pendência e o próximo encaminhamento.
+Read this capability’s [contract](references/contract.md) when invoked. Follow its inputs, ownership, procedure, and acceptance; load references and templates only when the contract calls for them. Do not load other skill bodies to begin.
 
-Consulte a [origem dos arquivos e avisos](references/provenance.md) para atribuição. Esta árvore contém instruções e recursos locais, sem runtime/helper de checkpoint.
+Preserve project instructions and authorization. Use only real host capabilities; delegation requires authorization and support. Invoking this skill does not approve gates, installation, or publication. If a branch needs an unavailable capability, record the open item and next route.
+
+See [file origins and notices](references/provenance.md) for attribution. This tree contains instructions and local resources, without a checkpoint runtime or helper.
+## Language / Idioma
+
+Follow [language guidance](references/language.md) for conversation and generated artifacts. Keep technical IDs, paths, JSON keys, quotations, and notices unchanged.

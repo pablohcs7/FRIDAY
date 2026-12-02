@@ -1,36 +1,48 @@
-# HIL e níveis do fluxo
+# HIL and workflow levels
 
-## Autoridade e decisão
+## Authority and decisions
 
-Ao usar o fluxo, preserve instruções locais, pedido e autorizações válidas. Registre em `decisions.md` ID, gate, texto humano pertinente, origem, escopo, fontes e hashes SHA-256 das versões apresentadas. Não transcreva conversa privada além do necessário. Inspecione arquivos manuais antes de escrever; adapte templates ao destino existente, sem sobrescrita implícita.
+While using the workflow, preserve local instructions, the request, and valid authorization. Record in `decisions.md` the ID, gate, relevant human text, source, scope, source files, and SHA-256 hashes of the versions presented. Do not transcribe private conversation beyond what is needed. Inspect manual files before writing; adapt templates to existing destinations without implicit overwrite.
 
-Autorização acompanha conteúdo e escopo. Se já válida, continue sem perguntar de novo. Silêncio, tempo, snapshot, parecer ou teste passando não aprovam nada. Mudança editorial sem efeito na decisão permite reconciliação registrada; mudança material exige decisão sobre a parte afetada e invalidação dos derivados correspondentes. Hash novo identifica conteúdo, não consentimento. Não há modo `auto` na v1.
+Authorization follows content and scope. If it remains valid, continue without asking again. Silence, elapsed time, a snapshot, a verdict, or passing tests approve nothing. An editorial change with no decision effect permits recorded reconciliation; a material change requires a decision on the affected part and invalidates the corresponding derivatives. A new hash identifies content, not consent. There is no `auto` mode in v1.
 
-Antes de perguntar, prepare o pacote concreto com fontes, limites, opções e recomendação. Use pergunta nativa disponível ou texto claro; aguarde somente o trabalho dependente da resposta. Produto aprovado não autoriza automaticamente implantação, serviço pago, publicação ou configuração externa. Fechar uma entrega não cria commit, push ou deploy.
+Before asking, prepare a concrete package with sources, scope, consequences, limits, options, and a justified recommendation. Present the context before the question so the person can decide without guessing. Pause only work dependent on the answer. Product approval does not automatically authorize deployment, a paid service, publication, or external configuration. Closing a delivery does not create a commit, push, or deployment.
 
-## Escolher o nível — HIL 0
+## Presenting a human question
 
-| Nível | Sinais e resultado |
+For every question that requires a user answer, call a suitable native question tool if the current client and mode expose one and the call is permitted. Do not merely write the question in a message when that tool is callable. Present the necessary context before the call. For clear alternatives, ask one objective question, put the recommended option first and mark it as recommended, describe relevant consequences, and preserve free text or another-option input when supported. Use single selection for mutually exclusive choices and multiple selection only for genuinely independent choices.
+
+For an open-ended question, call the native tool with a free-text field when available and suitable; do not invent choices. If no suitable native tool is exposed or the call is unavailable in this mode, ask in clear text. For choices in text, identify the options and recommendation. Record the tool limitation when it affects evidence or continuation; do not simulate a native form or assume that a tool documented for another client is available here.
+
+A preselected option, an opened or closed form, silence, elapsed time, or a timeout is not a human decision. Require an explicit submitted answer, reconcile free-text alternatives with the proposed scope, and keep dependent work in `waiting_hil` until valid authorization arrives. Do not repeat a valid prior decision for unchanged content and scope merely to use a different question interface.
+
+When a question tool returns before the human answers, preserve the ordered question and option mapping in the current decision record or handoff so a later reply can be interpreted. On the next turn, compare the submitted answer with that mapping and the actual questions sent before asking again. A numbered or lettered reply is usable when it maps unambiguously to the presented options; record its meaning and scope, then continue the authorized work. If it is genuinely ambiguous, identify the conflicting question or option precisely. Ending an agent turn while awaiting an asynchronous reply does not close the workflow or approve a gate.
+
+An asynchronous tool's acknowledgement that a question was displayed is not an answer. If the client dismisses its form when the agent sends a final message, keep the turn open and await the submitted answer through an available host wait mechanism. Do not send a final message that makes the form unusable while asking the person to answer it. If the session cannot keep the form answerable until submission, treat that tool as unsuitable for this question: ask in clear text, preserve the same context and options, and record the client limitation. Never infer a decision from a waiting interval or a transient form.
+
+## Choose the level — HIL 0
+
+| Level | Signals and result |
 | --- | --- |
-| `focused` | Mudança inequívoca, local, reversível, sem contrato público, área crítica, concorrência ou decisão aberta; até três arquivos de produção em um módulo é referência, não autorização automática. Plano curto, revisão proporcional e aceite. Registre quando o pedido já autoriza produto/técnica. |
-| `lean` | Mudança limitada que não reúne todos os sinais de focused. PRD curto e solução/tasks compactas. HIL 1 e 2 podem ser uma decisão sobre o pacote concreto; revisão independente e HIL 3 permanecem. |
-| `complete` | Contrato público, área crítica, dados irreversíveis, decisão de produto/arquitetura aberta ou múltiplas obrigações/módulos. PRD, TechSpec, DAG/tasks e HIL 0/1/2/3, mais gates pertinentes. |
-| `concept-design` | Complete com incerteza de desenho: múltiplas arquiteturas, subsistema sem precedente, três ou mais módulos/fronteira de serviço ou triagem insuficiente. Exige pelo menos dois sinais, um com evidência. Acrescenta conceito e lentes de produto/projeto. |
+| `focused` | Unambiguous, local, reversible change without a public contract, critical area, concurrency, or open decision. Up to three production files in one module is a reference point, not automatic authorization. Short plan, proportional review, and acceptance. Record when the request already authorizes product and technical choices. |
+| `lean` | Limited change that does not meet every focused signal. Short PRD and compact solution/tasks. HIL 1 and 2 may be one decision on the concrete package; independent review and HIL 3 remain. |
+| `complete` | Public contract, critical area, irreversible data, open product/architecture decision, or multiple obligations/modules. PRD, TechSpec, DAG/tasks, HIL 0/1/2/3, and applicable additional gates. |
+| `concept-design` | Complete plus design uncertainty: multiple architectures, a subsystem without precedent, three or more modules or a service boundary, or insufficient triage. At least two signals are required, one with evidence. Adds concept and product/design lenses. |
 
-Marque sinal sem fonte como `unknown`; se puder mudar o nível, recomende conservadoramente e exponha a lacuna. Risco alto com solução conhecida não obriga conceito aprofundado. O humano pode escolher outro nível; registre consequências, custos e capacidade de contextos independentes. Sinal material novo reabre apenas gates afetados.
+Mark a signal without a source `unknown`; if it could change the level, recommend conservatively and expose the gap. High risk with a known solution does not by itself require deep concept work. The human may choose another level; record consequences, costs, and availability of independent contexts. A new material signal reopens only affected gates.
 
-## Gates e continuação
+## Gates and continuation
 
-| Gate | Pacote pronto | Continuação |
+| Gate | Ready package | Continuation |
 | --- | --- | --- |
-| HIL 0 | Sinais com evidência, nível, esforço e alternativas | Escolha humana ou autorização anterior explícita para o mesmo pedido. |
-| Hipótese / Brief | Primeiro hipótese e opções; depois brief com lentes, limitações e respostas propostas | Humano ancora hipótese, aprova brief, itera ou encerra; somente no ramo de conceito pertinente. |
-| HIL 1 | PRD com requisitos/aceite e revisão de produto quando aplicável | Produto aprovado libera planejamento dependente, dentro do escopo. |
-| HIL 2 | TechSpec, DAG/tasks, perfis selecionados, dependências, efeitos, riscos e validação | Autoriza implementação ou correções delimitadas. |
-| Resolução / teto de design | Achados classificados, edições propostas e custo de rodada extra | Decidir correções, pendências opcionais, rodada adicional ou retorno à redação. |
-| Exceção | Fato novo, impacto no contrato, opções e recomendação já escritas | Só dependentes aguardam; independentes autorizados podem continuar. |
-| Conferência visual | Artefato atual, roteiro e evidência | Humano confere antes da revisão global quando houver UI/resultado visual pertinente. Sem ambiente, fica pendente. |
-| Ressalvas | Itens opcionais com impacto e esforço | Humano escolhe correções ou aceita pendências; obrigação essencial ausente continua bloqueante. |
-| HIL 3 | Revisão correspondente, evidências integradas, limitações e conferências manuais/visuais aplicáveis | Resposta válida permite fechar/arquivar; sem resposta, `waiting_hil`. |
+| HIL 0 | Evidence-backed signals, level, effort, and alternatives | Human choice or explicit prior authorization for the same request. |
+| Hypothesis / Brief | First hypothesis and options; then a brief with lenses, limitations, and proposed answers | Human anchors the hypothesis, approves the brief, iterates, or ends; only on the applicable concept branch. |
+| HIL 1 | PRD with requirements and acceptance, plus product review where applicable | Approved product permits dependent planning within scope. |
+| HIL 2 | TechSpec, DAG/tasks, selected profiles, dependencies, effects, risks, and validation | Authorizes bounded implementation or corrections. |
+| Resolution / design ceiling | Classified findings, proposed edits, and cost of another round | Decide fixes, optional pending items, another round, or return to drafting. |
+| Exception | New fact, contract impact, options, and a written recommendation | Only dependent work waits; independent authorized work may continue. |
+| Visual verification | Current artifact, walkthrough, and evidence | Human checks before overall review for applicable UI or visual results. Without an environment, it remains pending. |
+| Qualifications | Optional items with impact and effort | Human chooses fixes or accepts pending items; an absent essential obligation remains blocking. |
+| HIL 3 | Corresponding review, integrated evidence, limits, and applicable manual/visual checks | A valid response permits closure and archiving; without one, record `waiting_hil`. |
 
-Requisito, segurança ou validação essencial pendente impede sucesso técnico, mesmo com consentimento para assumir risco. Descreva a pendência e encaminhe decisão de escopo quando cabível; não rotule como ressalva opcional. Duas rodadas sem progresso comprovado exigem diagnóstico e exceção. Teto de rodadas não equivale a aprovação.
+A pending essential requirement, security obligation, or validation prevents technical success even when the human consents to accept a risk. Describe the open item and route a scope decision where applicable; do not label it an optional qualification. Two rounds without proven progress require diagnosis and an exception. A round ceiling is not approval.

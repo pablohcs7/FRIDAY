@@ -50,4 +50,4 @@ Abra uma [Issue no repositório](https://github.com/pablohcs7/FRIDAY/issues/new)
 - Se o teste criou, atualizou ou removeu arquivos no projeto temporário; se conteúdo manual foi preservado.
 - Passos mínimos para repetir. Remova tokens, nomes de usuário, caminhos pessoais e dados privados antes de anexar logs.
 
-Um relato de sucesso é útil, mas não transforma por si só a plataforma em suporte verificado. A [matriz FRIDAY-018](../plans/active/FRIDAY-018-installer-platform-matrix.md) permanece aberta para consolidar ambientes, evidências e correções.
+Um relato de sucesso é útil, mas não transforma por si só a plataforma em suporte verificado. A [matriz FRIDAY-018](../plans/completed/FRIDAY-018-installer-platform-matrix.md) foi concluída apenas no recorte local macOS/Linux Docker aceito; Windows, Linux x64 nativo e clientes reais exigem evidência e decisão próprias.

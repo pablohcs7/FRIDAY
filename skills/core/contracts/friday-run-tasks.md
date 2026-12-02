@@ -1,50 +1,50 @@
 # friday-run-tasks
 
-## Acionamento
+## Trigger
 
-Coordenar DAG e executar sequência de tasks autorizadas com um executor por unidade; para uma única task exata, use execute-task.
+Coordinate a DAG and execute an authorized task sequence with one executor per unit. Use execute-task for one exact task.
 
-- Exemplo positivo: “Execute o plano autorizado e continue entre as tasks elegíveis.”
-- Fora deste contrato: “Redija um novo plano de implementação ainda não aprovado.”
+- Positive example: “Execute the authorized plan and continue among eligible tasks.”
+- Outside this contract: “Draft a new, unapproved implementation plan.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Plano/HIL 2 válidos, estado atual, dependências e handoffs com evidência.
+Valid plan and HIL 2, current state, dependencies, and evidence-backed handoffs.
 
-Seleção elegível, manifesto/DAG atualizado, integração de evidências e movimentos de tasks; o coordenador de fluxo recebe atualização do índice.
+Own eligible selection, updated manifest and DAG, evidence integration, and task moves. The flow coordinator receives an index update.
 
-## Procedimento
+## Procedure
 
-1. Reconcilie plano, mudanças locais, fontes/hash, autorização e estado real; arquivo em completed não basta como prova. Mantenha uma fonte do DAG e um escritor por unidade.
-2. Selecione task pendente com dependências comprovadamente concluídas, sem colisão de arquivos/processos. Bloqueio permite seguir somente independentes já autorizadas; não amplie o plano para evitar espera.
-3. Use friday-execute-task para uma unidade por vez com contrato/arquivos/fontes exatos. Sem essa capacidade, bloqueie execução e informe o ID necessário; não simule implementação ou handoff. Delegação somente autorizada e suportada.
-4. Confira resultado e evidências integradas antes de marcar conclusão ou mover task. Executor não muda DAG; este coordenador integra status e informa o responsável pelo checkpoint.
-5. Continue entre elegíveis dentro do limite do chamador. Ao receber tarefa única, retorne após sua integração; ao completar plano, prepare revisão independente e visual pertinente, sem aceitar o próprio trabalho.
-6. Falhas ou duas rodadas sem progresso exigem diagnóstico/exceção; pausa exige reconciliação de escritores/processos e checkpoint consistente, sem assumir término por handle inacessível.
+1. Reconcile plan, local changes, sources and hashes, authorization, and actual state; a file in completed is not proof. Maintain one DAG source and one writer per unit.
+2. Select a pending task with proven completed dependencies and no file or process collision. A blocker permits only already authorized independent work; do not expand the plan to avoid waiting.
+3. Use `friday-execute-task` for one unit at a time with exact contract, files, and sources. Without that capability, block execution and report the needed ID; do not simulate implementation or handoff. Delegate only with authorization and support.
+4. Check results and integrated evidence before marking completion or moving a task. The executor does not change the DAG; this coordinator integrates status and informs the checkpoint owner.
+5. Continue among eligible tasks within the caller's limit. For a single-task request, return after its integration. On plan completion, prepare independent review and applicable visual verification without accepting your own work.
+6. Failures or two rounds without progress require diagnosis or exception. Pausing requires writer/process reconciliation and a consistent checkpoint; an inaccessible handle does not prove completion.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora. Para executar esta capacidade, requer `friday-execute-task`.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it. This capability requires `friday-execute-task`.
 
-- revisão global ao terminar: `friday-review`.
-- salvar/carregar contexto: `friday-checkpoint`.
+- Overall review after completion: `friday-review`.
+- Save/load context: `friday-checkpoint`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [tasks.md](../templates/tasks.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Cada conclusão sustentada por evidência e dependências; DAG e movimentos reconciliados, sem falsa conclusão por arquivo ou contagem.
+Every completion has evidence and satisfied dependencies; DAG and moves are reconciled without false completion from a file or count.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

@@ -1,48 +1,48 @@
 # friday-checkpoint
 
-## Acionamento
+## Trigger
 
-Salvar ou carregar contexto seletivo e preparar retomada de uma unidade FRIDAY; snapshot não substitui contrato, handoff ou aprovação humana.
+Save or load selective context and prepare resumption of a FRIDAY unit. A snapshot does not replace a contract, handoff, or human approval.
 
-- Exemplo positivo: “Salve o contexto desta unidade e deixe a próxima ação pronta para retomada.”
-- Fora deste contrato: “Aprove a solução porque o snapshot diz que está concluída.”
+- Positive example: “Save this unit's context and prepare the next action for resumption.”
+- Outside this contract: “Approve the solution because the snapshot says it is complete.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Entrega/unidade inequívoca, estado parcial, fontes/decisões atuais e responsáveis/processos a reconciliar.
+An unambiguous delivery or unit, partial state, current sources and decisions, and owners or processes to reconcile.
 
-Snapshot seletivo, proposta de atualização do índice e instrução de retomada; índice persistido somente pelo coordenador designado.
+Produce a selective snapshot, proposed index update, and resumption instruction. Only the designated coordinator persists the index.
 
-## Procedimento
+## Procedure
 
-1. Resolva salvar ou carregar e a unidade exata. Leia instruções, índice/decisões pertinentes e estado real; não carregue histórico inteiro para reconstruir o que as fontes duráveis já dizem.
-2. Ao salvar, atualize primeiro a fonte autoritativa e capture somente fatos necessários à próxima ação, com fonte/seção, cobertura, validade e gatilhos. Não copie PRD/TechSpec ou conversa inteira.
-3. Prepare atualização para o coordenador de checkpoint; se a sessão assumir esse papel, confirme unicidade antes de gravar. Siga persistência conferida/última versão válida descrita em estado/recuperação; não prometa helper inexistente.
-4. Antes de pausar, confirme término de escritores/processos e consistência; handle inacessível não prova término. Checkpoint inválido é preservado e recuperado de versão anterior/fontes atuais, sem aprovação presumida.
-5. Ao carregar, valide raiz/caminhos, hashes, fontes, estado e gatilhos do snapshot. Divergência rebaixa resumo a pista; contrato/evidência atual vence. Revisão independente recebe só fatos operacionais, sem narrativa do autor.
-6. Sem Git/HEAD, use base: null, limitação e evidência de arquivos, inclusive manuais/não rastreados. Informe próxima ação autorizada ou gate pendente; snapshot e hash não criam consentimento.
+1. Determine whether to save or load and identify the exact unit. Read instructions, relevant index and decisions, and actual state; do not load the whole history to reconstruct what durable sources already say.
+2. When saving, update the authoritative source first. Capture only facts needed for the next action, with source/section, coverage, validity, and triggers. Do not copy an entire PRD, TechSpec, or conversation.
+3. Prepare the update for the checkpoint coordinator. If this session takes that role, confirm a single writer before writing. Follow the verified persistence and last-valid-version process in state and recovery; do not promise a nonexistent helper.
+4. Before pausing, confirm writers and processes have finished and state is consistent. An inaccessible handle does not prove completion. Preserve an invalid checkpoint and recover from a previous version and current sources without assuming approval.
+5. When loading, validate root and paths, hashes, sources, state, and snapshot triggers. A mismatch reduces the summary to a clue; current contract and evidence prevail. An independent reviewer receives only operational facts, without the author's narrative.
+6. Without Git/HEAD, use `base: null`, a limitation, and file evidence including manual and untracked files. Report the next authorized action or pending gate; a snapshot or hash does not create consent.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [snapshot.md](../assets/snapshot.md).
-- [checkpoint.example.json](../assets/checkpoint.example.json) — exemplo documental, sem schema/helper executável.
+- [checkpoint.example.json](../assets/checkpoint.example.json) is a documentary example, not an executable schema or helper.
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Fontes existentes e estado reconciliado; índice consistente pelo dono, corrupção preservada e próxima ação autorizada sem HEAD inventado.
+Existing sources and actual state are reconciled; the owner's index is consistent, corruption is preserved, and the next action is authorized without inventing HEAD.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

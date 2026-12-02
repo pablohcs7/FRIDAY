@@ -1,0 +1,36 @@
+$ node --test test/*.test.mjs
+✔ language precedence, invalid flags, and JSON prose stay canonical (1293.476166ms)
+✔ adapter contracts remap core links and packaged Markdown resources resolve locally (103.023708ms)
+✔ catalog and portable paths are validated (5.16525ms)
+✔ JSON errors and previews do not write to target (232.224083ms)
+✔ install, idempotence, list, update and exact remove preserve other agent (348.2305ms)
+✔ manual, modified and extra files are conflicts with bytes preserved (253.682541ms)
+✔ user scope uses injected temporary home and never the real home (16.481208ms)
+✔ symlink parent is rejected before write (61.501ms)
+✔ fault after backup rolls back old bytes and state (26.609583ms)
+✔ fault after state rolls back; crash leaves journal for explicit recovery (154.511375ms)
+✔ package has no generated source maps or missing notices (0.207334ms)
+✔ remove enforces exact IDs and installed dependencies (223.204375ms)
+✔ compiled package runs without dev dependencies and updates changed local payload (678.371333ms)
+✔ update without IDs deduplicates a managed skill across both agents (586.978375ms)
+✔ doctor reports selected profile without running a client or writing state (123.684417ms)
+✔ invalid state and existing lock block writes while preserving bytes (120.850292ms)
+✔ committed cleanup interruption keeps installation and recovers safely (66.775ms)
+✔ orphaned pre-journal lock requires explicit recovery (198.931875ms)
+✔ remove rejects a managed edit made after preview revalidation (19.484125ms)
+✔ install does not replace a newly created empty manual destination (7.806959ms)
+✔ recovery refuses altered backup and preserves journal and edited bytes (86.059125ms)
+✔ last-moment edit is retained in backup and cannot be reported as successful remove (24.203791ms)
+✔ atomic directory creation preserves a manual folder made at the move boundary (9.331209ms)
+✔ crash during a new skill copy rolls back only marked partial content (68.146708ms)
+✔ external file in a marked partial copy blocks recovery without deleting it (64.388583ms)
+✔ external empty directory in a marked partial copy blocks recovery (62.572333ms)
+✔ crash during replacement copy restores the verified old skill (465.606792ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5363.577709

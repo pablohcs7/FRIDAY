@@ -6,7 +6,7 @@
 
 O `origin/main` público estava em `d5b67efcea8463e627b0a0cc6f01a2a824320157`, igual ao `main` local, na inspeção pré-publicação. O index preparado contém 572 alterações: 470 arquivos novos e 102 modificados. Inclui as skills/perfis, fixtures e evidências históricas, o instalador privado `@friday-kit/installer`, planos/aceites e o [roteiro de teste comunitário](FRIDAY-019-community-testing.md). Não inclui `installer/dist`, `node_modules`, caches ou build outputs ignorados. Nenhum arquivo novo individual excede 1 MB; o conjunto novo soma cerca de 5,8 MB.
 
-O pacote continua `private: true`. A publicação pretendida é de **fonte em `main`**, sem npm publish, tag, GitHub Release ou CI. A matriz Windows/Linux e Node 26 permanece `not run`; o [plano FRIDAY-018](../plans/active/FRIDAY-018-installer-platform-matrix.md) não é encerrado por feedback comunitário.
+O pacote continua `private: true`. A publicação pretendida é de **fonte em `main`**, sem npm publish, tag, GitHub Release ou CI. A matriz Windows/Linux e Node 26 permanece `not run`; o [plano FRIDAY-018](../plans/completed/FRIDAY-018-installer-platform-matrix.md) não é encerrado por feedback comunitário.
 
 ## Checks antes do push
 

@@ -1,21 +1,21 @@
-# Plano de produto — {{productId}}
+# Product plan — {{productId}}
 
-## Visão e obrigações
+## Vision and obligations
 
-Problema, público, resultado e fontes; separar observação, premissa e decisão.
+Problem, audience, outcome, and sources; separate observation, assumption, and decision.
 
-## Recortes propostos
+## Proposed slices
 
-| ID | Resultado | Obrigações | Aceite | Depende de | Destino do PRD |
+| ID | Outcome | Obligations | Acceptance | Depends on | PRD destination |
 | --- | --- | --- | --- | --- | --- |
 | P-01 | {{outcome}} | {{sourceIds}} | {{acceptance}} | {{dependencies}} | {{destination}} |
 
-Preservar IDs existentes. Um produto simples pode ter um único recorte. Todo item tem destino ou adiamento explícito; conferir grafo sem ciclo.
+Preserve existing IDs. A simple product may have one slice. Every item has a destination or explicit deferral; check for a cycle-free graph.
 
-## Decisão do recorte
+## Slice decision
 
-Fonte da escolha humana e consequências. Não gerar múltiplos PRDs antes de resolver o recorte material.
+Source of the human choice and consequences. Do not produce multiple PRDs before resolving a material slicing decision.
 
-## Continuidade
+## Continuity
 
-Próximo resultado e fontes mínimas; sem roadmap artificial ou implementação automática.
+Next outcome and minimum sources, without an artificial roadmap or automatic implementation.

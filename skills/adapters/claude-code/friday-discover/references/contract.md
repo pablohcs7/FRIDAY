@@ -1,50 +1,50 @@
 # friday-discover
 
-## Acionamento
+## Trigger
 
-Amadurecer problema, ideia ou conceito em brief antes do PRD, incluindo lentes quando o nível exigir; revisão de especificação já escrita usa review-design.
+Develop a problem, idea, or concept into a brief before the PRD, including lenses when the process level requires them. Use review-design for an existing specification.
 
-- Exemplo positivo: “Transforme esta ideia em um brief com hipóteses e opções.”
-- Fora deste contrato: “Revise a clareza deste PRD já escrito.”
+- Positive example: “Turn this idea into a brief with hypotheses and options.”
+- Outside this contract: “Review the clarity of this already written PRD.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Problema/público/contexto, restrições, evidência disponível e código existente quando pertinente.
+Problem, audience, context, constraints, available evidence, and existing code where relevant.
 
-Brief com visão, hipótese, opções, perguntas e decisões; evidência das lentes aplicáveis e encaminhamento a produto.
+Own a brief with vision, hypothesis, options, questions, and decisions; evidence from applicable lenses and routing to product work.
 
-## Procedimento
+## Procedure
 
-1. Converse para esclarecer necessidade, uso atual, resultado e restrições; inspecione evidência local antes de pressupor produto novo. Diferencie fato, premissa e decisão. Pesquisa externa ausente exige premissas identificadas.
-2. Compare não fazer, reusar e reduzir escopo; registre alternativas de produto e técnicas separadamente. Não selecione tecnologia como substituto da descoberta.
-3. Em descoberta simples, produza brief proporcional. No ramo concept-design, prepare hipótese e opções para HIL Hipótese; só após âncora humana organize as seis lentes de conceito descritas em qualidade/independência.
-4. Lentes recebem pacote delimitado, sem conversa ou justificativa do autor; registre fontes/hashes, resultado e falhas. Sem contexto independente autorizado/disponível, prepare pacote para nova sessão e leve a limitação ao gate; não declare lentes realizadas.
-5. Consolide perguntas com respostas propostas, tradeoffs e alterações; apresente HIL Brief quando aplicável. Preserve estado do brief e decisões anteriores; desacordo material vai ao humano.
-6. Encaminhe obrigações e alternativas rejeitadas ao PRD/solução, preservando IDs e rastreabilidade. Não transforme brief em autorização de implementação.
+1. Discuss the need, current use, outcome, and constraints; inspect local evidence before assuming a new product. Separate fact, assumption, and decision. If external research is absent, identify assumptions.
+2. Compare doing nothing, reuse, and reduced scope; record product and technical alternatives separately. Do not choose technology as a substitute for discovery.
+3. For simple discovery, produce a proportional brief. On the concept-design branch, prepare hypothesis and options for Hypothesis HIL; only after human anchoring, organize the six concept lenses described in quality and independence.
+4. Give lenses a bounded package without the author's conversation or justification; record sources/hashes, results, and failures. Without an authorized available independent context, prepare a package for another session and bring the limit to the gate; do not claim lenses were run.
+5. Consolidate questions with proposed answers, tradeoffs, and changes; present Brief HIL where applicable. Preserve brief state and prior decisions; material disagreement goes to the human.
+6. Route obligations and rejected alternatives to the PRD and solution, preserving IDs and traceability. A brief does not authorize implementation.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- decompor produto amplo: `friday-plan-product`.
-- redigir PRD: `friday-specify-product`.
+- Decompose a broad product: `friday-plan-product`.
+- Draft a PRD: `friday-specify-product`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [brief.md](../assets/brief.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Brief suficiente para o recorte, hipóteses e limitações explícitas; gates do ramo concluídos ou mantidos pendentes sem inventar independência.
+The brief supports the slice with explicit hypotheses and limits; branch gates are complete or remain pending without fabricated independence.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

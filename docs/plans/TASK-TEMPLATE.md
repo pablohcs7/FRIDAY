@@ -1,5 +1,7 @@
 # TASK-ID — Título da tarefa
 
+[English](../en/plans/TASK-TEMPLATE.md)
+
 > **Status:** PLANNED
 >
 > **Etapa:** nome da etapa

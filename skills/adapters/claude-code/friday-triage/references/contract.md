@@ -1,45 +1,45 @@
 # friday-triage
 
-## Acionamento
+## Trigger
 
-Recomendar e registrar o nível de processo para pedido novo de mudança, correção ou refatoração; retomada com nível válido pertence ao fluxo.
+Recommend and record the process level for a new change, fix, or refactor request. Resumption with a valid level belongs to the flow coordinator.
 
-- Exemplo positivo: “Este pedido precisa de fluxo completo ou ajuste pontual?”
-- Fora deste contrato: “Retome uma entrega com nível já aprovado e inalterado.”
+- Positive example: “Does this request need a complete workflow or a focused adjustment?”
+- Outside this contract: “Resume a delivery with an unchanged, approved process level.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Pedido compreensível, instruções e inspeção local curta. Uma chave de issue sem descrição não basta.
+A comprehensible request, local instructions, and a short inspection. An issue key without a description is insufficient.
 
-Sinais com fonte, recomendação focused/lean/complete/concept-design e pacote/registro de HIL 0.
+Produce sourced signals, a recommendation of focused/lean/complete/concept-design, and a HIL 0 decision package or record.
 
-## Procedimento
+## Procedure
 
-1. Inspecione somente o necessário para reconhecer resultado, arquivos/módulos envolvidos, contratos, dados e reversibilidade. Não faça build ou auditoria ampla para decidir o processo.
-2. Aplique a rubrica de níveis da referência HIL: classifique sinais com evidência, unknown e consequências. Área crítica, contrato público ou decisão material aberta encaminha complete; concept-design depende dos sinais de incerteza descritos, não só de risco alto.
-3. Apresente nível recomendado, esforço, alternativas e disponibilidade de lentes independentes quando pertinentes. Não imponha roadmap ou stack para completar uma triagem.
-4. Obtenha HIL 0, salvo decisão humana anterior explícita e válida para mesmo pedido/escopo. Prepare registro para o coordenador de decisões; não escreva no índice global se não for esse responsável.
-5. Fonte ausente permanece unknown; peça apenas o que altera nível/aceite e encaminhe a próxima capacidade sem inventar requisito ou aprovação.
+1. Inspect only what is needed to identify the intended result, affected files or modules, contracts, data, and reversibility. Do not build or conduct a broad audit merely to choose a process level.
+2. Apply the level rubric in the HIL reference. Classify signals with evidence, unknowns, and consequences. A critical area, public contract, or open material decision points to complete. Concept-design depends on the specified uncertainty signals, not high risk alone.
+3. Present the recommended level, effort, alternatives, and availability of independent lenses where relevant. Do not impose a roadmap or stack to finish triage.
+4. Obtain HIL 0 unless an explicit prior human decision remains valid for the same request and scope. Prepare the record for the decision coordinator; do not write the global index unless that is your responsibility.
+5. Keep a missing source marked unknown. Ask only for information that changes the level or acceptance, and route to the next capability without inventing a requirement or approval.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer installation of tools or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [decisions.md](../assets/decisions.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Nível escolhido pelo humano ou autorização anterior comprovada; sinais e alcance documentados e nenhuma execução liberada por inferência.
+The level is chosen by a human or supported by proven prior authorization. Signals and scope are documented; execution is not authorized by inference.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

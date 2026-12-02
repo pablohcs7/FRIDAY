@@ -1,48 +1,48 @@
 # friday-plan-product
 
-## Acionamento
+## Trigger
 
-Decompor um resultado amplo em recortes com aceite e dependências antes dos PRDs; um único PRD sem necessidade de recorte usa specify-product.
+Decompose a broad outcome into slices with acceptance and dependencies before PRDs. Use specify-product for a single PRD that needs no slicing.
 
-- Exemplo positivo: “Organize este produto em entregas coesas antes dos PRDs.”
-- Fora deste contrato: “Detalhe apenas os requisitos de uma entrega já delimitada.”
+- Positive example: “Organize this product into cohesive deliveries before writing PRDs.”
+- Outside this contract: “Detail only the requirements of an already bounded delivery.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Visão/brief ou pedido amplo, resultados, restrições, decisões e recortes existentes.
+Vision, brief, or broad request; outcomes, constraints, decisions, and existing slices.
 
-Mapa de recortes, critérios, DAG entre entregas e destinos das obrigações, com escolha humana do recorte material.
+Own a slice map, criteria, a delivery DAG, and destinations for obligations, with human choice of material slicing.
 
-## Procedimento
+## Procedure
 
-1. Inventarie obrigações e fontes; reutilize IDs e destinos existentes. Fonte incompleta vira pendência e não requisito inventado.
-2. Proponha fatias com um resultado principal verificável, coesão e dependências explícitas. Um produto simples pode ficar em um recorte; não crie roadmap artificial.
-3. Mapeie toda obrigação para recorte, adiamento ou fora de escopo explícito. Confira grafo acíclico, cobertura, prioridades e frentes que podem ser independentes.
-4. Apresente opções de recorte e efeitos; preserve escolha anterior válida. Obtenha a decisão material antes de escrever os PRDs dependentes.
-5. Encaminhe cada recorte selecionado a specify-product, sem implementar ou reabrir entrega concluída por escopo novo.
+1. Inventory obligations and sources; reuse existing IDs and destinations. An incomplete source is an open item, not an invented requirement.
+2. Propose slices with one verifiable main outcome, cohesion, and explicit dependencies. A simple product may have one slice; do not create an artificial roadmap.
+3. Map every obligation to a slice, deferral, or explicit out-of-scope decision. Check the graph for cycles, coverage, priorities, and workstreams that can proceed independently.
+4. Present slicing options and effects; preserve a valid prior choice. Obtain the material decision before writing dependent PRDs.
+5. Route each selected slice to specify-product without implementing or reopening a completed delivery because of new scope.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- criar/atualizar PRDs dos recortes: `friday-specify-product`.
+- Create or update slice PRDs: `friday-specify-product`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [product-plan.md](../templates/product-plan.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Cada obrigação tem destino, o DAG não tem ciclos e os recortes têm resultado/aceite e decisão rastreável.
+Every obligation has a destination, the DAG is acyclic, and slices have outcome, acceptance, and a traceable decision.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

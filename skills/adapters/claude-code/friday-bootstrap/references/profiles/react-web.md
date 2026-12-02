@@ -1,20 +1,20 @@
 # react-web
 
-## Seleção e fronteiras
+## Selection and boundaries
 
-Use para UI React; Next.js somente quando o produto justificar suas capacidades. Preserve router, componentes, tokens, ícones e arquitetura existentes. Sem base de UI, prefira Mantine + styled-components. Não adicionar Tailwind/shadcn ou bibliotecas opcionais por padrão. Expo e Android nativo são perfis distintos.
+Use for React UI; choose Next.js only when the product justifies its capabilities. Preserve the consuming project's router, components, tokens, icons, and architecture. Without a UI component base, prefer Mantine with styled-components. Do not add Tailwind, shadcn, or optional libraries by default. Expo and native Android have separate profiles.
 
-## Estilos e renderização
+## Styling and rendering
 
-- Mantine: imports CSS e providers conforme versão; tema/Styles API para internos, incluindo elementos em portal. styled-components para layouts/componentes próprios, consumindo os mesmos tokens/variáveis CSS.
-- Seletores ancestrais de styled-components não alcançam internos deslocados por portal. Não desabilitar portal para mascarar o problema; conferir foco, stacking e retorno ao gatilho.
-- Em Next App Router, decidir fronteiras server/client e receita SSR/streaming da versão. A fixture usa compiler de styled-components e registry com `useServerInsertedHTML`; não transpor cegamente uma receita histórica ou presumir ThemeProvider client em RSC.
-- Sem design final, registrar aparência provisória coerente, só componentes necessários e estados completos. Isso não dispensa a conferência humana pertinente.
+- Mantine: use CSS imports and providers appropriate to its version; use its theme and Styles API for internal styling, including portal elements. Use styled-components for layouts and custom components with shared tokens or CSS variables.
+- Ancestor selectors from styled-components do not reach internals moved into portals. Do not disable a portal to hide the issue; check focus, stacking, and return to the trigger.
+- In Next App Router, choose server/client boundaries and the version's SSR/streaming approach. The fixture uses the styled-components compiler and a registry with `useServerInsertedHTML`; do not blindly copy an older recipe or assume a client ThemeProvider in RSC.
+- Without final design, record a coherent provisional appearance, build only needed components, and cover complete interaction states. Applicable human visual review still applies.
 
-## Verificação e alcance
+## Verification and scope
 
-Conferir HTML/estilos antes do JavaScript, hidratação/console, navegação, teclado/foco, viewports e overlays. Inspecionar screenshots do estado atual; build não é prova visual. Serviços e dados simulados devem ser identificados.
+Check HTML and styles before JavaScript, hydration and console, navigation, keyboard and focus, viewports, and overlays. Inspect screenshots of the current state; a build is not visual evidence. Identify simulated services and data.
 
-FRIDAY-012 valida combinação Next 16.4.5, React/DOM 19.3.1, Mantine core/hooks 9.7.5 e styled-components 6.6.0, no macOS arm64/Chromium headless 158.0.8127.18. Tipos/build e 16 testes de schema/API/browser passaram, com HTML sem JavaScript, hidratação, navegação e portal/foco verificados. A inspeção visual do agente não substitui conferência/aceite humano; revisão independente/aceite final ainda são etapas separadas. Não generalizar para versões, routers, browsers ou plataformas não executados.
+FRIDAY-012 validated Next 16.4.5, React/DOM 19.3.1, Mantine core/hooks 9.7.5, and styled-components 6.6.0 on macOS arm64 with headless Chromium 158.0.8127.18. Types, build, and 16 schema/API/browser tests passed, including HTML without JavaScript, hydration, navigation, and portal/focus checks. Agent visual inspection does not replace human review or acceptance; independent review and final acceptance are separate. Do not generalize to versions, routers, browsers, or platforms not exercised.
 
-Fontes: [Next CSS-in-JS](https://nextjs.org/docs/app/guides/css-in-js), [Mantine/Next](https://mantine.dev/guides/next/), [portals/estilos](https://mantine.dev/styles/css-modules/), [Styles API](https://mantine.dev/styles/styles-api/), [styled-components SSR/RSC](https://styled-components.com/docs/advanced). Autoria própria FRIDAY, MIT.
+Sources: [Next CSS-in-JS](https://nextjs.org/docs/app/guides/css-in-js), [Mantine/Next](https://mantine.dev/guides/next/), [portals/styles](https://mantine.dev/styles/css-modules/), [Styles API](https://mantine.dev/styles/styles-api/), [styled-components SSR/RSC](https://styled-components.com/docs/advanced). Original FRIDAY content, MIT.

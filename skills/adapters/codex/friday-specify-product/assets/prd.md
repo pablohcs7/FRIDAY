@@ -1,27 +1,27 @@
 # PRD — {{featureId}}
 
-## Problema, público e resultado
+## Problem, audience, and outcome
 
-Contexto, problema verificável, usuários, objetivo e evidência de sucesso. Fontes identificadas; premissas separadas.
+Context, verifiable problem, users, objective, and evidence of success. Identify sources and separate assumptions.
 
-## Jornadas e requisitos
+## Journeys and requirements
 
-| ID | Obrigação | Fonte | Critério observável e bordas |
+| ID | Obligation | Source | Observable criterion and edges |
 | --- | --- | --- | --- |
 | US-01 | {{journey}} | {{source}} | {{acceptance}} |
 | RF-01 | {{behavior}} | {{source}} | {{acceptance}} |
 | RNF-01 | {{quality}} | {{source}} | {{limitOrEvidence}} |
 
-Incluir acessibilidade, erros/estados e dados quando pertinentes; não inventar regra interna.
+Include accessibility, errors/states, and data when relevant; do not invent internal rules.
 
-## Limites e alternativas
+## Boundaries and alternatives
 
-Fora de escopo, restrições, dependências e alternativas de produto rejeitadas com motivo. Reconciliar obrigações do brief aprovado.
+Out of scope, constraints, dependencies, and rejected product alternatives with reasons. Reconcile obligations from an approved brief.
 
-## Pendências e HIL 1
+## Open items and HIL 1
 
-Perguntas materiais, itens afetados e pacote para aprovação. Decisão é referenciada em decisions.md, vinculada à versão apresentada. Sem arquitetura ou tasks nesta fonte.
+Material questions, affected items, and approval package. Reference the decision in decisions.md, bound to the presented version. This source does not define architecture or tasks.
 
-## Refatoração, somente quando aplicável
+## Refactoring only when applicable
 
-R-IDs para comportamentos atuais observados, motivação e resultado estrutural mensurável; separar defeito de mudança autorizada. Sem funcionalidade extra.
+R-IDs for observed existing behavior, motivation, and measurable structural outcome. Separate defects from authorized changes. No extra features.

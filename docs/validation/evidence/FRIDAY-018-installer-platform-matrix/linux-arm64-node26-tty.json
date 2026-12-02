@@ -1,0 +1,1 @@
+{"image": "node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9", "no_color": "passed", "target": "linux/arm64", "tty_list_en": "passed", "writes": "none"}

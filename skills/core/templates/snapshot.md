@@ -1,20 +1,20 @@
 # Snapshot — {{featureId}}
 
-## Validade
+## Validity
 
-Estado/cobertura, data, base resolvida ou null, evidência de arquivos não commitados e fontes canônicas. Snapshot é pista, não autorização ou contrato; fonte atual vence. Não duplicar conteúdo durável.
+State and coverage, date, resolved base or null, evidence of uncommitted files, and canonical sources. A snapshot is a clue, not authorization or a contract; current sources prevail. Do not duplicate durable content.
 
-## Próxima ação
+## Next action
 
-Unidade exata, ação autorizada ou gate pendente e fontes mínimas.
+Exact unit, authorized action or pending gate, and minimum sources.
 
-## Mapa seletivo
+## Selective map
 
-| Gatilho | Resumo indispensável | Fonte/seção | Condição de invalidação |
+| Trigger | Essential summary | Source/section | Invalidation condition |
 | --- | --- | --- | --- |
 | now | {{fact}} | {{source}} | {{expiry}} |
 | on-select | {{fact}} | {{source}} | {{expiry}} |
 | on-edit | {{fact}} | {{source}} | {{expiry}} |
 | on-run | {{fact}} | {{source}} | {{expiry}} |
 
-Para revisão independente, somente contexto operacional necessário, sem narrativa de decisões/aprendizados do autor. Reconciliar processos ativos antes de pausar; handles inacessíveis não provam término.
+For independent review, carry only necessary operational context without the author's decision or learning narrative. Reconcile active processes before pausing; inaccessible handles do not prove completion.

@@ -24,33 +24,33 @@ export async function diagnose(catalog: Catalog, agents: Agent[], profiles: stri
   const major = Number(version?.[1]); const minor = Number(version?.[2]);
   const nodeCompatible = (major === 24 && minor >= 14) || major === 26;
   checks.push({ id: 'node', status: nodeCompatible ? 'found' : 'incompatible', required: true, observed: process.version,
-    reason: nodeCompatible ? 'runtime atual' : 'faixa candidata: Node 24.14+ ou 26' });
+    reason: nodeCompatible ? 'current runtime' : 'candidate range: Node 24.14+ or 26' });
   for (const agent of agents) {
     const binary = agent === 'codex' ? 'codex' : 'claude';
     const found = await onPath(binary);
     checks.push({ id: `${agent}-binary`, status: found ? 'found' : 'missing', required: false,
-      ...(found ? { observed: found } : {}), reason: found ? 'binário encontrado; versão, descoberta e autenticação não verificadas' : 'binário não encontrado no PATH' });
-    checks.push({ id: `${agent}-discovery`, status: 'unverified', required: false, reason: 'exige sessão real do cliente' });
+      ...(found ? { observed: found } : {}), reason: found ? 'binary found; version, discovery, and authentication unverified' : 'binary not found on PATH' });
+    checks.push({ id: `${agent}-discovery`, status: 'unverified', required: false, reason: 'requires a real client session' });
   }
   for (const binary of ['git', 'pnpm']) {
     const found = await onPath(binary);
     checks.push({ id: binary, status: found ? 'found' : 'missing', required: false,
-      ...(found ? { observed: found } : {}), reason: found ? 'binário encontrado; função não executada' : 'opcional para as skills pertinentes' });
+      ...(found ? { observed: found } : {}), reason: found ? 'binary found; function not run' : 'optional for applicable skills' });
   }
   if (profiles.includes('android-native')) {
     const java = await onPath('java');
     checks.push({ id: 'java', status: java ? 'found' : 'missing', required: false,
-      ...(java ? { observed: java } : {}), reason: 'versão e funcionamento não verificados' });
+      ...(java ? { observed: java } : {}), reason: 'version and function unverified' });
     const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
     checks.push({ id: 'android-sdk', status: sdk ? 'unverified' : 'missing', required: false,
-      ...(sdk ? { observed: sdk } : {}), reason: sdk ? 'path declarado; componentes não verificados' : 'variável de SDK não encontrada' });
+      ...(sdk ? { observed: sdk } : {}), reason: sdk ? 'path declared; components unverified' : 'SDK environment variable not found' });
   }
   if (profiles.some(x => x === 'nestjs-api' || x === 'postgres-typeorm' || x === 'mongodb-mongoose')) {
     const docker = await onPath('docker');
     checks.push({ id: 'docker', status: docker ? 'found' : 'missing', required: false,
-      ...(docker ? { observed: docker } : {}), reason: 'daemon e credenciais não consultados' });
+      ...(docker ? { observed: docker } : {}), reason: 'daemon and credentials not queried' });
   }
   checks.push({ id: 'platform-matrix', status: 'unverified', required: false, observed: `${os.platform()} ${os.arch()}`,
-    reason: 'este host não comprova Windows/macOS/Linux como matriz' });
+    reason: 'this host does not prove the Windows/macOS/Linux matrix' });
   return checks;
 }

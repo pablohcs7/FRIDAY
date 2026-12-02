@@ -1,19 +1,19 @@
 # {{taskId}} — {{title}}
 
-## Resultado e fontes
+## Outcome and sources
 
-Objetivo observável, critérios, PRD/TechSpec e decisões pertinentes; preservar IDs e fonte da autorização.
+Observable objective, criteria, PRD/TechSpec, and relevant decisions; preserve IDs and authorization source.
 
-## Dependências e limites
+## Dependencies and boundaries
 
-Unidades anteriores comprovadas, arquivos atribuídos, efeitos permitidos e fora de escopo. Estado atual/manuais preservados.
+Proven predecessor units, assigned files, permitted effects, and out-of-scope work. Preserve current state and manual files.
 
-## Execução e validação
+## Execution and validation
 
-Passos proporcionais, comandos reais e pré-requisitos. Critério → artefato → evidência; ambiente ausente mantém obrigação pendente. Executor não altera DAG/checkpoint global.
+Proportional steps, actual commands, and prerequisites. Criterion → artifact → evidence; a missing environment leaves an obligation pending. The executor does not edit the DAG or global checkpoint.
 
 ## Handoff
 
-Estado conferido; mudanças; comandos/resultados e ambiente; falhas preexistentes; pendências; processos/recursos a reconciliar; próxima ação autorizada. Não incluir handles pessoais ou segredos em evidência versionável.
+Verified state; changes; commands/results and environment; preexisting failures; open items; processes/resources to reconcile; next authorized action. Do not put personal handles or secrets in versionable evidence.
 
-Movimento a completed depende de integração pelo coordenador; não equivale ao aceite da feature.
+Moving to completed depends on coordinator integration and is not feature acceptance.

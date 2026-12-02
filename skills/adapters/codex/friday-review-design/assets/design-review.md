@@ -1,21 +1,21 @@
-# Revisão de design — {{reviewId}}
+# Design review — {{reviewId}}
 
-## Pacote e rodada
+## Package and round
 
-Escopo: conceito / produto / projeto. Fontes delimitadas e hashes antes/depois; contexto de cada lente, sem conversa ou justificativa do autor.
+Scope: concept / product / design. Bounded sources and before/after hashes; each lens has its own context without the author's conversation or justification.
 
-## Lentes e leitura independente
+## Lenses and independent reading
 
-| Lente | Fontes | Paráfrase/achados | Execução e limitação |
+| Lens | Sources | Paraphrase/findings | Execution and limit |
 | --- | --- | --- | --- |
 | {{lens}} | {{sources}} | {{reading}} | {{status}} |
 
-Conceito: seis lentes; produto: duas; projeto: cinco. Lente ausente nunca conta como limpa.
+Concept has six lenses, product two, and design five. A missing lens never counts as clean.
 
-## Achados e destino
+## Findings and destination
 
-IDs estáveis, evidência, severidade e causa; resolução do autor em registro separado: contestar com prova, escalar, corrigir com edição ou recusar somente opcional menor. Preservar relatório emitido.
+Stable IDs, evidence, severity, and cause; author resolution in a separate record: contest with proof, escalate, fix with an edit, or decline only an optional minor item. Preserve the issued report.
 
-## Convergência e gate
+## Convergence and gate
 
-Rodada limpa antes das correções; produto: uma limpa em até duas; projeto: duas limpas consecutivas em até três. Teto ou reabertura pede decisão humana com achados/edições/custo, sem reauditoria automática; obrigação essencial continua bloqueante.
+Judge a clean round before its corrections. Product needs one clean round within two; design needs two consecutive clean rounds within three. A ceiling or reopening requires a human decision with findings, edits, and cost, without automatic re-audit. An essential obligation remains blocking.

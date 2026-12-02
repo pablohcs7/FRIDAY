@@ -1,66 +1,69 @@
-# Origem desta skill
+# Origin of this skill
 
-Conteúdo da FRIDAY-004 com licença reconciliada na FRIDAY-005, revisão 2, 07/11/2026. Autoria compartilhada; adapter claude-code. Atribuição não exige buscar as fontes para executar a skill.
+FRIDAY-004 content with licenses reconciled in FRIDAY-005, revision 2, 07/11/2026. Shared authorship; adapter claude-code. Attribution does not require fetching sources to run the skill.
 
-`SKILL.md`: descrição e roteamento FRIDAY derivados do contrato aprovado; instrução específica de host conforme [documentação Claude Code](https://code.claude.com/docs/en/skills). Metadata mínima, sem pré-autorização de tools, hooks, contexto fork ou dependência de plugin.
+FRIDAY-025 adds original FRIDAY guidance for native structured human questions to `SKILL.md` and `references/hil.md`. The frozen upstream revisions and MIT notices remain unchanged.
 
-## Mapa por arquivo
+`SKILL.md`: FRIDAY description and routing derived from the approved contract; host-specific instruction follows [Claude Code documentation](https://code.claude.com/docs/en/skills). Minimal metadata, without preauthorized tools, hooks, forked context, or plugin dependency.
 
-| Arquivo local | Autoria no núcleo FRIDAY | Origem congelada e adaptação |
+## File-by-file map
+
+| Local file | Authorship in the FRIDAY core | Frozen source and adaptation |
 | --- | --- | --- |
-| [references/contract.md](../references/contract.md) | `contracts/friday-bootstrap.md` | [V: docs/04-project-bootstrap.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/04-project-bootstrap.md); [V: docs/06-project-defaults.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/06-project-defaults.md). Síntese/adaptação ao desenho HIL-003: histórico preservado, autorização por escopo, fallback por capacidade, sem defaults .NET/Jira/auto. Contrato recebe somente remapeamento de links locais. |
-| [references/hil.md](../references/hil.md) | `references/hil.md` | [C: SKILLS/sdd-triar/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-triar/SKILL.md); [C: SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md); [C: SKILLS/sdd-revisar-design/references/resolucao.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/references/resolucao.md). Adaptação concisa ao desenho FRIDAY; texto idêntico ao núcleo, com destinos relativos e perfis condicionais. |
-| [references/state-and-recovery.md](../references/state-and-recovery.md) | `references/state-and-recovery.md` | [C: SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md); [C: SKILLS/sdd-snapshot/references/carga.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-snapshot/references/carga.md); [V: templates/task-handoff.md.template](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/templates/task-handoff.md.template). Adaptação concisa ao desenho FRIDAY; texto idêntico ao núcleo, com destinos relativos e perfis condicionais. |
-| [references/quality-and-independence.md](../references/quality-and-independence.md) | `references/quality-and-independence.md` | [C: SKILLS/sdd-revisar-codigo/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-codigo/SKILL.md); [C: SKILLS/sdd-revisar-design/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/SKILL.md); [C: SKILLS/sdd-revisar-design/references/resolucao.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/references/resolucao.md); [C: SKILLS/sdd-explorar-conceito/references/lentes-conceito.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-explorar-conceito/references/lentes-conceito.md); [V: docs/06-project-defaults.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/06-project-defaults.md). Adaptação concisa ao desenho FRIDAY; texto idêntico ao núcleo, com destinos relativos e perfis condicionais. |
-| [assets/task.md](../assets/task.md) | `templates/task.md` | [C: SKILLS/sdd-planejar-tasks/assets/task.template.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-planejar-tasks/assets/task.template.md); [V: templates/task-handoff.md.template](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/templates/task-handoff.md.template). Adaptação concisa ao desenho FRIDAY; texto idêntico ao núcleo, com destinos relativos e perfis condicionais. |
-| [notices/agents-instructions-MIT.txt](../notices/agents-instructions-MIT.txt) | `notices/agents-instructions-MIT.txt` | [C: LICENSE](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/LICENSE). Cópia integral do aviso MIT, sem alteração. |
-| [notices/vibe-coding-toolkit-MIT.txt](../notices/vibe-coding-toolkit-MIT.txt) | `notices/vibe-coding-toolkit-MIT.txt` | [V: LICENSE](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/LICENSE). Cópia integral do aviso MIT, sem alteração. |
-| [notices/FRIDAY-MIT.txt](../notices/FRIDAY-MIT.txt) | `notices/FRIDAY-MIT.txt` | Autoria própria FRIDAY, MIT escolhida pelo mantenedor na FRIDAY-005; cópia integral do LICENSE da raiz. |
+| [references/contract.md](../references/contract.md) | `contracts/friday-bootstrap.md` | [V: docs/04-project-bootstrap.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/04-project-bootstrap.md); [V: docs/06-project-defaults.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/06-project-defaults.md). Synthesis/adaptation to the HIL-003 design: history preserved, scope-bound authorization, capability fallback, and no .NET/Jira/auto defaults. The contract receives only local link remapping. |
+| [references/language.md](../references/language.md) | Original FRIDAY-020 work | Local EN/PT-BR guidance per HIL-020-LANG-001; original content under [FRIDAY MIT](../notices/FRIDAY-MIT.txt), without an additional upstream source. |
+| [references/hil.md](../references/hil.md) | `references/hil.md` | [C: SKILLS/sdd-triar/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-triar/SKILL.md); [C: SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md); [C: SKILLS/sdd-revisar-design/references/resolucao.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/references/resolucao.md). Concise adaptation to the FRIDAY design; content identical to the core, with relative destinations and conditional profiles. |
+| [references/state-and-recovery.md](../references/state-and-recovery.md) | `references/state-and-recovery.md` | [C: SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-orquestrar-fluxo/references/estado-hil.md); [C: SKILLS/sdd-snapshot/references/carga.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-snapshot/references/carga.md); [V: templates/task-handoff.md.template](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/templates/task-handoff.md.template). Concise adaptation to the FRIDAY design; content identical to the core, with relative destinations and conditional profiles. |
+| [references/quality-and-independence.md](../references/quality-and-independence.md) | `references/quality-and-independence.md` | [C: SKILLS/sdd-revisar-codigo/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-codigo/SKILL.md); [C: SKILLS/sdd-revisar-design/SKILL.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/SKILL.md); [C: SKILLS/sdd-revisar-design/references/resolucao.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-revisar-design/references/resolucao.md); [C: SKILLS/sdd-explorar-conceito/references/lentes-conceito.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-explorar-conceito/references/lentes-conceito.md); [V: docs/06-project-defaults.md](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/docs/06-project-defaults.md). Concise adaptation to the FRIDAY design; content identical to the core, with relative destinations and conditional profiles. |
+| [assets/task.md](../assets/task.md) | `templates/task.md` | [C: SKILLS/sdd-planejar-tasks/assets/task.template.md](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/SKILLS/sdd-planejar-tasks/assets/task.template.md); [V: templates/task-handoff.md.template](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/templates/task-handoff.md.template). Concise adaptation to the FRIDAY design; content identical to the core, with relative destinations and conditional profiles. |
+| [notices/agents-instructions-MIT.txt](../notices/agents-instructions-MIT.txt) | `notices/agents-instructions-MIT.txt` | [C: LICENSE](https://github.com/ColibriAgile/agents-instructions/blob/9c8ca3b1baca119aa2c2f6ded46454530d3e587a/LICENSE). Complete, unchanged copy of the MIT notice. |
+| [notices/vibe-coding-toolkit-MIT.txt](../notices/vibe-coding-toolkit-MIT.txt) | `notices/vibe-coding-toolkit-MIT.txt` | [V: LICENSE](https://github.com/soumatheusgomes/vibe-coding-toolkit/blob/21b71b68679c11184f49c23168852014bf6dde8b/LICENSE). Complete, unchanged copy of the MIT notice. |
+| [notices/FRIDAY-MIT.txt](../notices/FRIDAY-MIT.txt) | `notices/FRIDAY-MIT.txt` | Original FRIDAY work; the maintainer chose MIT in FRIDAY-005. Complete copy of the root LICENSE. |
 
-`references/provenance.md` é registro original de atribuição desta árvore e não carrega instruções upstream. Os dois avisos são incluídos conservadoramente porque recursos comuns combinam as bases. Revisões: C = `9c8ca3b1baca119aa2c2f6ded46454530d3e587a`; V = `21b71b68679c11184f49c23168852014bf6dde8b`.
+`references/provenance.md` is this tree’s original attribution record and carries no upstream instructions. Both notices are included conservatively because shared resources combine the source projects. Revisions: C = `9c8ca3b1baca119aa2c2f6ded46454530d3e587a`; V = `21b71b68679c11184f49c23168852014bf6dde8b`.
 
-## Licenças e estado
+## Licenses and status
 
-[MIT — Douglas Cunha, 2025](../notices/agents-instructions-MIT.txt) e [MIT — Matheus Gomes, 2026](../notices/vibe-coding-toolkit-MIT.txt) aplicam-se às parcelas upstream identificadas. [MIT — FRIDAY, Pablo Henrique Castelo, 2026](../notices/FRIDAY-MIT.txt) aplica-se ao conteúdo próprio, conforme escolha explícita do mantenedor na FRIDAY-005. Os avisos upstream permanecem aplicáveis às parcelas identificadas. Conteúdo não comprova instalação, descoberta ou execução no host.
+[MIT — Douglas Cunha, 2025](../notices/agents-instructions-MIT.txt) and [MIT — Matheus Gomes, 2026](../notices/vibe-coding-toolkit-MIT.txt) apply to the identified upstream portions. [MIT — FRIDAY, Pablo Henrique Castelo, 2026](../notices/FRIDAY-MIT.txt) applies to original content, as explicitly chosen by the maintainer in FRIDAY-005. The upstream notices remain applicable to the identified portions. Content does not prove installation, discovery, or execution on the host.
 
-A referência `state-and-recovery.md` inclui detalhamento próprio FRIDAY-008/PILOT-F-01 (08/11/2026): cópia independente conferida antes da substituição, temporário validado e releitura de resultado/cópia. Mesmas origens congeladas e avisos MIT; sem runtime/helper.
+The `state-and-recovery.md` reference includes original FRIDAY-008/PILOT-F-01 detail (08/11/2026): an independent copy checked before replacement, a validated temporary file, and rereading the result and copy. The same frozen sources and MIT notices apply; there is no runtime/helper.
 
-## Perfis condicionais FRIDAY-012
+## Conditional profiles FRIDAY-012
 
-O contrato acrescenta somente roteamento condicional para os perfis aplicáveis. Metadata, responsabilidades, gates e avisos existentes permanecem. Estado de execução/combinação fica explícito em cada perfil.
+The contract adds only conditional routing to applicable profiles. Existing metadata, responsibilities, gates, and notices remain. Each profile states execution/combination status explicitly.
 
-| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| Local file | Core source | Authorship and treatment |
 | --- | --- | --- |
-| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
-| [references/profiles/react-web.md](profiles/react-web.md) | `profiles/react-web.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
-| [references/profiles/typescript-base.md](profiles/typescript-base.md) | `profiles/typescript-base.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
-| [references/profiles/web-forms.md](profiles/web-forms.md) | `profiles/web-forms.md` | Autoria própria FRIDAY-012 conforme HIL-003 e fontes oficiais citadas no perfil, MIT; cópia integral do core. |
+| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | Original FRIDAY-012 work under MIT per HIL-003 and the official sources cited in the profile; complete copy of the core. |
+| [references/profiles/react-web.md](profiles/react-web.md) | `profiles/react-web.md` | Original FRIDAY-012 work under MIT per HIL-003 and the official sources cited in the profile; complete copy of the core. |
+| [references/profiles/typescript-base.md](profiles/typescript-base.md) | `profiles/typescript-base.md` | Original FRIDAY-012 work under MIT per HIL-003 and the official sources cited in the profile; complete copy of the core. |
+| [references/profiles/web-forms.md](profiles/web-forms.md) | `profiles/web-forms.md` | Original FRIDAY-012 work under MIT per HIL-003 and the official sources cited in the profile; complete copy of the core. |
 
-## Perfis condicionais FRIDAY-013
+## Conditional profiles FRIDAY-013
 
-Os dois perfis novos e o catálogo são autoria própria FRIDAY conforme HIL-003/FRIDAY-013 e as fontes oficiais listadas em cada perfil. Não há código upstream copiado. Cada adapter conserva sua árvore autocontida; notices existentes seguem byte a byte. Estado de validação factual consta nos perfis e no relatório FRIDAY-013.
+The two new profiles and the catalog are original FRIDAY work under HIL-003/FRIDAY-013 and the official sources listed in each profile. No upstream code was copied. Each adapter remains self-contained; existing notices are byte-for-byte unchanged. Factual validation status is in the profiles and FRIDAY-013 report.
 
-| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| Local file | Core source | Authorship and treatment |
 | --- | --- | --- |
-| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | Catálogo revisado FRIDAY-013, MIT; cópia integral do core. |
-| [references/profiles/nestjs-api.md](profiles/nestjs-api.md) | `profiles/nestjs-api.md` | Síntese própria FRIDAY-013 de decisões HIL e documentação oficial citada, MIT; cópia integral do core. |
-| [references/profiles/postgres-typeorm.md](profiles/postgres-typeorm.md) | `profiles/postgres-typeorm.md` | Síntese própria FRIDAY-013 de decisões HIL e documentação oficial citada, MIT; cópia integral do core. |
+| [references/profiles/catalog.md](profiles/catalog.md) | `profiles/catalog.md` | FRIDAY-013 catalog revision under MIT; complete copy of the core. |
+| [references/profiles/nestjs-api.md](profiles/nestjs-api.md) | `profiles/nestjs-api.md` | Original FRIDAY-013 synthesis of HIL decisions and cited official documentation under MIT; complete copy of the core. |
+| [references/profiles/postgres-typeorm.md](profiles/postgres-typeorm.md) | `profiles/postgres-typeorm.md` | Original FRIDAY-013 synthesis of HIL decisions and cited official documentation under MIT; complete copy of the core. |
 
-## Perfis condicionais FRIDAY-014
+## Conditional profiles FRIDAY-014
 
-A fixture MongoDB/Mongoose foi implementada e exercitada no recorte local aprovado em HIL 2; HIL-014-ACCEPT-001 aceitou o recorte local observado; cliente Claude não executado. Conteúdo próprio FRIDAY sob MIT. Avisos existentes continuam byte a byte.
+The MongoDB/Mongoose fixture was implemented and exercised in the locally approved HIL 2 scope; HIL-014-ACCEPT-001 accepted the observed local scope; the Claude client was not executed. Original FRIDAY content is under MIT. Existing notices remain byte-for-byte unchanged.
 
-| Arquivo local | Fonte no núcleo | Autoria e tratamento |
+| Local file | Core source | Authorship and treatment |
 | --- | --- | --- |
-| `references/contract.md` | `contracts/friday-bootstrap.md` | Roteamento condicional para `mongodb-mongoose`; links remapeados para esta árvore autocontida. |
-| `references/profiles/catalog.md` | `profiles/catalog.md` | Cópia integral do catálogo atualizado FRIDAY-014. |
-| `references/profiles/nestjs-api.md` | `profiles/nestjs-api.md` | Cópia integral do estado factual atualizado FRIDAY-014. |
-| `references/profiles/mongodb-mongoose.md` | `profiles/mongodb-mongoose.md` | Cópia integral do perfil novo FRIDAY-014. |
+| `references/contract.md` | `contracts/friday-bootstrap.md` | Conditional routing to `mongodb-mongoose`; links remapped for this self-contained tree. |
+| `references/profiles/catalog.md` | `profiles/catalog.md` | Complete copy of the FRIDAY-014 updated catalog. |
+| `references/profiles/nestjs-api.md` | `profiles/nestjs-api.md` | Complete copy of the FRIDAY-014 updated factual status. |
+| `references/profiles/mongodb-mongoose.md` | `profiles/mongodb-mongoose.md` | Complete copy of the new FRIDAY-014 profile. |
 
-## Perfil condicional FRIDAY-015
+## Conditional profile FRIDAY-015
 
-`references/profiles/expo-mobile.md` e `references/profiles/catalog.md` são cópias integrais do core FRIDAY, autoria própria conforme HIL-003/FRIDAY-015, MIT. `references/contract.md` recebeu apenas roteamento condicional e remapeamento local. Fontes oficiais constam no perfil. Avisos anteriores permanecem. HIL-015-ACCEPT-001 aceitou o recorte Android observado; iOS e Claude não testados.
+`references/profiles/expo-mobile.md` and `references/profiles/catalog.md` are complete copies of the FRIDAY core, original work under HIL-003/FRIDAY-015, MIT. `references/contract.md` received only conditional routing and local remapping. Official sources are listed in the profile. Earlier notices remain. HIL-015-ACCEPT-001 accepted the observed Android scope; iOS and Claude were not tested.
 
-## Perfil condicional FRIDAY-016
+## Conditional profile FRIDAY-016
 
-`references/profiles/android-native.md` e `references/profiles/catalog.md` são cópias integrais do core FRIDAY, autoria própria conforme HIL-003/FRIDAY-016, MIT. `references/contract.md` recebeu roteamento condicional e remapeamento local. Fontes oficiais constam no perfil. Avisos anteriores permanecem. HIL-016-EXEC-001 autorizou a fixture local; HIL-016-ACCEPT-001 aceitou somente a combinação Kotlin/Compose observada no AVD Android local. A cópia para Claude não prova execução nesse cliente.
+`references/profiles/android-native.md` and `references/profiles/catalog.md` are complete copies of the FRIDAY core, original work under HIL-003/FRIDAY-016, MIT. `references/contract.md` received conditional routing and local remapping. Official sources are listed in the profile. Earlier notices remain. HIL-016-EXEC-001 authorized the local fixture; HIL-016-ACCEPT-001 accepted only the Kotlin/Compose combination observed in the local Android AVD. The Claude copy does not prove execution in that client.

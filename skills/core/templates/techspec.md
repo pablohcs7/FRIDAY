@@ -1,35 +1,35 @@
 # TechSpec — {{featureId}}
 
-## Fontes e solução
+## Sources and solution
 
-PRD aprovado, decisões, versão e evidência no código/contratos atuais. Resumo da abordagem e limites; não usar planos históricos como runtime.
+Approved PRD, decisions, version, and evidence in current code and contracts. Summarize approach and limits; do not treat historical plans as runtime behavior.
 
-## Decisões e rastreabilidade
+## Decisions and traceability
 
-| ID | Obrigação | Solução e evidência | Alternativas e consequência |
+| ID | Obligation | Solution and evidence | Alternatives and consequence |
 | --- | --- | --- | --- |
 | DEC-01 | {{requirementId}} | {{solution}} | {{tradeoffs}} |
 
-## Componentes, interfaces e dados
+## Components, interfaces, and data
 
-Responsabilidades, callers, contratos alterados, validação, erros, segurança, compatibilidade e migração. Usar fontes oficiais por versão para dúvida externa.
+Responsibilities, callers, changed contracts, validation, errors, security, compatibility, and migration. Use version-specific official sources for external uncertainty.
 
-## Perfil e arquivos
+## Profile and files
 
-Stack existente e seleção condicional com motivo, versões, licenças e ambiente. Arquivos afetados com operação, mudança e origem; detalhar por arquivo no nível concept-design. Reuso de UI/tokens; aparência provisória registrada quando faltar design final.
+Existing stack and conditional selection with reason, versions, licenses, and environment. Affected files with operation, change, and source; detail each file at concept-design level. Reuse UI and tokens; record provisional appearance when final design is absent.
 
-## Validação e baseline
+## Validation and baseline
 
-| ID | Obrigação | Cenário | Comando real ou roteiro | Pré-requisito | Evidência esperada |
+| ID | Obligation | Scenario | Actual command or walkthrough | Prerequisite | Expected evidence |
 | --- | --- | --- | --- | --- | --- |
 | TC-01 | {{requirementId}} | {{scenario}} | {{commandOrManual}} | {{environment}} | {{expected}} |
 
-Registrar falhas/dívida preexistentes e limites. Não transformar comando proposto em executado.
+Record preexisting failures or debt and limits. Do not present a proposed command as executed.
 
-## Sequência, observabilidade e recuperação
+## Sequence, observability, and recovery
 
-Dependências, efeitos, rollout e rollback pertinentes. Para refatoração: R-IDs, caracterização antes da mutação e rede de segurança.
+Dependencies, effects, and applicable rollout and rollback. For refactoring: R-IDs, characterization before mutation, and a safety net.
 
-## Riscos e HIL 2
+## Risks and HIL 2
 
-Pendências materiais, itens afetados, opções e proposta; pacote inclui DAG/tasks concretas antes de autorizar execução.
+Material open items, affected work, options, and proposal. The package includes a concrete DAG and tasks before authorizing execution.

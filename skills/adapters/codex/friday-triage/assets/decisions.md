@@ -1,13 +1,13 @@
-# Decisões — {{featureId}}
+# Decisions — {{featureId}}
 
 ## {{decisionId}} — {{gate}}
 
-- Pacote: fontes existentes, caminhos relativos e hashes SHA-256 das versões apresentadas.
-- Escopo e efeitos: {{scope}}.
-- Pergunta e recomendação: {{proposal}}.
-- Texto humano pertinente: registrar somente depois de receber resposta real.
-- Origem e data: referência verificável da resposta, sem conversa privada desnecessária.
-- Resultado e limites: aprovado / ajustes / recusado / aguardando; itens afetados.
-- Reconciliação posterior: mudança editorial/material, motivo, fontes afetadas e continuidade.
+- Package: existing sources, relative paths, and SHA-256 hashes of presented versions.
+- Scope and effects: {{scope}}.
+- Question and recommendation: {{proposal}}.
+- Relevant human text: record only after a real response.
+- Source and date: verifiable response reference without unnecessary private conversation.
+- Result and limits: approved / adjustments / declined / waiting; affected items.
+- Later reconciliation: editorial/material change, reason, affected sources, and continuation.
 
-Hash não é consentimento. Preservar decisão anterior válida e histórico; corrigir registro com adendo rastreável, sem fabricar aprovação.
+A hash is not consent. Preserve valid prior decisions and history; correct the record with a traceable addendum without fabricating approval.

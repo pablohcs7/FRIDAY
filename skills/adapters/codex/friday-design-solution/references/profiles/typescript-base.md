@@ -1,19 +1,19 @@
 # typescript-base
 
-## Seleção
+## Selection
 
-Use quando o escopo introduzir ou alterar TypeScript executável. Reuse runtime, módulos, gerenciador, lock e comandos existentes. Projeto novo prefere pnpm; não instale ferramentas globais por efeito do perfil. Documentação sem código não exige dependências/testes de aplicação.
+Use when the scope introduces or changes executable TypeScript. Reuse the consuming project's runtime, module system, package manager, lockfile, and commands. A new project prefers pnpm; this profile does not authorize global tool installation. Documentation without code does not require application dependencies or tests.
 
-## Execução e conferência
+## Execution and checks
 
-- Ative `strict`; modele erros/fronteiras e entrada externa. Não desative checks para acomodar integração nem use cast para afirmar que dado externo foi validado.
-- Fixe a combinação real de runtime/compilador/bibliotecas no projeto e lock; engines/peers compatíveis são pré-condição, não teste funcional. Não obrigue a versão da fixture em outro consumidor.
-- Separe entrada e saída de schemas que transformam dados; `z.input` e `z.output` podem divergir. Evite `any` em fronteiras de formulário/HTTP.
-- Execute tipos e testes do comportamento afetado, além de build quando pertinente. Não marcar `tested` se o ambiente/check essencial faltar.
-- Preserve manuais, arquivos não rastreados, settings e locks anteriores; apresente efeitos de dependências/comandos no HIL da tarefa.
+- Enable `strict`; model errors, boundaries, and external input. Do not disable checks to accommodate an integration or use a cast to claim external data was validated.
+- Pin the actual runtime, compiler, and library combination in the project and lockfile. Compatible engines and peers are prerequisites, not functional evidence. Do not impose a fixture version on another project.
+- Separate input and output of transforming schemas; `z.input` and `z.output` can differ. Avoid `any` at form and HTTP boundaries.
+- Run type checks and tests for affected behavior, plus a build when relevant. Do not mark a combination `tested` if an essential environment or check is missing.
+- Preserve manual and untracked files, settings, and existing lockfiles. Present dependency and command effects at the task's HIL gate.
 
-## Combinação e limites
+## Observed combination and limits
 
-A fixture FRIDAY-012 exercitou Node 24.14.0, pnpm 12.4.1 e TypeScript 6.0.3 no macOS arm64, com lib esnext, strict e checagem de declarações habilitados. Tipos/build e 16 testes passaram; revisão independente e aceite final ainda são etapas separadas. O pin 5.9.3 originalmente proposto falhou por tipos DOM exigidos pelo Next e não recebe status testado. Não estabelece suporte a todo TypeScript, ambiente móvel ou plataforma. Comandos só existem quando implementados e conferidos no consumidor.
+The FRIDAY-012 fixture exercised Node 24.14.0, pnpm 12.4.1, and TypeScript 6.0.3 on macOS arm64, with esnext library, strict mode, and declaration checks. Types, build, and 16 tests passed; independent review and final acceptance are separate stages. The originally proposed TypeScript 5.9.3 pin failed because Next required DOM types and is not marked tested. This does not establish support for all TypeScript versions, mobile environments, or platforms. Commands exist only when implemented and checked in the consuming project.
 
-Fonte: [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html), [pnpm install](https://pnpm.io/cli/install). Autoria própria FRIDAY, MIT; orientações e metadata não substituem evidência.
+Sources: [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html), [pnpm install](https://pnpm.io/cli/install). Original FRIDAY content, MIT; guidance and metadata do not replace evidence.

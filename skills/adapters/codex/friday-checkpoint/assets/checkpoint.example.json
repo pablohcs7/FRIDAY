@@ -5,12 +5,12 @@
   "level": null,
   "phase": "triage",
   "status": "waiting_hil",
-  "objective": "Escolher o nível de processo para o pedido observado.",
+  "objective": "Choose the process level for the observed request.",
   "sources": [],
   "approvedSources": [],
   "pendingHil": {
     "gate": "HIL 0",
-    "question": "Qual nível deve ser usado para este pedido?",
+    "question": "Which level should be used for this request?",
     "scope": "example-change"
   },
   "blockers": [],
@@ -19,12 +19,12 @@
   "roundsWithoutProgress": 0,
   "base": null,
   "limitations": [
-    "Exemplo documental; não é estado real, schema ou helper.",
-    "Sem Git/HEAD neste cenário; fontes ainda não foram registradas."
+    "Documentary example; not real state, a schema, or a helper.",
+    "No Git/HEAD in this scenario; sources have not yet been recorded."
   ],
   "nextAction": {
     "kind": "wait",
-    "instruction": "Aguardar escolha humana antes de avançar.",
+    "instruction": "Wait for the human choice before advancing.",
     "read": []
   }
 }

@@ -9,6 +9,7 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CliError, apply, prepare, recover } from '../dist/engine.js';
 import { expandSelection, safeRelative, validateCatalog } from '../dist/model.js';
+import { resolveLanguage } from '../dist/locale.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cli = path.resolve(here, '../dist/cli.js');
@@ -21,6 +22,106 @@ const invoke = args => {
   assert.equal(result.stdout.trim().split('\n').length, 1, result.stdout);
   return { code: result.status, data: JSON.parse(result.stdout) };
 };
+
+test('language precedence, invalid flags, and JSON prose stay canonical', async () => temp(async root => {
+  assert.equal(resolveLanguage('pt-BR', { FRIDAY_LANG: 'en', LC_ALL: 'en_US.UTF-8' }), 'pt-BR');
+  assert.equal(resolveLanguage(undefined, { FRIDAY_LANG: 'pt-BR', LC_ALL: 'en_US.UTF-8' }), 'pt-BR');
+  assert.equal(resolveLanguage(undefined, { LC_ALL: 'pt_BR.UTF-8' }), 'pt-BR');
+  assert.equal(resolveLanguage(undefined, { LC_MESSAGES: 'pt_BR.UTF-8' }), 'pt-BR');
+  assert.equal(resolveLanguage(undefined, { LANG: 'fr_FR.UTF-8' }), 'en');
+  assert.equal(resolveLanguage(undefined, {}), 'en');
+  const common = ['doctor', '--agent', 'codex', '--scope', 'project', '--cwd', root, '--json'];
+  const en = spawnSync(process.execPath, [cli, ...common, '--lang', 'en'], { encoding: 'utf8' });
+  const pt = spawnSync(process.execPath, [cli, ...common, '--lang', 'pt-BR'], { encoding: 'utf8' });
+  assert.equal(en.status, pt.status);
+  const a = JSON.parse(en.stdout); const b = JSON.parse(pt.stdout);
+  assert.deepEqual(a, b);
+  assert.equal(a.schemaVersion, 1);
+  assert.ok(a.diagnostics.some(item => item.id === 'node' && item.reason === 'current runtime'));
+  for (const command of ['list', 'install', 'update', 'remove']) {
+    const args = [command, '--agent', 'codex', '--scope', 'project', '--cwd', root, '--json'];
+    if (command === 'install' || command === 'remove') args.push('--skill', 'friday-triage');
+    if (command !== 'list') args.push('--dry-run');
+    const left = spawnSync(process.execPath, [cli, ...args, '--lang', 'en'], { encoding: 'utf8' });
+    const right = spawnSync(process.execPath, [cli, ...args, '--lang', 'pt-BR'], { encoding: 'utf8' });
+    assert.equal(left.status, right.status, command);
+    assert.deepEqual(JSON.parse(left.stdout), JSON.parse(right.stdout), command);
+  }
+  const invalid = spawnSync(process.execPath, [cli, 'install', '--agent', 'codex', '--scope', 'project', '--cwd', root,
+    '--skill', 'friday-triage', '--yes', '--json', '--lang', 'es'], { encoding: 'utf8' });
+  assert.equal(invalid.status, 2);
+  assert.equal(JSON.parse(invalid.stdout).status, 'error');
+  const menuFlag = spawnSync(process.execPath, [cli, '--lang', 'pt-BR', '--json'], { encoding: 'utf8' });
+  assert.equal(menuFlag.status, 2);
+  assert.equal(JSON.parse(menuFlag.stdout).status, 'error');
+  const menuNoTty = spawnSync(process.execPath, [cli, '--lang', 'pt-BR'], { encoding: 'utf8' });
+  assert.equal(menuNoTty.status, 2);
+  assert.match(menuNoTty.stdout, /exige um terminal/u);
+  const helpPt = spawnSync(process.execPath, [cli, 'install', '--lang', 'pt-BR', '--help'], { encoding: 'utf8' });
+  assert.equal(helpPt.status, 0);
+  assert.match(helpPt.stdout, /^Uso:/u);
+  assert.doesNotMatch(helpPt.stdout, /install: error/u);
+  const helpJson = spawnSync(process.execPath, [cli, 'install', '--json', '--help'], { encoding: 'utf8' });
+  assert.equal(helpJson.status, 2);
+  assert.equal(JSON.parse(helpJson.stdout).status, 'error');
+  for (const args of [
+    ['install', '--lang', 'pt-BR', '--bogus'],
+    ['install', '--lang', 'pt-BR', '--scope'],
+  ]) {
+    const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 2);
+    assert.match(result.stdout, /install: erro\n  erro:/u);
+  }
+  const extraArgs = ['install', '--agent', 'codex', '--scope', 'project', '--cwd', root, '--lang', 'pt-BR', 'extra'];
+  const extraHuman = spawnSync(process.execPath, [cli, ...extraArgs], { encoding: 'utf8' });
+  assert.equal(extraHuman.status, 2);
+  assert.match(extraHuman.stdout, /install: erro\n  erro: argumentos demais para 'install' \(esperados: 0; recebidos: 1\): extra\./u);
+  assert.doesNotMatch(extraHuman.stdout, /error: too many arguments/u);
+  const extraJsonPt = spawnSync(process.execPath, [cli, ...extraArgs, '--json'], { encoding: 'utf8' });
+  const extraJsonEn = spawnSync(process.execPath, [cli, ...extraArgs.slice(0, -2), 'en', 'extra', '--json'], { encoding: 'utf8' });
+  assert.equal(extraJsonPt.status, 2);
+  assert.equal(extraJsonEn.status, 2);
+  assert.deepEqual(JSON.parse(extraJsonPt.stdout), JSON.parse(extraJsonEn.stdout));
+  for (const args of [
+    ['--lang', 'pt-BR', '--json', '--help'],
+    ['--json', '--help'],
+    ['--lang', 'pt-BR', '--json', '--bogus'],
+  ]) {
+    const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 2);
+    assert.equal(JSON.parse(result.stdout).command, 'menu');
+  }
+  assert.deepEqual(await readdir(root), []);
+}));
+
+test('adapter contracts remap core links and packaged Markdown resources resolve locally', async () => {
+  const source = path.resolve(here, '..');
+  for (const agent of ['codex', 'claude-code']) {
+    const adapter = path.resolve(source, '../skills/adapters', agent);
+    for (const id of Object.keys(catalog.skills)) {
+      const core = await readFile(path.resolve(source, '../skills/core/contracts', `${id}.md`), 'utf8');
+      const contract = await readFile(path.join(adapter, id, 'references/contract.md'), 'utf8');
+      assert.equal(contract, core.replaceAll('../templates/', '../assets/').replaceAll('../profiles/', 'profiles/'), `${agent}/${id}`);
+      const provenance = await readFile(path.join(adapter, id, 'references/provenance.md'), 'utf8');
+      assert.match(provenance, /\| \[references\/language\.md\]\(\.\.\/references\/language\.md\) \| Original FRIDAY-020 work \|/u, `${agent}/${id}`);
+      const root = path.join(source, 'dist/payload', agent, id);
+      const visit = async directory => {
+        for (const entry of await readdir(directory, { withFileTypes: true })) {
+          const file = path.join(directory, entry.name);
+          if (entry.isDirectory()) await visit(file);
+          else if (entry.name.endsWith('.md')) {
+            const content = await readFile(file, 'utf8');
+            for (const [, target] of content.matchAll(/\]\(([^)]+)\)/gu)) {
+              if (/^(?:https?:|mailto:|#)/u.test(target)) continue;
+              await readFile(path.resolve(path.dirname(file), target.split('#', 1)[0]));
+            }
+          }
+        }
+      };
+      await visit(root);
+    }
+  }
+});
 async function clonePackage(root) {
   const source = path.resolve(here, '..');
   const packageRoot = path.join(root, 'package');
@@ -192,6 +293,33 @@ test('compiled package runs without dev dependencies and updates changed local p
   assert.equal(update.changes[0].action, 'replace');
   assert.equal(hash(await readFile(path.join(targetRoot, '.agents/skills/friday-triage/SKILL.md'))), hash(revised));
   assert.equal(run(['doctor', '--agent', 'codex', '--scope', 'project', '--cwd', targetRoot]).status, 'ok');
+}));
+
+test('update without IDs deduplicates a managed skill across both agents', async () => temp(async root => {
+  const packageRoot = await clonePackage(root);
+  const target = path.join(root, 'target'); await mkdir(target);
+  const packageCli = path.join(packageRoot, 'dist/cli.js');
+  const run = (command, extra = []) => {
+    const result = spawnSync(process.execPath, [packageCli, command, '--agent', 'codex', '--agent', 'claude-code',
+      '--scope', 'project', '--cwd', target, ...extra, '--yes', '--json'], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  assert.equal(run('install', ['--skill', 'friday-triage']).changes.length, 2);
+  const catalogFile = path.join(packageRoot, 'dist/catalog.json');
+  const localCatalog = JSON.parse(await readFile(catalogFile, 'utf8'));
+  for (const agent of ['codex', 'claude-code']) {
+    const payloadFile = path.join(packageRoot, 'dist/payload', agent, 'friday-triage/SKILL.md');
+    const revised = Buffer.concat([await readFile(payloadFile), Buffer.from('\n<!-- dual-agent update -->\n')]);
+    await writeFile(payloadFile, revised);
+    const entry = localCatalog.skills['friday-triage'].files[agent].find(x => x.path === 'SKILL.md');
+    entry.sha256 = hash(revised); entry.size = revised.length;
+  }
+  await writeFile(catalogFile, `${JSON.stringify(localCatalog, null, 2)}\n`);
+  const updated = run('update');
+  assert.equal(updated.changes.length, 2);
+  assert.ok(updated.changes.every(x => x.action === 'replace'));
+  assert.equal(run('update').changes.length, 2);
 }));
 
 test('doctor reports selected profile without running a client or writing state', async () => temp(async root => {

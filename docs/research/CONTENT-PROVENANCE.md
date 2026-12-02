@@ -1,5 +1,9 @@
 # Origem do conteúdo FRIDAY-004
 
+> **Nota FRIDAY-025 (01/12/2026):** a regra de apresentação de perguntas estruturadas em `skills/core/references/hil.md` e nas entradas dos dois adapters é conteúdo original da FRIDAY. Os mapas locais de proveniência identificam essa adição; revisões upstream e avisos MIT permanecem inalterados. A validação do novo comportamento em clientes reais segue pendente no [relatório FRIDAY-025](../validation/FRIDAY-025-structured-user-questions.md).
+
+> **Nota FRIDAY-020 (17–24/11/2026):** a migração linguística traduziu para inglês o catálogo, 19 contratos, nove perfis, três referências, 13 templates Markdown, a prosa do exemplo JSON e os corpos/descrições das 19 entradas por cliente. Os contratos locais preservam a semântica do core com links remapeados para `assets/` e `references/profiles/`; as outras cópias continuam byte a byte iguais ao core. Cada adapter recebeu `references/language.md` de autoria própria FRIDAY-020, registrado em seu mapa individual de proveniência e coberto pelo aviso MIT FRIDAY. A [revisão independente 01](../validation/evidence/FRIDAY-020-language-migration/review-independent-01.md) rejeitou a primeira versão por links locais quebrados e mapa incompleto; as correções são rastreadas no [plano concluído](../plans/completed/FRIDAY-020-language-migration.md); a revisão independente 05 foi favorável com nota e o [aceite final](../validation/FRIDAY-020-acceptance.md) ficou limitado ao recorte observado. A tradução não altera as revisões upstream, os avisos MIT ou a evidência histórica abaixo. A afirmação histórica de ausência de instalador refere-se à FRIDAY-004, antes da implementação FRIDAY-017.
+
 > 07/11/2026 · Conteúdo revisão 2, com licença MIT própria escolhida e publicação autorizada na FRIDAY-005. Sem instalação em clientes.
 
 ## Método e revisões
@@ -61,7 +65,8 @@ Todos os caminhos são relativos a skills/core. As origens informam o fundamento
 Para cada um dos 19 IDs do [catálogo](../../skills/core/catalog.md), existem duas árvores locais em `skills/adapters/codex/<id>/` e `skills/adapters/claude-code/<id>/`. Cada arquivo de conteúdo tem sua origem individual no `references/provenance.md` da própria árvore:
 
 - `SKILL.md`: metadata comum original FRIDAY derivada do contrato e instrução do host; sem corpo upstream literal. Não se inclui metadata UI opcional ou pré-autorização de tools.
-- `references/contract.md`: cópia do contrato de mesmo ID no core, alterando apenas links para referências e assets internos.
+- `references/contract.md`: adaptação do contrato de mesmo ID no core, alterando apenas links para referências, perfis e assets internos.
+- `references/language.md`: orientação EN/PT-BR própria FRIDAY-020, sob MIT FRIDAY; presente no mapa individual de cada árvore.
 - Demais referências e assets: cópias byte a byte dos arquivos canônicos indicados no mapa local; somente recursos usados pelo contrato.
 - `notices/*.txt`: cópias byte a byte dos dois avisos congelados e do aviso MIT próprio FRIDAY. As bases são incluídas conservadoramente por causa dos recursos comuns.
 - `references/provenance.md`: registro original FRIDAY que enumera todos os arquivos da própria árvore e as respectivas fontes.

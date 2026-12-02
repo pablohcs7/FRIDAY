@@ -1,0 +1,13 @@
+wizard PTY: install bundle design for both clients: PASS
+wizard PTY: cancel individual skill before apply: PASS
+wizard PTY: skill description and requirements: PASS
+wizard PTY: Ctrl-C cancels with exit 130: PASS
+wizard PTY: changed preview blocks apply: PASS
+wizard PTY: list project skills: PASS
+wizard PTY: update managed skill for both clients: PASS
+wizard PTY: doctor user scope without write: PASS
+wizard PTY: remove exact managed skill for both clients: PASS
+wizard no TTY: actionable error without write: PASS
+wizard flags: JSON output preserved: PASS
+wizard PTY: English menu and catalog: PASS
+wizard PTY: English preview, confirmation, and temporary-root install: PASS

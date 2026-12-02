@@ -1,27 +1,27 @@
 # Brief — {{featureId}}
 
-> Template: preencher a partir de fontes reais e remover instruções/campos inaplicáveis. Não copiar lacunas como decisões.
+> Template: fill from real sources and remove inapplicable instructions or fields. Do not copy gaps as decisions.
 
-## Problema e hipótese
+## Problem and hypothesis
 
-Público, situação atual, necessidade, resultado observável e hipótese a testar. Estado: rascunho / hipótese proposta / hipótese ancorada / revisado / aprovado / encerrado.
+Audience, current situation, need, observable outcome, and hypothesis to test. Status: draft / proposed hypothesis / anchored hypothesis / reviewed / approved / closed.
 
-## Evidência e opções
+## Evidence and options
 
-| ID | Fato, premissa ou decisão | Fonte | Opção e consequência |
+| ID | Fact, assumption, or decision | Source | Option and consequence |
 | --- | --- | --- | --- |
 | B-01 | {{assertion}} | {{source}} | {{option}} |
 
-Considerar não fazer, reusar e reduzir escopo. Distinguir alternativas de produto e técnicas.
+Consider doing nothing, reuse, and reduced scope. Distinguish product from technical alternatives.
 
-## Lentes de conceito
+## Concept lenses
 
-Seis lentes quando o nível exigir: pacote/hashes, contexto independente, resultado, limitações e destino de cada achado. Lente ausente permanece pendente.
+Six lenses when the level requires them: package/hashes, independent context, result, limits, and destination of each finding. A missing lens remains pending.
 
-## Perguntas e decisões
+## Questions and decisions
 
-Pergunta, resposta proposta, impacto e decisão humana em decisions.md. Referenciar HIL Hipótese e Brief com fonte/hash, sem inventar aprovação.
+Question, proposed answer, impact, and human decision in decisions.md. Reference Hypothesis and Brief HIL with source/hash without inventing approval.
 
-## Próxima etapa
+## Next phase
 
-Recorte, limites, fonte para PRD e alternativas rejeitadas com razão.
+Slice, limits, PRD source, and rejected alternatives with reasons.

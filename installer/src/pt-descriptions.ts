@@ -1,0 +1,21 @@
+export const ptDescriptions: Record<string, string> = {
+  "friday-accept": "Preparar pacote final e obter aceite humano de uma entrega revisada; fechamento não autoriza commit, publicação ou deploy.",
+  "friday-adopt": "Diagnosticar e integrar FRIDAY a projeto existente preservando stack, UI, arquivos e configurações; bootstrap de produto novo pertence a bootstrap.",
+  "friday-apply-fixes": "Executar correções já planejadas e autorizadas, integrar evidências e encaminhar re-revisão independente; não cria ou reclassifica achados.",
+  "friday-bootstrap": "Implementar a fundação mínima de um produto novo após aprovação do produto e plano técnico; projeto existente usa adopt e preparação da máquina tem escopo separado.",
+  "friday-checkpoint": "Salvar ou carregar contexto seletivo e preparar retomada de uma unidade FRIDAY; snapshot não substitui contrato, handoff ou aprovação humana.",
+  "friday-design-solution": "Desenhar TechSpec rastreável a PRD aprovado e código atual; decomposição em tasks pertence a plan-tasks e implementação exige autorização.",
+  "friday-discover": "Amadurecer problema, ideia ou conceito em brief antes do PRD, incluindo lentes quando o nível exigir; revisão de especificação já escrita usa review-design.",
+  "friday-execute-task": "Implementar uma única task exata com escopo e autorização válidos, registrando validação e handoff; não gerencia o DAG nem aprova a entrega.",
+  "friday-flow": "Conduzir ou retomar uma entrega FRIDAY entre fases, usando estado e gates existentes; para produzir um artefato isolado, use a skill da etapa.",
+  "friday-plan-fixes": "Converter achados de uma revisão exata em tasks de correção rastreáveis; não aplica correções nem altera retroativamente o parecer.",
+  "friday-plan-product": "Decompor um resultado amplo em recortes com aceite e dependências antes dos PRDs; um único PRD sem necessidade de recorte usa specify-product.",
+  "friday-plan-refactor": "Planejar mudança estrutural preservando comportamento com baseline, R-IDs e rede de segurança; não implementa refatoração nem adiciona feature.",
+  "friday-plan-remediation": "Transformar relatório de auditoria com evidências em frentes e destinos revisáveis; não exige ferramenta de auditoria específica nem implementa automaticamente.",
+  "friday-plan-tasks": "Decompor PRD e TechSpec em DAG e contratos de tasks executáveis; execução do plano aprovado pertence a run-tasks.",
+  "friday-review": "Revisar entrega, documentos ou diff contra contratos e evidências, com independência declarada; não corrige o alvo enquanto emite parecer.",
+  "friday-review-design": "Avaliar clareza e coerência de brief, PRD ou TechSpec/tasks por lentes independentes antes da implementação; revisão de código entregue usa review.",
+  "friday-run-tasks": "Coordenar DAG e executar sequência de tasks autorizadas com um executor por unidade; para uma única task exata, use execute-task.",
+  "friday-specify-product": "Criar ou atualizar PRD com requisitos e aceite para uma entrega delimitada; arquitetura e tasks pertencem às etapas técnicas.",
+  "friday-triage": "Recomendar e registrar o nível de processo para pedido novo de mudança, correção ou refatoração; retomada com nível válido pertence ao fluxo."
+};

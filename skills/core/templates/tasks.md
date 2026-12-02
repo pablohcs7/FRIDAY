@@ -1,25 +1,25 @@
 # Tasks — {{featureId}}
 
-## Fontes estáveis
+## Stable sources
 
-PRD, TechSpec e decisões com versões; cobertura de obrigações, ambiente e autorização.
+Versioned PRD, TechSpec, and decisions; coverage of obligations, environment, and authorization.
 
-## DAG e manifesto único
+## DAG and single manifest
 
-| ID | Resultado | Depende de | Caminho atual | Estado | Evidência/handoff |
+| ID | Outcome | Depends on | Current path | Status | Evidence/handoff |
 | --- | --- | --- | --- | --- | --- |
 | T-01 | {{outcome}} | {{dependencies}} | {{path}} | {{status}} | {{evidence}} |
 
-Coordenador de tasks é o único dono do DAG e movimentos. Sem ciclos, IDs reciclados, órfãos ou dois escritores por unidade.
+The task coordinator alone owns the DAG and moves. No cycles, recycled IDs, orphans, or two writers on one unit.
 
-## Cobertura
+## Coverage
 
-| Obrigação e fonte | Task/destino | Verificação |
+| Obligation and source | Task/destination | Verification |
 | --- | --- | --- |
 | {{sourceId}} | {{taskId}} | {{check}} |
 
-Todo item recebe destino, adiamento explícito ou pendência; conclusão exige evidência integrada, não apenas mudança de pasta.
+Every item gets a destination, explicit deferral, or open status; completion requires integrated evidence, not a directory move alone.
 
-## Autorização e bloqueios
+## Authorization and blockers
 
-HIL 2 aplicável e dependências; bloqueio afeta somente dependentes. Próxima unidade elegível e pré-requisitos reais.
+Applicable HIL 2 and dependencies; a blocker affects only dependent work. Record the next eligible unit and real prerequisites.

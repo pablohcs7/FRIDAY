@@ -1,50 +1,50 @@
 # friday-plan-remediation
 
-## Acionamento
+## Trigger
 
-Transformar relatório de auditoria com evidências em frentes e destinos revisáveis; não exige ferramenta de auditoria específica nem implementa automaticamente.
+Turn an evidence-backed audit report into reviewable workstreams and destinations. No particular audit tool or automatic implementation is required.
 
-- Exemplo positivo: “Planeje frentes a partir deste relatório de auditoria.”
-- Fora deste contrato: “Execute uma auditoria nova e corrija tudo automaticamente.”
+- Positive example: “Plan workstreams from this audit report.”
+- Outside this contract: “Run a new audit and automatically fix everything.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Relatório identificável com origem/evidência, código atual e autorização para planejar.
+An identifiable report with source and evidence, current code, and authorization to plan.
 
-Mapa de achados, frentes/rotas e destinos, com seleção humana e contratos das frentes aprovadas.
+Own a finding map, workstreams or routes and destinations, human selection, and contracts for approved workstreams.
 
-## Procedimento
+## Procedure
 
-1. Fixe relatório exato e versão/hash; ambiguidade requer escolha. Ausência de relatório bloqueia planejamento dessa origem; não execute ferramenta externa de auditoria por inferência.
-2. Reconfira evidências no código/configuração atuais, preservando relatório. Classifique todo achado com identidade da origem, situação atual, impacto, dependências e destino.
-3. Proponha frentes coesas: nova feature, refatoração, correção ou adiamento. Evite duplicar tasks/planos já existentes; confira dependências sem ciclos e colisões.
-4. Apresente prioridades, efeitos e alternativas para seleção humana das frentes. Frentes aprovadas/adiadas ficam explícitas; autorização para planejar não autoriza implementação.
-5. Encaminhe cada rota selecionada às capacidades pertinentes para produto/solução/tasks ou correções. Fonte, skill ou ambiente ausente fica como pendência do ramo; nada de sucesso ou aprovação inventados.
+1. Fix the exact report and version or hash; ambiguity requires a choice. A missing report blocks planning from that source; do not infer execution of an external audit tool.
+2. Recheck evidence against current code and configuration while preserving the report. Classify every finding with source identity, current state, impact, dependencies, and destination.
+3. Propose coherent workstreams: new feature, refactoring, correction, or deferral. Avoid duplicating existing tasks or plans; check dependencies for cycles and collisions.
+4. Present priorities, effects, and alternatives for human selection of workstreams. Approved and deferred workstreams remain explicit; authorization to plan does not authorize implementation.
+5. Route each selected path to appropriate product, solution, task, or correction capabilities. A missing source, skill, or environment remains an open item for that branch; do not invent success or approval.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- nova feature: `friday-specify-product`.
-- mudança estrutural: `friday-plan-refactor`.
-- achados de revisão para correção: `friday-plan-fixes`.
+- New feature: `friday-specify-product`.
+- Structural change: `friday-plan-refactor`.
+- Review findings for correction: `friday-plan-fixes`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [remediation.md](../assets/remediation.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Todo achado classificado/reconferido, frente e destino explícitos, recorte escolhido pelo humano e nenhuma implementação automática.
+Every finding is classified and rechecked, workstream and destination are explicit, the human chooses scope, and nothing is implemented automatically.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

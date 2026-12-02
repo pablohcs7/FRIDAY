@@ -1,17 +1,17 @@
-# Remediação — {{reportId}}
+# Remediation — {{reportId}}
 
-## Relatório de origem
+## Source report
 
-Caminho, revisão/hash, data, escopo e limitações. Relatório imutável; evidências reconferidas no código atual.
+Path, revision/hash, date, scope, and limits. The report is immutable; recheck evidence in current code.
 
-## Mapa de achados e destinos
+## Finding and destination map
 
-| Identidade do achado | Situação reconferida | Frente/recorte | Destino/task | Decisão |
+| Finding identity | Rechecked state | Workstream/slice | Destination/task | Decision |
 | --- | --- | --- | --- | --- |
 | {{reportPathAndId}} | {{currentEvidence}} | {{workstream}} | {{destination}} | {{selection}} |
 
-Informativos, resolvidos, acionáveis e pendências têm destino explícito. Não exigir marca de auditoria específica nem implementar automaticamente.
+Informational, resolved, actionable, and pending items have explicit destinations. Do not require a particular audit brand or implement automatically.
 
-## Sequência e decisão
+## Sequence and decision
 
-Dependências sem ciclos, prioridade, efeitos e frentes aprovadas/adiadas. Rotas: nova feature, refatoração ou correção; contratos de execução passam por HIL pertinente.
+Cycle-free dependencies, priority, effects, and approved or deferred workstreams. Routes include new feature, refactoring, or correction; execution contracts pass through applicable HIL.

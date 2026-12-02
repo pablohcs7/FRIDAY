@@ -13,7 +13,7 @@ if (input.errors.length) throw new Error(input.errors.map(e => e.message).join('
 const authored = input.toJS() as { catalogVersion: number; kitVersion: string; sourceRevision: string; skills: Record<string, { requires: string[]; requiresWhen: string[] }>; bundles: Record<string, string[]> };
 
 const contentCatalog = await readFile(path.join(repoRoot, 'skills/core/catalog.md'), 'utf8');
-const section = contentCatalog.split('## Contratos e dependências')[1]?.split('## Bundles')[0];
+const section = contentCatalog.split('## Contracts and dependencies')[1]?.split('## Bundles')[0];
 if (!section) throw new Error('content catalog table missing');
 const contentIds = [...section.matchAll(/^\| `([^`]+)` \|/gmu)].map(m => m[1]!);
 const ids = Object.keys(authored.skills);
@@ -28,7 +28,7 @@ for (const row of section.split('\n').filter(line => /^\| `friday-[^`]+` \|/u.te
     throw new Error(`dependency mismatch with content catalog: ${id}`);
   }
 }
-const bundleSection = contentCatalog.split('## Bundles')[1]?.split('## Autoria')[0];
+const bundleSection = contentCatalog.split('## Bundles')[1]?.split('## Authorship, parity, and limits')[0];
 if (!bundleSection) throw new Error('bundle table missing');
 for (const row of bundleSection.split('\n').filter(line => /^\| `(workflow|product|maintenance|design)` \|/u.test(line))) {
   const cells = row.split('|').map(cell => cell.trim());

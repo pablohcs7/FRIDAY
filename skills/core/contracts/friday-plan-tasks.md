@@ -1,49 +1,49 @@
 # friday-plan-tasks
 
-## Acionamento
+## Trigger
 
-Decompor PRD e TechSpec em DAG e contratos de tasks executáveis; execução do plano aprovado pertence a run-tasks.
+Decompose a PRD and TechSpec into a DAG and executable task contracts. Execution of the approved plan belongs to run-tasks.
 
-- Exemplo positivo: “Converta esta solução em tasks com dependências e verificações.”
-- Fora deste contrato: “Execute agora uma task já aprovada.”
+- Positive example: “Turn this solution into tasks with dependencies and checks.”
+- Outside this contract: “Execute an already approved task now.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-PRD, TechSpec, decisões/riscos e planos/handoffs existentes.
+PRD, TechSpec, decisions and risks, and existing plans or handoffs.
 
-tasks.md como manifesto único, contratos em tasks/active e pacote de HIL 2; nenhuma implementação.
+Own `tasks.md` as the single manifest, contracts in `tasks/active`, and the HIL 2 package, without implementing.
 
-## Procedimento
+## Procedure
 
-1. Leia fontes estáveis e inventarie tasks ativas/concluídas, IDs e evidências. Preserve manuais, handoffs e maior ID existente; não recrie uma task concluída para escopo novo.
-2. Mapeie toda obrigação, decisão, risco e teste para unidade/destino. Para fonte legada sem ID, registre identificador local com origem, sem reescrever documento alheio.
-3. Planeje fatias com resultado revisável, arquivos atribuídos, dependências e validação na mesma unidade. Confira DAG acíclico, órfãos e colisões; execução serial é suficiente.
-4. Especifique efeitos autorizados, fora de escopo, pré-requisitos, comandos reais e evidências de aceite. Ambiente ausente é pendência com tarefas afetadas, não tarefa ficticiamente executável.
-5. Apresente matriz de cobertura e TechSpec + DAG/tasks concretos para HIL 2. O autor do plano não implementa por efeito de escrevê-lo; preservar aprovação anterior inalterada.
+1. Read stable sources and inventory active/completed tasks, IDs, and evidence. Preserve manual files, handoffs, and the highest existing ID; do not recreate a completed task for new scope.
+2. Map every obligation, decision, risk, and test to a unit or destination. For a legacy source without an ID, record a local identifier and origin without rewriting someone else's document.
+3. Plan slices with reviewable outcomes, assigned files, dependencies, and validation in the same unit. Check the DAG for cycles, orphans, and collisions; serial execution is sufficient.
+4. Specify authorized effects, out-of-scope work, prerequisites, actual commands, and acceptance evidence. A missing environment is an open item with affected tasks, not a fictitiously executable task.
+5. Present the coverage matrix and concrete TechSpec, DAG, and tasks for HIL 2. Writing the plan does not authorize its author to implement; preserve unchanged prior approval.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- executar plano autorizado: `friday-run-tasks`.
+- Execute an authorized plan: `friday-run-tasks`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [tasks.md](../templates/tasks.md).
 - [task.md](../templates/task.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Cobertura sem órfãos/ciclos, responsabilidades e limites por task claros, comandos/ambiente verificáveis ou bloqueios explícitos; HIL 2 recebe pacote completo.
+Coverage has no orphan or cycle, task responsibilities and boundaries are clear, commands and environment are verifiable or blockers are explicit, and HIL 2 receives a complete package.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

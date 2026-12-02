@@ -1,49 +1,49 @@
 # friday-specify-product
 
-## Acionamento
+## Trigger
 
-Criar ou atualizar PRD com requisitos e aceite para uma entrega delimitada; arquitetura e tasks pertencem às etapas técnicas.
+Create or update a PRD with requirements and acceptance for a bounded delivery. Architecture and tasks belong to technical phases.
 
-- Exemplo positivo: “Escreva o PRD desta entrega com RF/RNF/US e aceite.”
-- Fora deste contrato: “Escolha a arquitetura e implemente as tasks.”
+- Positive example: “Write this delivery's PRD with RF/RNF/US and acceptance.”
+- Outside this contract: “Choose the architecture and implement the tasks.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Pedido/brief, evidências, recorte, decisões e PRD anterior quando existir.
+Request or brief, evidence, slice, decisions, and any existing PRD.
 
-prd.md com obrigações estáveis, jornadas, aceite, limites, premissas e pacote HIL 1.
+Own `prd.md` with stable obligations, journeys, acceptance, boundaries, assumptions, and a HIL 1 package.
 
-## Procedimento
+## Procedure
 
-1. Resolva entrega, mapa de destinos e operação criar/atualizar autorizada. Preserve PRD existente e IDs; brief aprovado é fonte inicial, não deve competir com outro documento de produto.
-2. Mapeie problema, usuários, jornadas, RF/RNF/US, bordas, acessibilidade, métricas e restrições pertinentes. Use fontes do usuário/organização para regra interna, sem inferência normativa.
-3. Reconcilie cada obrigação do brief/recorte a requisito ou destino explícito. Separe fato, premissa, decisão e fora de escopo; não desenhe arquitetura nem DAG.
-4. No nível concept-design, encaminhe revisão de produto com duas lentes independentes antes de HIL 1. Sem capacidade, prepare pacote para sessão nova e mantenha limitação explícita.
-5. Prepare PRD e aceite para HIL 1; registre proposta ao coordenador de decisões. Mudança material em PRD aprovado invalida derivados afetados e exige novo aceite somente dessa parte.
+1. Identify the delivery, destination map, and authorized create/update operation. Preserve the existing PRD and IDs; an approved brief is an input, not a competing product document.
+2. Map the problem, users, journeys, RF/RNF/US, edge cases, accessibility, metrics, and relevant constraints. Use user or organization sources for internal rules without inventing norms.
+3. Reconcile every brief or slice obligation to a requirement or explicit destination. Separate fact, assumption, decision, and out-of-scope work; do not design architecture or a DAG.
+4. At concept-design level, route product review with two independent lenses before HIL 1. Without the capability, prepare a package for a new session and keep the limitation explicit.
+5. Prepare the PRD and acceptance for HIL 1; send the proposal to the decision coordinator. A material change to an approved PRD invalidates affected derivatives and requires renewed acceptance only for that part.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- revisão aprofundada de produto: `friday-review-design`.
-- solução do PRD aprovado: `friday-design-solution`.
+- In-depth product review: `friday-review-design`.
+- Solution for an approved PRD: `friday-design-solution`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [prd.md](../assets/prd.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Toda obrigação coberta ou pendência explícita; critérios observáveis e IDs preservados; HIL 1 válido antes de execução dependente.
+Every obligation is covered or explicitly pending, criteria are observable, IDs are preserved, and HIL 1 is valid before dependent execution.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

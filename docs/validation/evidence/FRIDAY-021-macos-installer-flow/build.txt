@@ -1,0 +1,2 @@
+$ tsc && node dist/generate-catalog.js
+catalog: 19 skills, 5 bundles, 1532944 bytes

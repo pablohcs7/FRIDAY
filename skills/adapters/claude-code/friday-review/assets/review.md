@@ -1,23 +1,23 @@
-# Revisão — {{reviewId}}
+# Review — {{reviewId}}
 
-## Alvo e independência
+## Target and independence
 
-Base resolvida ou null, inventário de arquivos/hashes, contratos/obrigações, configuração/ambiente e data. Contexto independente ou revisão pelo autor declarada; não herdar enquadramento autoral.
+Resolved base or null, file/hash inventory, contracts and obligations, configuration/environment, and date. Declare independent context or author self-review; do not inherit the author's framing.
 
-## Matriz de cobertura
+## Coverage matrix
 
-| Obrigação | Artefato | Evidência atual | Resultado/limitação |
+| Obligation | Artifact | Current evidence | Result/limit |
 | --- | --- | --- | --- |
 | {{sourceId}} | {{path}} | {{check}} | {{result}} |
 
-## Achados
+## Findings
 
-| ID | Classe | Causa e evidência | Impacto | Destino proposto |
+| ID | Class | Cause and evidence | Impact | Proposed destination |
 | --- | --- | --- | --- | --- |
 | CR-01 | {{severity}} | {{evidence}} | {{impact}} | {{destination}} |
 
-Identidade: caminho desta revisão + ID. Não duplicar achado ou editar retroativamente relatório emitido.
+Identity is this review's path plus ID. Do not duplicate a finding or retroactively edit an issued report.
 
-## Parecer
+## Verdict
 
-approved / approved_with_notes / rejected / blocked, com motivo, testes executados/não executados, limitações e próxima ação. Notes somente opcionais. Revisor não corrige o alvo enquanto emite parecer. Re-revisão é relatório novo vinculado ao anterior.
+`approved` / `approved_with_notes` / `rejected` / `blocked`, with reason, tests run and not run, limits, and next action. Notes are optional only. The reviewer does not fix the target while issuing the verdict. Another review is a new report linked to the prior one.

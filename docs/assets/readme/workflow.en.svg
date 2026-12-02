@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="650" viewBox="0 0 1600 650" role="img" aria-labelledby="title description">
+  <title id="title">How work progresses with FRIDAY</title>
+  <desc id="description">Understand the request and choose the planning level, HIL 0; define the product, HIL 1; plan and approve execution, HIL 2; build and test; review; deliver for evaluation and acceptance, HIL 3. Findings lead to approved corrections and another review.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m 1 1 7 4 -7 4" fill="none" stroke="#7895bc" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="650" rx="28" fill="#101a2e"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="48" y="66" fill="#f3f7ff" font-size="37" font-weight="650">How work progresses</text>
+    <text x="48" y="111" fill="#b6c6df" font-size="25">First understand the request. Then agree on the work and build in stages.</text>
+    <g fill="#192a43" stroke="#3b5477" stroke-width="1.5">
+      <rect x="48" y="165" width="224" height="247" rx="16"/>
+      <rect x="302" y="165" width="224" height="247" rx="16"/>
+      <rect x="556" y="165" width="224" height="247" rx="16"/>
+      <rect x="810" y="165" width="224" height="247" rx="16"/>
+      <rect x="1064" y="165" width="224" height="247" rx="16"/>
+      <rect x="1318" y="165" width="224" height="247" rx="16"/>
+    </g>
+    <g stroke="#7895bc" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M 278 280 H 294"/>
+      <path d="M 532 280 H 548"/>
+      <path d="M 786 280 H 802"/>
+      <path d="M 1040 280 H 1056"/>
+      <path d="M 1294 280 H 1310"/>
+    </g>
+    <g fill="#8ba8d1" font-size="24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+      <text x="70" y="207">01</text>
+      <text x="324" y="207">02</text>
+      <text x="578" y="207">03</text>
+      <text x="832" y="207">04</text>
+      <text x="1086" y="207">05</text>
+      <text x="1340" y="207">06</text>
+    </g>
+    <g fill="#f3f7ff" font-size="30" font-weight="650">
+      <text x="70" y="257">Understand</text>
+      <text x="324" y="257">Define</text>
+      <text x="578" y="257">Plan</text>
+      <text x="832" y="257">Build</text>
+      <text x="1086" y="257">Review</text>
+      <text x="1340" y="257">Deliver</text>
+    </g>
+    <g fill="#bccae1" font-size="22">
+      <text x="70" y="299">What needs</text>
+      <text x="70" y="328">solving?</text>
+      <text x="324" y="299">What will we</text>
+      <text x="324" y="328">build?</text>
+      <text x="578" y="299">How will we</text>
+      <text x="578" y="328">do it?</text>
+      <text x="832" y="299">Implement</text>
+      <text x="832" y="328">and test</text>
+      <text x="1086" y="299">Check what</text>
+      <text x="1086" y="328">was done</text>
+      <text x="1340" y="299">You assess</text>
+      <text x="1340" y="328">and accept</text>
+    </g>
+    <g fill="#183e42" stroke="#468a81">
+      <rect x="70" y="351" width="103" height="38" rx="9"/>
+      <rect x="324" y="351" width="103" height="38" rx="9"/>
+      <rect x="578" y="351" width="103" height="38" rx="9"/>
+      <rect x="1340" y="351" width="103" height="38" rx="9"/>
+    </g>
+    <g fill="#8af0dc" font-size="22" font-weight="600">
+      <text x="89" y="377">HIL 0*</text>
+      <text x="343" y="377">HIL 1*</text>
+      <text x="597" y="377">HIL 2*</text>
+      <text x="1359" y="377">HIL 3*</text>
+    </g>
+    <text x="48" y="461" fill="#b6c6df" font-size="24">For UI work, you also check the visuals and main interactions before review.</text>
+    <rect x="48" y="493" width="1494" height="72" rx="14" fill="#292741" stroke="#655780"/>
+    <text x="74" y="538" fill="#e0d5f7" font-size="25">Need a change? Plan the fix → approve it → fix it → review again</text>
+    <text x="48" y="600" fill="#b6c6df" font-size="23">* HIL marks your decisions. Simple changes need fewer steps; valid approvals remain in force.</text>
+    <text x="48" y="630" fill="#b6c6df" font-size="23">See the HIL reference linked in the README.</text>
+  </g>
+</svg>

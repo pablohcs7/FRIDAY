@@ -1,5 +1,7 @@
 # Catálogo de skills
 
+[English](../docs/en/skills.md)
+
 A primeira implementação de conteúdo está na bancada: **19 contratos comuns e 19 entradas para cada cliente, Codex e Claude Code**. As árvores locais passaram por verificações estáticas de metadata, recursos e paridade. A FRIDAY-008 teve recorte documental Codex aceito pelo mantenedor e Claude explicitamente adiado; a FRIDAY-004 foi aceita para versionamento/publicação na FRIDAY-005. Isso não atesta todos os contratos em todos os clientes.
 
 ## Onde está cada peça
@@ -12,7 +14,7 @@ A primeira implementação de conteúdo está na bancada: **19 contratos comuns 
 - [Adapter Codex](adapters/codex) e [adapter Claude Code](adapters/claude-code): SKILL.md por capacidade com recursos locais autocontidos.
 - [Origem por arquivo e avisos](../docs/research/CONTENT-PROVENANCE.md) e [verificações/limitações](../docs/validation/FRIDAY-004-content-checks.md).
 
-As saídas são cópias reconciliadas do núcleo; não há gerador mantido das skills; o CLI local do instalador está em validação própria na FRIDAY-017, sem HIL 3. Cada skill leva apenas seu contrato e recursos necessários, sem depender do clone FRIDAY, repositório upstream, symlink ou pasta irmã. Metadata usa somente name/description; o texto específico de cada host fica na entrada. Não há configuração, hook ou pré-autorização de tools embutida.
+As saídas são cópias reconciliadas do núcleo; não há gerador mantido das skills. O CLI e o menu locais tiveram HIL 3 nos recortes macOS temporários registrados na FRIDAY-017, sem instalação aceita em clientes reais; a [migração bilíngue FRIDAY-020](../docs/validation/FRIDAY-020-acceptance.md) recebeu aceite final no seu recorte documentado. Cada skill leva apenas seu contrato e recursos necessários, sem depender do clone FRIDAY, repositório upstream, symlink ou pasta irmã. Metadata usa somente name/description; o texto específico de cada host fica na entrada. Não há configuração, hook ou pré-autorização de tools embutida.
 
 ## Direção preservada
 
@@ -28,6 +30,6 @@ A primeira fixture web e seus checks práticos estão na [FRIDAY-012](../docs/va
 
 ## Continuidade
 
-A [sequência aprovada](../docs/research/KIT-SPECIFICATION.md) avançou pelos perfis web e NestJS/PostgreSQL aceitos em seus recortes locais. Claude segue adiado por falta de acesso. o CLI local está em execução na FRIDAY-017 e release continua tarefa separada; fixtures locais não são instalador do kit.
+A [sequência aprovada](../docs/research/KIT-SPECIFICATION.md) avançou pelos perfis web e NestJS/PostgreSQL aceitos em seus recortes locais. Claude segue adiado por falta de acesso. O CLI local da FRIDAY-017 foi aceito no recorte documentado; release continua tarefa separada. As fixtures locais não são o instalador do kit.
 
 Os avisos MIT aplicáveis acompanham o conteúdo derivado. O conteúdo próprio está sob [MIT](../LICENSE), conforme escolha do mantenedor; os avisos upstream foram preservados e cada saída inclui o aviso próprio. Nenhum pacote ou comando de instalação está publicado. O repositório público contém o estado de desenvolvimento.

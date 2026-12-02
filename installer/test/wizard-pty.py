@@ -4,14 +4,17 @@
 from __future__ import annotations
 
 import errno
+import fcntl
 import json
 import os
 import pty
 import re
 import select
 import subprocess
+import struct
 import sys
 import tempfile
+import termios
 import time
 from pathlib import Path
 from typing import Callable
@@ -21,8 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "dist" / "cli.js"
 
 
-def session(cwd: Path, home: Path, answers: list[tuple[str, str | Callable[[], str]]], label: str) -> tuple[int, str]:
+def session(cwd: Path, home: Path, answers: list[tuple[str, str | Callable[[], str]]], label: str, language: str = "pt-BR", columns: int = 80) -> tuple[int, str]:
     master, slave = pty.openpty()
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 24, columns, 0, 0))
     env = os.environ.copy()
     env["HOME"] = str(home)
     child = subprocess.Popen(
@@ -62,7 +66,7 @@ def session(cwd: Path, home: Path, answers: list[tuple[str, str | Callable[[], s
         pending = pending.split(wanted, 1)[1]
 
     try:
-        for marker, answer in answers:
+        for marker, answer in [("Language / Idioma [", "2" if language == "pt-BR" else "1"), *answers]:
             read_until(marker)
             value = answer() if callable(answer) else answer
             os.write(master, (value if value == "\x03" else f"{value}\n").encode())
@@ -101,7 +105,7 @@ def main() -> None:
         raise SystemExit("PTY scenario requires macOS/Linux; Windows needs its own console test")
     with tempfile.TemporaryDirectory(prefix="friday017-menu-") as scratch:
         root = Path(scratch)
-        target = root / "project"
+        target = root / "Instalar projeto"
         home = root / "home"
         target.mkdir()
         home.mkdir()
@@ -115,6 +119,10 @@ def main() -> None:
         ]
         code_install, transcript_install = session(target, home, install, "install")
         assert code_install == 0, transcript_install
+        bundle_text = clean(transcript_install, target, home)
+        assert "full (19 skills incluídas)" in bundle_text, bundle_text
+        assert "workflow (12 skills incluídas)" in bundle_text, bundle_text
+        assert "design (1 skill incluída)" in bundle_text, bundle_text
         assert "Número da opção (q para sair): " in clean(transcript_install, target, home)
         assert "Números separados por vírgula (q para sair): " in clean(transcript_install, target, home)
         if "NO_COLOR" in os.environ:
@@ -132,12 +140,13 @@ def main() -> None:
             ("q para sair", "1"),
             ("q para sair", "1"),
             ("q para sair", "2"),
-            ("Buscar por nome ou descrição (Enter mostra todas): ", "triage"),
+            ("Buscar por nome ou descrição (Enter mostra todas): ", "pedido novo de mudança"),
             ("q para sair", "1"),
             ("Aplicar exatamente esta prévia? [s/N] ", "n"),
         ]
         code_cancel, transcript_cancel = session(target, home, cancel, "cancel")
         assert code_cancel == 0, transcript_cancel
+        assert "friday-triage" in transcript_cancel
         assert not (target / ".agents/skills/friday-triage").exists()
 
         details_answers = [
@@ -200,7 +209,7 @@ def main() -> None:
             ("Aplicar exatamente esta prévia? [s/N] ", "s"),
         ]
         code_update, transcript_update = session(target, home, update_answers, "update")
-        assert code_update == 0 and "update: applied" in transcript_update, transcript_update
+        assert code_update == 0 and "update: aplicado" in transcript_update, transcript_update
 
         doctor_answers = [
             ("q para sair", "5"),
@@ -208,7 +217,7 @@ def main() -> None:
             ("q para sair", "1"),
         ]
         code_doctor, transcript_doctor = session(target, home, doctor_answers, "doctor")
-        assert code_doctor == 0 and "node: found" in transcript_doctor, transcript_doctor
+        assert code_doctor == 0 and "node: encontrado" in transcript_doctor, transcript_doctor
 
         remove_answers = [
             ("q para sair", "3"),
@@ -222,8 +231,46 @@ def main() -> None:
         assert not (target / ".agents/skills/friday-review-design").exists()
         assert not (target / ".claude/skills/friday-review-design").exists()
 
+        english_answers = [
+            ("Option number (q to quit): ", "4"),
+            ("Option number (q to quit): ", "1"),
+            ("Comma-separated numbers (q to quit): ", "1"),
+        ]
+        code_english, transcript_english = session(target, home, english_answers, "English list", language="en", columns=42)
+        assert code_english == 0, transcript_english
+        assert str(target) in transcript_english and "Install projeto" not in transcript_english
+        english_text = clean(transcript_english, target, home)
+        assert "SKILL INSTALLER" in english_text and "SKILL CATALOG" in english_text, english_text
+        assert "INSTALADOR DE SKILLS" not in english_text, english_text
+        assert "Pode usar" not in english_text, english_text
+        assert re.search(r"May use 4 other skills depending on\s+workflow", english_text), english_text
+        assert re.search(r"May use 17 other skills depending on\s+workflow", english_text), english_text
+        assert not re.search(r"[áàâãéêíóôõúç]", english_text.split("SKILL INSTALLER", 1)[1], re.I), english_text
+        assert all(len(line) <= 42 for line in english_text.splitlines() if line.startswith("     ")), [
+            (len(line), line) for line in english_text.splitlines() if line.startswith("     ") and len(line) > 42
+        ]
+
+        english_root = root / "english"
+        english_root.mkdir()
+        english_install = [
+            ("Option number (q to quit): ", "1"),
+            ("Option number (q to quit): ", "1"),
+            ("Comma-separated numbers (q to quit): ", "1"),
+            ("Option number (q to quit): ", "1"),
+            ("Comma-separated numbers (q to quit): ", "4"),
+            ("Apply this exact preview? [y/N] ", "y"),
+        ]
+        code_en_install, transcript_en_install = session(english_root, home, english_install, "English install", language="en")
+        assert code_en_install == 0, transcript_en_install
+        english_bundle_text = clean(transcript_en_install, english_root, home)
+        assert "full (19 included skills)" in english_bundle_text, english_bundle_text
+        assert "workflow (12 included skills)" in english_bundle_text, english_bundle_text
+        assert "design (1 included skill)" in english_bundle_text, english_bundle_text
+        assert (english_root / ".agents/skills/friday-review-design/SKILL.md").is_file()
+        assert "install: applied" in transcript_en_install
+
         non_tty = subprocess.run(["node", str(CLI)], cwd=target, env={**os.environ, "HOME": str(home)}, capture_output=True, text=True)
-        assert non_tty.returncode == 2 and "exige um terminal" in non_tty.stdout
+        assert non_tty.returncode == 2 and "requires a terminal" in non_tty.stdout
         flags = subprocess.run(["node", str(CLI), "list", "--agent", "codex", "--scope", "project", "--cwd", str(target), "--json"], cwd=target, env={**os.environ, "HOME": str(home)}, capture_output=True, text=True)
         assert flags.returncode == 0 and json.loads(flags.stdout)["status"] == "ok"
         assert not (home / ".agents").exists() and not (home / ".claude").exists()
@@ -239,6 +286,8 @@ def main() -> None:
         print("wizard PTY: remove exact managed skill for both clients: PASS")
         print("wizard no TTY: actionable error without write: PASS")
         print("wizard flags: JSON output preserved: PASS")
+        print("wizard PTY: English menu and catalog: PASS")
+        print("wizard PTY: English preview, confirmation, and temporary-root install: PASS")
         if len(sys.argv) == 3 and sys.argv[1] == "--record":
             evidence = Path(sys.argv[2])
             evidence.mkdir(parents=True, exist_ok=True)

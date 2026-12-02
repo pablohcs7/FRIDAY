@@ -1,66 +1,66 @@
 # friday-flow
 
-## Acionamento
+## Trigger
 
-Conduzir ou retomar uma entrega FRIDAY entre fases, usando estado e gates existentes; para produzir um artefato isolado, use a skill da etapa.
+Guide or resume a FRIDAY delivery across phases using existing state and gates. Use the phase skill for an isolated artifact.
 
-- Exemplo positivo: “Retome a entrega e continue pela próxima etapa autorizada.”
-- Fora deste contrato: “Escreva somente o PRD desta mudança.”
+- Positive example: “Resume the delivery and continue with the next authorized phase.”
+- Outside this contract: “Write only the PRD for this change.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Pedido/ID inequívoco, instruções locais, fontes existentes e escopo autorizado.
+An unambiguous request or delivery ID, local instructions, existing sources, and authorized scope.
 
-Índice do fluxo, decisões/gates, seleção de fase e próxima ação. O coordenador mantém checkpoint e decisões; cada etapa permanece dona de seu artefato.
+Own the workflow index, decisions and gates, phase selection, and next action. The coordinator maintains checkpoint and decisions; each phase owns its artifact.
 
-## Procedimento
+## Procedure
 
-1. Reconcilie raiz, instruções, mapa de destinos, estado real e autorizações; se houver checkpoint, siga a recuperação seletiva antes de escolher fase. Sem entrega identificável, peça somente o dado que impede localizá-la.
-2. Sem nível decidido, encaminhe triage. Para ideia incerta, discover; para pedido amplo, plan-product. Produto novo segue bootstrap e existente pode seguir adopt, sempre conforme escopo e gates. Não refaça decisão anterior válida.
-3. Na rota SDD: specify-product → HIL 1 → design-solution + plan-tasks → HIL 2 → run-tasks/execute-task → conferência visual pertinente → review → accept/HIL 3. Nível focused permite contrato curto equivalente; lean permite pacote conjunto. No nível concept-design, acrescente conceito e review-design nos pontos descritos em HIL.
-4. Parecer com achados acionáveis segue plan-fixes → HIL de execução pertinente → apply-fixes → nova review independente. Refatoração usa plan-refactor; auditoria usa plan-remediation. Registrar seleção humana para opcionais. Não tratar review favorável como HIL 3.
-5. Antes de cada ramo, confira capacidade realmente disponível ou artefato existente válido. Etapa ausente bloqueia somente a criação/atualização dependente; informe o ID necessário e como encaminhar a uma sessão/capacidade adequada. Não simule uma skill, lente, aprovação ou instalação.
-6. Integre handoffs e evidências por seus donos antes de atualizar índice; não avance por movimento de arquivo. Ao aguardar gate, grave waiting_hil e o pacote concreto. Ao pausar, reconcilie escritores/processos; não encerre por snapshot.
+1. Reconcile the root, instructions, destination map, actual state, and authorization. If a checkpoint exists, follow selective recovery before choosing a phase. If the delivery cannot be identified, ask only for the fact needed to locate it.
+2. Without a decided process level, route to triage. Use discover for an uncertain idea and plan-product for a broad request. New products may use bootstrap; existing projects may use adopt, always within scope and gates. Do not repeat a valid prior decision.
+3. For SDD: specify-product → HIL 1 → design-solution and plan-tasks → HIL 2 → run-tasks/execute-task → applicable visual verification → review → accept/HIL 3. Focused permits an equivalent short contract; lean permits a combined package. Concept-design adds concept and review-design at the points defined in HIL.
+4. An actionable review leads to plan-fixes → applicable execution HIL → apply-fixes → another independent review. Use plan-refactor for refactoring and plan-remediation for audit findings. Record human selection of optional paths. Do not treat a favorable review as HIL 3.
+5. Before each branch, check that the capability is available or that a valid existing artifact satisfies the input. A missing phase blocks only dependent creation or update; report the required ID and how to route work to a suitable session or capability. Do not simulate a skill, lens, approval, or installation.
+6. Integrate handoffs and evidence from their owners before updating the index. Do not advance merely because a file moved. While awaiting a gate, record `waiting_hil` and the concrete decision package. When pausing, reconcile writers and processes; do not stop on a snapshot alone.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- pedido sem nível: `friday-triage`.
-- ideia/conceito: `friday-discover`.
-- recorte amplo: `friday-plan-product`.
-- fundação nova: `friday-bootstrap`.
-- adoção existente: `friday-adopt`.
-- produto: `friday-specify-product`.
-- solução: `friday-design-solution`.
-- lentes de design: `friday-review-design`.
-- plano: `friday-plan-tasks`.
-- execução: `friday-run-tasks`.
-- revisão: `friday-review`.
-- planejar correções: `friday-plan-fixes`.
-- aplicar correções: `friday-apply-fixes`.
-- refatoração: `friday-plan-refactor`.
-- auditoria: `friday-plan-remediation`.
-- salvar/carregar: `friday-checkpoint`.
-- aceite: `friday-accept`.
+- Request without a level: `friday-triage`.
+- Idea or concept: `friday-discover`.
+- Broad scope: `friday-plan-product`.
+- New foundation: `friday-bootstrap`.
+- Existing-project adoption: `friday-adopt`.
+- Product: `friday-specify-product`.
+- Solution: `friday-design-solution`.
+- Design lenses: `friday-review-design`.
+- Plan: `friday-plan-tasks`.
+- Execution: `friday-run-tasks`.
+- Review: `friday-review`.
+- Plan fixes: `friday-plan-fixes`.
+- Apply fixes: `friday-apply-fixes`.
+- Refactor: `friday-plan-refactor`.
+- Audit: `friday-plan-remediation`.
+- Save/load: `friday-checkpoint`.
+- Acceptance: `friday-accept`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer installation of tools or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [decisions.md](../assets/decisions.md).
-- [checkpoint.example.json](../assets/checkpoint.example.json) — exemplo documental, sem schema/helper executável.
+- [checkpoint.example.json](../assets/checkpoint.example.json) is a documentary example, not an executable schema or helper.
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Fase e próxima ação correspondem às fontes atuais e ao alcance humano; cada pendência tem destino e o índice não inventa progresso.
+The phase and next action match current sources and human authorization. Every open item has a destination; the index does not invent progress.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

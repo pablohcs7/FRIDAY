@@ -1,0 +1,80 @@
+{
+  "checked_at_utc": "2026-12-01T12:21:41.688872+00:00",
+  "docker": {
+    "24.22.3": {
+      "index_digest": "sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+      "response_sha256": "8f49ae97e78df8138418a6d40711047fbc1f217191f57ed7a9520c6823f1f4bf",
+      "selected_manifests": {
+        "amd64": "sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1",
+        "arm64": "sha256:221646a62126710eec41d5acdb3e220ce1f16fa0a5ae223ebe339853a78b4824"
+      },
+      "url": "https://hub.docker.com/v2/repositories/library/node/tags/24.22.3-bookworm-slim"
+    },
+    "26.13.1": {
+      "index_digest": "sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9",
+      "response_sha256": "8d5e4cceb62e32253f92c90a312509fefe46b7df0590c4b98de69b6f93ef9c00",
+      "selected_manifests": {
+        "amd64": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+        "arm64": "sha256:a654e335251c185023165a81c4b94aa810324ad792ce8197ca2fb9c0be43ef76"
+      },
+      "url": "https://hub.docker.com/v2/repositories/library/node/tags/26.13.1-bookworm-slim"
+    }
+  },
+  "host_filesystem": "APFS (diskutil info /System/Volumes/Data)",
+  "image_inspect": [
+    {
+      "architecture": "arm64",
+      "os": "linux",
+      "platform": "linux/arm64",
+      "repo_digests": [
+        "node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+      ],
+      "selected_manifest_digest_from_local_inspect": "sha256:221646a62126710eec41d5acdb3e220ce1f16fa0a5ae223ebe339853a78b4824",
+      "version": "24.22.3"
+    },
+    {
+      "architecture": "amd64",
+      "os": "linux",
+      "platform": "linux/amd64",
+      "repo_digests": [
+        "node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+      ],
+      "selected_manifest_digest_from_local_inspect": "sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1",
+      "version": "24.22.3"
+    },
+    {
+      "architecture": "arm64",
+      "os": "linux",
+      "platform": "linux/arm64",
+      "repo_digests": [
+        "node@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9"
+      ],
+      "selected_manifest_digest_from_local_inspect": "sha256:a654e335251c185023165a81c4b94aa810324ad792ce8197ca2fb9c0be43ef76",
+      "version": "26.13.1"
+    },
+    {
+      "architecture": "amd64",
+      "os": "linux",
+      "platform": "linux/amd64",
+      "repo_digests": [
+        "node@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9"
+      ],
+      "selected_manifest_digest_from_local_inspect": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+      "version": "26.13.1"
+    }
+  ],
+  "node": {
+    "24.22.3": {
+      "archive_sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+      "line": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd  node-v24.22.3-darwin-arm64.tar.gz",
+      "shasums_sha256": "06d17307d84ec057dd2783863f12cb228c9273f9424b330532e4e3699f5d47c9",
+      "url": "https://nodejs.org/dist/v24.22.3/SHASUMS256.txt"
+    },
+    "26.13.1": {
+      "archive_sha256": "aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735",
+      "line": "aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735  node-v26.13.1-darwin-arm64.tar.gz",
+      "shasums_sha256": "41f4c8ff7c0634558469d6f6c8744cecf417d3fd0aed5c57b3c2c571335a62dc",
+      "url": "https://nodejs.org/dist/v26.13.1/SHASUMS256.txt"
+    }
+  }
+}

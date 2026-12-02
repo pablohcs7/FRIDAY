@@ -161,7 +161,7 @@ export async function prepare(options: Options): Promise<{ plan: Plan; catalog: 
   } else {
     if (options.command === 'remove' && options.bundles.length) throw new CliError('remove requires exact --skill IDs', 2);
     let selected = options.command === 'remove' ? [...new Set(options.skills.map(id => { if (!(id in catalog.skills) && !state.managedSkills.some(x => x.skillId === id)) throw new CliError(`unknown skill: ${id}`, 2); return id; }))] : expandSelection(catalog, options.skills, options.bundles);
-    if (options.command === 'update' && selected.length === 0) selected = state.managedSkills.filter(x => chosenAgents.includes(x.agent)).map(x => x.skillId);
+    if (options.command === 'update' && selected.length === 0) selected = [...new Set(state.managedSkills.filter(x => chosenAgents.includes(x.agent)).map(x => x.skillId))];
     if (selected.length === 0) throw new CliError('select --skill or --bundle', 2);
     for (const agent of chosenAgents) for (const id of selected) {
       const target = destination(root, agent, id);

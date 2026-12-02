@@ -1,48 +1,48 @@
-# Estado, autoria e recuperação
+# State, ownership, and recovery
 
-## Destinos e donos
+## Destinations and owners
 
-Reutilize a convenção do consumidor, registrando um mapa único de destinos. Sem equivalente, use `docs/friday/features/<slug>/`. Crie apenas artefatos da fase: brief, PRD, TechSpec, `tasks.md`, `tasks/active/`, `tasks/completed/`, `decisions.md`, `checkpoint.json`, `snapshot.md` e `reviews/<id>/`. Não migre arquivos existentes só para seguir o fallback; nunca mantenha duas fontes concorrentes.
+Reuse the consuming project's conventions and record one destination map. Without an equivalent, use `docs/friday/features/<slug>/`. Create only artifacts needed for the phase: brief, PRD, TechSpec, `tasks.md`, `tasks/active/`, `tasks/completed/`, `decisions.md`, `checkpoint.json`, `snapshot.md`, and `reviews/<id>/`. Do not move existing files merely to follow the fallback; never maintain competing sources of truth.
 
-| Responsável | Escrita permitida |
+| Role | Permitted writing |
 | --- | --- |
-| Coordenador do fluxo | Checkpoint e registro de decisões. Integra propostas dos demais papéis, sem inventar decisão humana. |
-| Coordenador de tasks/correções | DAG, manifesto e movimentos de tasks; entrega atualização ao coordenador do fluxo. |
-| Autor de produto/solução | Seus contratos e derivados explicitamente reconciliados. |
-| Executor | Arquivos atribuídos e handoff da task exata. Não altera DAG nem checkpoint global. |
-| Revisor | Relatório novo e evidências próprias; não corrige o alvo durante o parecer. |
-| Checkpoint | Prepara snapshot e atualização; só persiste índice quando atua como coordenador designado e sem outro escritor. |
+| Flow coordinator | Checkpoint and decision record. Integrates proposals from other roles without inventing a human decision. |
+| Task/fix coordinator | DAG, manifest, and task moves; hands updates to the flow coordinator. |
+| Product/solution author | Their contracts and explicitly reconciled derivatives. |
+| Executor | Assigned files and handoff for the exact task. Does not change the DAG or global checkpoint. |
+| Reviewer | New report and own evidence; does not correct the target while issuing a verdict. |
+| Checkpoint | Prepares snapshot and update; persists the index only when acting as designated coordinator without another writer. |
 
-Uma sessão pode exercer papéis sequencialmente, respeitando essas fronteiras. Não usar escritores concorrentes na mesma unidade. Sem coordenador ativo, designe um único responsável na sessão antes da escrita do índice. Delegação exige autorização e capacidade real; execução serial é normal.
+One session may perform roles sequentially while respecting these boundaries. Do not run concurrent writers on the same unit. Without an active coordinator, designate a single responsible writer in the session before updating the index. Delegation requires authorization and real capability; serial execution is normal.
 
-Preserve contratos, decisões, evidências, IDs e planos concluídos. Relatório emitido é imutável: nova revisão referencia a anterior. Artefatos históricos de outra entrega não estabelecem comportamento atual nem devem ser atualizados retroativamente; consulte código, testes e documentação durável atuais.
+Preserve contracts, decisions, evidence, IDs, and completed plans. An issued report is immutable: a new review references the prior one. Historical artifacts from another delivery do not establish current behavior and must not be retroactively updated; consult current code, tests, and durable documentation.
 
-## Índice documental
+## Documentary index
 
-O exemplo de checkpoint é material de autoria: não é schema executável ou helper. Preserve os campos propostos sem prometer validação automatizada. Antes do primeiro código de persistência, validar formatos/enums e compatibilidade em tarefa própria.
+The checkpoint example is an authoring aid, not an executable schema or helper. Preserve its proposed fields without promising automated validation. Before writing persistence code, validate formats, enums, and compatibility in its own task.
 
-| Campo | Significado documental |
+| Field | Documentary meaning |
 | --- | --- |
-| `schemaVersion`, `generation` | Versão ilustrativa 1; geração aumenta somente depois de gravação conferida. Versão desconhecida impede uso automático. |
-| `featureId`, `objective`, `level` | Entrega e resultado exatos; nível decidido ou `null` antes do HIL 0. |
+| `schemaVersion`, `generation` | Illustrative version 1; increment generation only after verified writing. Unknown version prevents automatic use. |
+| `featureId`, `objective`, `level` | Exact delivery and outcome; decided level or `null` before HIL 0. |
 | `phase` | `triage`, `concept`, `product`, `solution`, `tasks`, `execution`, `review`, `fixes`, `acceptance`, `completed`. |
 | `status` | `active`, `waiting_hil`, `paused`, `blocked`, `completed`. |
-| `sources` | Fontes existentes com caminhos relativos à raiz atual do consumidor; ausentes não ganham caminhos fictícios. |
-| `approvedSources` | Itens com `path`, `sha256`, `decisionId` e `scope`. Devem resolver para decisão humana e conteúdo reais. |
-| `pendingHil`, `blockers`, `reviewStatus` | Gate/pergunta/itens afetados, bloqueios com evidência e parecer atual, ou `null` quando não existe. |
-| `correctionRound`, `roundsWithoutProgress` | Contadores persistidos entre sessões, sem reinício para contornar escalonamento. |
-| `base`, `limitations` | HEAD resolvido ou `null` sem Git/commit; limitações e evidência das mudanças, inclusive não rastreadas. |
-| `nextAction` | Ação concreta, capacidade necessária e fontes/seções a ler; pode aguardar autorização. |
+| `sources` | Existing sources with paths relative to the consuming project's current root; missing sources get no fictional path. |
+| `approvedSources` | Entries with `path`, `sha256`, `decisionId`, and `scope`, resolving to real human decisions and content. |
+| `pendingHil`, `blockers`, `reviewStatus` | Gate/question/affected items, evidence-backed blockers, and current verdict, or `null` if absent. |
+| `correctionRound`, `roundsWithoutProgress` | Counters persisted across sessions, without reset to bypass escalation. |
+| `base`, `limitations` | Resolved HEAD or `null` without Git/commit; limitations and evidence of changes, including untracked files. |
+| `nextAction` | Concrete action, required capability, and sources/sections to read; may await authorization. |
 
-Paths de documentos são relativos à raiz atual do consumidor; confirme o root e o mapa de destinos na retomada. Rejeite caminhos que escapem desse root ou apontem a recursos inesperados. Não execute absolutos herdados após clone/movimento. Owner real, PID/host, handles e evidência local de worktree pertencem a runtime local ignorado, por exemplo `.friday/runtime/`; não versionar esses dados, home, tokens ou credenciais. Confira o ignore do consumidor antes de gravar runtime; se a alteração não estiver autorizada, mantenha essa parte pendente e não grave dado sensível.
+Document paths are relative to the consuming project's current root; confirm that root and destination map on resumption. Reject paths escaping the root or pointing to unexpected resources. Do not execute inherited absolute paths after a clone or move. Actual owner, PID/host, handles, and local worktree evidence belong in ignored local runtime data such as `.friday/runtime/`; do not version these data, home paths, tokens, or credentials. Check the consuming project's ignore rules before writing runtime data; if the change is unauthorized, leave that part pending and do not write sensitive data.
 
-## Salvar, pausar e recuperar
+## Save, pause, and recover
 
-1. Atualize primeiro a fonte autoritativa: contrato, decisão, handoff ou revisão. Confira estado real, referências, obrigações e escritores/processos ativos. Handle inacessível não prova término.
-2. Antes de substituir um índice existente, valide a versão corrente e persista uma cópia independente em destino distinto, sem sobrescrever outra cópia válida ainda necessária. Releia a cópia, confira igualdade de bytes ou hash com a versão validada e registre destino, geração e conferência antes da substituição. Exemplo das skills, histórico de conversa e cópia privada indisponível ao consumidor não satisfazem essa preservação. Se o corrente for inválido, preserve seus bytes separadamente e mantenha a última cópia válida intacta; recupere pelas fontes atuais. Na primeira gravação sem índice anterior, registre essa condição.
-3. Prepare índice temporário na mesma pasta, faça parse do JSON e confira tipos, valores, caminhos, fontes e decisões. Só então substitua o índice com operação local segura suportada pelo ambiente; releia o resultado, confira-o contra o temporário validado e reconfira a cópia preservada. Registre essas verificações no handoff. Falha em qualquer conferência mantém a persistência pendente: preserve originais e parciais, registre a limitação e não anuncie checkpoint íntegro.
-4. Só registre pausa segura após confirmar ausência de escritores/processos ativos e persistência completa. Não estime porcentagem de contexto como telemetria. Falha de escrita ou fonte ausente mantém obrigação pendente; preservar parciais para recuperação.
-5. Na retomada: instruções locais → índice/decisões pertinentes → fontes, hashes e estado real → snapshot pelos gatilhos → artefatos da próxima unidade. Evite carregar histórico inteiro.
-6. Checkpoint ilegível/corrompido fica preservado. Reconstitua pela última versão válida e fontes atuais; não crie aprovação faltante. Reabra unidades só com ID, causa e evidência, preservando o histórico.
+1. First update the authoritative contract, decision, handoff, or review. Check actual state, references, obligations, and active writers or processes. An inaccessible handle does not prove completion.
+2. Before replacing an existing index, validate its current version and persist an independent copy at a distinct destination without overwriting another still-needed valid copy. Reread the copy, check byte or hash equality against the validated version, and record its destination, generation, and check before replacement. Skill examples, conversation history, and a private copy unavailable to the consuming project do not satisfy preservation. If the current index is invalid, preserve its bytes separately and keep the last valid copy intact; recover from current sources. Record the absence of a prior index on first write.
+3. Prepare a temporary index in the same directory, parse JSON, and check types, values, paths, sources, and decisions. Only then replace the index through a safe local operation supported by the environment. Reread the result, compare it to the validated temporary file, and recheck the preserved copy. Record these checks in the handoff. Any failed check leaves persistence pending: preserve originals and partial files, record the limit, and do not claim an intact checkpoint.
+4. Record a safe pause only after confirming no active writer or process and complete persistence. Do not estimate context percentage as telemetry. Failed writing or missing sources leave obligations pending; preserve partial files for recovery.
+5. On resumption: local instructions → relevant index and decisions → sources, hashes, and actual state → snapshot by triggers → next unit's artifacts. Avoid loading the entire history.
+6. Preserve an unreadable or corrupt checkpoint. Reconstruct from the last valid version and current sources without inventing missing approval. Reopen units only with ID, cause, and evidence, preserving history.
 
-Snapshot é pista, não contrato. Registre cobertura, validade e entradas com gatilhos `now`, `on-select`, `on-edit` e `on-run`; leia somente as correspondentes. Código/configuração/ambiente ou escopo alterados invalidam a revisão afetada; movimento de arquivo e status não comprovam conclusão. Atualizar hash sem análise não restaura autorização. Sem HEAD, `base: null`, hashes de arquivos e limitação são suficientes para retomar documentalmente; nunca invente commit.
+A snapshot is a clue, not a contract. Record coverage, validity, and entries with `now`, `on-select`, `on-edit`, and `on-run` triggers; read only matching entries. Changed code, configuration, environment, or scope invalidates the affected review; a file move or status does not prove completion. Updating a hash without analysis does not restore authorization. Without HEAD, `base: null`, file hashes, and a limitation suffice for documentary resumption; never invent a commit.

@@ -1,47 +1,47 @@
 # friday-review-design
 
-## Acionamento
+## Trigger
 
-Avaliar clareza e coerência de brief, PRD ou TechSpec/tasks por lentes independentes antes da implementação; revisão de código entregue usa review.
+Assess clarity and coherence of a brief, PRD, or TechSpec/tasks through independent lenses before implementation. Use review for delivered code.
 
-- Exemplo positivo: “Teste se este PRD e esta TechSpec se sustentam para um leitor novo.”
-- Fora deste contrato: “Corrija o código durante o parecer da entrega.”
+- Positive example: “Test whether this PRD and TechSpec make sense to a new reader.”
+- Outside this contract: “Correct the code while issuing the delivery verdict.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Pacote delimitado de produto/projeto/conceito, fontes permitidas, hashes, lentes exigidas e estado de rodadas.
+A bounded product, design, or concept package; permitted sources, hashes, required lenses, and round state.
 
-Relatório novo por rodada com paráfrases, achados/destinos, independência, fontes e convergência; resolução do autor fica separada.
+Own a new report per round with paraphrases, findings and destinations, independence, sources, and convergence. Author resolution stays separate.
 
-## Procedimento
+## Procedure
 
-1. Fixe pacote e escopo: produto tem duas lentes, projeto cinco; conceito usa seis quando solicitado pela descoberta. Aplique os papéis e critérios da referência qualidade/independência.
-2. Confirme contexto independente autorizado/disponível. Sem ele, prepare pacote para nova sessão e registre pendência; não simule Goldfish por persona nem forneça conversa/justificativa do autor às lentes.
-3. Registre hashes antes/depois e as fontes de cada lente; alteração do alvo invalida avaliação afetada. Colete paráfrase e achados com severidade, evidência, identidade e destino, sem editar o alvo no parecer.
-4. Encaminhe ao autor a resolução separada: contestar só com prova acessível; escalar quando fonte faltar ou mudar produto aprovado; corrigir com edição concreta; recusar só opcional menor. Não reclassifique achado para obter convergência.
-5. Avalie rodada limpa antes das correções: produto exige uma em até duas, projeto duas consecutivas em até três. Lente ausente nunca é limpa. Teto ou reabertura de achado vai a HIL com edições/custo e sem reauditoria automática.
-6. Preserve relatórios emitidos e comunique quais gates podem prosseguir. Mudança material no PRD exige reconciliação/aprovação e invalida derivados atingidos.
+1. Fix the package and scope: product has two lenses, design five, and concept six when discovery requests it. Apply roles and criteria from quality and independence.
+2. Confirm an authorized available independent context. Otherwise prepare a package for a new session and record the open item; do not simulate Goldfish by persona or give the lenses the author's conversation or justification.
+3. Record before/after hashes and each lens's sources. Target changes invalidate affected assessment. Collect paraphrases and findings with severity, evidence, identity, and destination without editing the target in the verdict.
+4. Route separate resolution to the author: contest only with accessible proof, escalate when a source is absent or the approved product changes, correct with a concrete edit, and decline only an optional minor item. Do not reclassify a finding to obtain convergence.
+5. Judge a clean round before fixes: product needs one within two; design needs two consecutive within three. A missing lens never counts as clean. A ceiling or reopened finding goes to HIL with edits and cost, without automatic re-audit.
+6. Preserve issued reports and communicate which gates can proceed. A material PRD change requires reconciliation and approval and invalidates affected derivatives.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [design-review.md](../templates/design-review.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Lentes previstas executadas com independência e fontes, ou limitação submetida ao gate; convergência demonstrada sem usar teto como aprovação.
+Required lenses run with independence and sources, or their limitation reaches the gate. Convergence is demonstrated without treating a ceiling as approval.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

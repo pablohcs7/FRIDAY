@@ -1,0 +1,33 @@
+# FRIDAY-020 — contrato de idioma aprovado
+
+> Proposta de 16/11/2026 · **APPROVED — HIL-020-LANG-001, 17/11/2026**. O mantenedor respondeu “aprovado” à proposta das seis linhas abaixo. A aprovação autoriza executar a migração dentro do plano FRIDAY-020 em outra sessão; não é evidência de implementação, validação ou aceite final.
+
+## Inventário observado
+
+Contagens de arquivos rastreáveis por `rg --files` em 16/11/2026; não incluem `node_modules`, `dist` nem arquivos ignorados.
+
+| Superfície | Estado e propriedade | Volume / impacto |
+| --- | --- | --- |
+| `README.md` e `docs/assets/readme/*.svg` | Página única PT-BR, dois SVG com texto/alt e links internos; entrada pública | README principal e navegação mudam; preservar distinções históricas sobre FRIDAY/1719. |
+| `skills/core/` | 49 arquivos: 19 contratos, 9 perfis (incluindo catálogo), 3 referências, 14 templates, catálogo e 3 notices | Fonte de autoria; 45 Markdown. Conteúdo instrucional em PT-BR; notices devem continuar íntegros. |
+| `skills/adapters/{codex,claude-code}/` | 239 arquivos por cliente, incluindo 19 `SKILL.md`, contratos/referências/templates/perfis locais e notices | 180 Markdown por cliente. Cópias autocontidas; nenhuma geração mantida. Frontmatter `description` é extraído pelo build e igual nos dois clientes. |
+| `installer/catalog.yaml`, `src/`, `test/` | 19 IDs e cinco bundles; seis módulos TypeScript e duas entradas de teste | Menu e parte do diagnóstico/erros em PT-BR; comandos, flags, status e outras mensagens em inglês. `catalog.json` gerado incorpora a descrição do frontmatter. |
+| Documentação corrente | `skills/README.md`, `installer/README.md`, sete Markdown de pesquisa, specs e planos ativos | A maior parte da narrativa está em PT-BR. `AGENTS.md` e `EXECUTION-STATE.md` já são exceções em inglês. |
+| Histórico | Planos concluídos, decisões/aceites, relatórios, logs e evidências em `docs/validation/` | Manter conteúdo e data originais; criar índice/resumo bilíngue e links, sem retraduzir evidência. Fixtures são artefatos de validação, não runtime do FRIDAY. |
+
+O build em `installer/src/generate-catalog.ts` analisa os títulos literais `## Contratos e dependências`, `## Bundles` e `## Autoria` em `skills/core/catalog.md`; a tradução desse arquivo exige atualizar o parser e conferir a tabela de dependências. O schema JSON de estado/catálogo está em `installer/src/model.ts`; o envelope de comando está em `installer/src/cli.ts`. `plan.changes[].reason`, `diagnostics`, `doctor.reason` e `skills[].description` são texto legível dentro de saídas estruturadas. Não há seleção/persistência de idioma no código atual.
+
+## Decisão HIL-020-LANG-001
+
+1. **Fonte e tradução.** Inglês é a fonte canônica dos contratos, perfis, referências, templates e frontmatter das skills. PT-BR fica em documentação de uso e em recurso de terminologia/interação por adapter; não duplicar 19 contratos como segunda fonte autoritativa. Instrução curta em cada adapter: responder no idioma explícito do usuário; sem indicação, seguir idioma predominante do projeto; sem sinal suficiente, usar o idioma da conversa; se ainda indefinido, inglês. Preservar IDs, gates HIL, notices e links locais.
+2. **CLI interativo.** Mostrar uma escolha inicial `English / Português (Brasil)` no menu TTY antes da ação, com sugestão calculada por `FRIDAY_LANG`, depois `LC_ALL`, `LC_MESSAGES`, `LANG`, e inglês como fallback para valor ausente/não suportado. Não guardar preferência no projeto nem no home. O menu mantém `q`/cancelamento e confirmação segura; respostas aceitas em ambos os idiomas onde há sim/não. `NO_COLOR` continua independente do idioma.
+3. **CLI por flags.** Adicionar `--lang en|pt-BR` aos cinco comandos e ao acesso ao menu, com precedência sobre `FRIDAY_LANG` e variáveis do sistema. Sem flag, o mesmo fallback da linha anterior. Flag inválida produz erro de uso sem mutação. IDs de comandos, flags existentes, códigos de saída, ações/status, campos JSON e schemaVersion 1 ficam estáveis.
+4. **Artefatos gerados pelas skills.** Uma instrução explícita do usuário prevalece. Caso contrário, usar a língua predominante da documentação corrente do projeto consumidor; se não houver sinal inequívoco, usar a língua da conversa; se ainda indefinida, inglês. Registrar a escolha no plano/decisão da entrega. Não traduzir identificadores, paths, campos JSON, citações, avisos ou documentos históricos. Perguntar somente quando dois idiomas concorrentes afetarem o resultado materialmente. Templates canônicos em inglês são exemplos estruturais, não imposição de idioma ao consumidor.
+5. **Documentação.** `README.md` em inglês como entrada principal e `README.pt-BR.md` na raiz, com links recíprocos no topo e seções equivalentes. Para documentação corrente de uso/manutenção, manter os paths existentes como versões PT-BR por compatibilidade de links e criar `docs/en/` como traduções correspondentes, com índice de pares e estado da tradução. Exceções existentes `AGENTS.md` e `EXECUTION-STATE.md` continuam em inglês; o estado corrente oferece resumo PT-BR no índice. Planos/relatórios/decisões históricos ficam no idioma original, indexados com descrição bilíngue, sem reescrever fatos.
+6. **JSON e compatibilidade.** `--json` continua independente do locale: chaves, enum/status/ações/IDs/códigos estáveis e prosa de diagnóstico em inglês canônico. A tradução do frontmatter e das razões PT-BR atuais altera valores de texto livre em `catalog.json` e JSON de comando; documentar que esses campos são apresentação, não chave de automação. Testar snapshots estruturais antes/depois; consumidores devem usar códigos/IDs. Não adicionar campo nem versão de schema nesta migração. O output humano sem `--json` segue o idioma selecionado.
+
+**Consequências:** a primeira pergunta do TTY muda a sequência visual e snapshots; a descrição do catálogo e a prosa JSON mudam de idioma sem alteração estrutural. Sem preferência persistida, não há migração de estado nem risco de sobrescrever arquivos de configuração. Alternativas: manter o menu PT-BR por padrão (menos surpresa local, inconsistente com entrada EN) ou persistir preferência (exige novo arquivo/estado e reversão). A recomendação acima escolhe interface detectada por ambiente com fallback EN e nenhum estado novo.
+
+## Gate e execução
+
+**HIL-020-LANG-001 aprovado em 17/11/2026:** a resposta “aprovado” veio após a apresentação do inventário e do link para esta proposta, sem ressalvas. Implementar em lotes, verificar paridade do core/adapters, checks do CLI em temporários EN/PT-BR, links e limites. Mudança material ao contrato aprovado volta a HIL. Revisão independente e aceite final são etapas separadas. Não houve instalação em clientes reais, commit, push ou publicação nesta decisão.

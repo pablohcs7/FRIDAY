@@ -1,6 +1,11 @@
 import { createInterface } from 'node:readline/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { prepare } from './engine.js';
+import { expandSelection } from './model.js';
+import { humanReason, tr, wizardText } from './locale.js';
+import { ptDescriptions } from './pt-descriptions.js';
+import type { Language } from './locale.js';
 import type { Options, Plan } from './engine.js';
 import type { Agent, Scope } from './model.js';
 
@@ -9,12 +14,23 @@ type Execute = (action: Action, raw: Record<string, unknown>, expectedPlan?: Pla
 type Choice = { label: string; value: string; description?: string; details?: string[] };
 class Cancelled extends Error {}
 
+let activeLanguage: Language = 'en';
+const translateVisible = (value: string): string => {
+  const paths = [...new Set([process.cwd(), os.homedir()])].sort((a, b) => b.length - a.length);
+  const placeholders = paths.map((item, index) => [`\u0000PATH${index}\u0000`, item] as const);
+  let protectedValue = value;
+  for (const [placeholder, item] of placeholders) protectedValue = protectedValue.replaceAll(item, placeholder);
+  let translated = wizardText(protectedValue, activeLanguage);
+  for (const [placeholder, item] of placeholders) translated = translated.replaceAll(placeholder, item);
+  return translated;
+};
+const write = (value: string): void => { process.stdout.write(translateVisible(value)); };
 const color = process.stdout.isTTY && !('NO_COLOR' in process.env);
 const tone = (code: string, value: string): string => color ? `\u001b[${code}m${value}\u001b[0m` : value;
 const heading = (number: string, title: string): void => {
-  process.stdout.write(`\n${tone('36;1', `${number}  ${title.toUpperCase()}`)}\n${tone('2', '────────────────────────────────────────')}\n`);
+  write(`\n${tone('36;1', `${number}  ${title.toUpperCase()}`)}\n${tone('2', '────────────────────────────────────────')}\n`);
 };
-const note = (label: string, value: string): void => { process.stdout.write(`${tone('32', '✓')} ${label.padEnd(10)} ${value}\n`); };
+const note = (label: string, value: string): void => { write(`${tone('32', '✓')} ${label.padEnd(10)} ${value}\n`); };
 const agentName = (agent: Agent): string => agent === 'codex' ? 'Codex' : 'Claude Code';
 const actionName: Record<Action, string> = { install: 'Instalar', update: 'Atualizar', remove: 'Remover', list: 'Listar', doctor: 'Diagnosticar' };
 const changeName = { create: 'Adicionar', replace: 'Atualizar', remove: 'Remover', unchanged: 'Sem mudança', conflict: 'Conflito' } as const;
@@ -22,48 +38,49 @@ const changeSymbol = { create: '+', replace: '↻', remove: '−', unchanged: '=
 const changeColor = { create: '32', replace: '36', remove: '33', unchanged: '2', conflict: '31' } as const;
 const exitHint = (): string => tone('31;1', '(q para sair)');
 const writeWrapped = (value: string, muted = false): void => {
+  value = translateVisible(value);
   const width = Math.max(20, Math.min(process.stdout.columns || 80, 100) - 5);
   let line = '';
   for (const word of value.split(/\s+/u)) {
     if (line && line.length + word.length + 1 > width) {
-      process.stdout.write(`     ${muted ? tone('2', line) : line}\n`);
+      write(`     ${muted ? tone('2', line) : line}\n`);
       line = word;
     } else line = line ? `${line} ${word}` : word;
   }
-  if (line) process.stdout.write(`     ${muted ? tone('2', line) : line}\n`);
+  if (line) write(`     ${muted ? tone('2', line) : line}\n`);
 };
 const showChoices = (choices: Choice[]): void => {
   choices.forEach((choice, index) => {
-    process.stdout.write(`  ${index + 1}. ${tone('1', choice.label)}\n`);
+    write(`  ${index + 1}. ${tone('1', choice.label)}\n`);
     if (choice.description) writeWrapped(choice.description);
     for (const detail of choice.details ?? []) writeWrapped(detail, true);
   });
 };
 
-export async function wizard(execute: Execute): Promise<void> {
+export async function wizard(execute: Execute, suggestedLanguage: Language): Promise<void> {
   if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('O menu exige um terminal; use um subcomando com --agent, --scope e --skill/--bundle.');
   const prompt = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
   const interrupted = new AbortController();
   prompt.on('SIGINT', () => interrupted.abort());
   const ask = async (message: string): Promise<string> => {
     let answer: string;
-    try { answer = (await prompt.question(message, { signal: interrupted.signal })).trim(); }
+    try { answer = (await prompt.question(wizardText(message, activeLanguage), { signal: interrupted.signal })).trim(); }
     catch { throw new Cancelled(); }
     if (answer.toLowerCase() === 'q' || answer.toLowerCase() === 'sair') throw new Cancelled();
     return answer;
   };
   const selectOne = async (title: string, choices: Choice[]): Promise<string> => {
-    process.stdout.write(`\n${tone('1', title)}\n`);
+    write(`\n${tone('1', title)}\n`);
     showChoices(choices);
     for (;;) {
       const answer = await ask(`Número da opção ${exitHint()}: `);
       const index = Number(answer);
       if (/^[1-9][0-9]*$/u.test(answer) && index <= choices.length) return choices[index - 1]!.value;
-      process.stdout.write('Escolha um número da lista.\n');
+      write('Escolha um número da lista.\n');
     }
   };
   const selectMany = async (title: string, choices: Choice[]): Promise<string[]> => {
-    process.stdout.write(`\n${tone('1', title)}\n`);
+    write(`\n${tone('1', title)}\n`);
     showChoices(choices);
     for (;;) {
       const answer = await ask(`Números separados por vírgula ${exitHint()}: `);
@@ -71,11 +88,15 @@ export async function wizard(execute: Execute): Promise<void> {
       if (parts.length && parts.every(x => /^[1-9][0-9]*$/u.test(x) && Number(x) <= choices.length)) {
         return [...new Set(parts.map(x => choices[Number(x) - 1]!.value))];
       }
-      process.stdout.write('Selecione um ou mais números da lista.\n');
+      write('Selecione um ou mais números da lista.\n');
     }
   };
   try {
-    process.stdout.write(`${tone('36;1', 'FRIDAY')}  /  INSTALADOR DE SKILLS\n${tone('2', 'Escolha, confira a prévia e confirme antes de alterar arquivos.')}\n`);
+    process.stdout.write(`\nLanguage / Idioma\n  1. English\n  2. Português (Brasil)\n`);
+    const selected = await ask(`Language / Idioma [${suggestedLanguage === 'en' ? '1' : '2'}]: `);
+    if (selected && selected !== '1' && selected !== '2') throw new Error('Choose 1 or 2 / Escolha 1 ou 2');
+    activeLanguage = selected === '1' ? 'en' : selected === '2' ? 'pt-BR' : suggestedLanguage;
+    write(`${tone('36;1', 'FRIDAY')}  /  INSTALADOR DE SKILLS\n${tone('2', 'Escolha, confira a prévia e confirme antes de alterar arquivos.')}\n`);
     heading('01', 'Ação');
     const action = await selectOne('O que você quer fazer?', [
       { label: 'Instalar skills', value: 'install' }, { label: 'Atualizar skills gerenciadas', value: 'update' },
@@ -102,9 +123,10 @@ export async function wizard(execute: Execute): Promise<void> {
       const conditional = skill?.requiresWhen.length ?? 0;
       const details = [
         skill?.requires.length ? `Requer: ${skill.requires.join(', ')}` : null,
-        conditional ? conditional <= 3 ? `Pode usar no fluxo: ${skill!.requiresWhen.join(', ')}` : `Pode usar ${conditional} outras skills conforme o fluxo` : null,
+        conditional ? conditional <= 3 ? `Pode usar no fluxo: ${skill!.requiresWhen.join(', ')}`
+          : tr(activeLanguage, `May use ${conditional} other skills depending on workflow`, `Pode usar ${conditional} outras skills conforme o fluxo`) : null,
       ].filter((line): line is string => line !== null);
-      return { value: id, label: id, description: skill?.description ?? 'Skill gerenciada fora do catálogo atual.', details };
+      return { value: id, label: id, description: activeLanguage === 'pt-BR' ? ptDescriptions[id] ?? 'Skill gerenciada fora do catálogo atual.' : skill?.description ?? 'Managed skill outside the current catalog.', details };
     };
     if (action === 'install') {
       heading('04', 'Seleção');
@@ -112,19 +134,23 @@ export async function wizard(execute: Execute): Promise<void> {
         { label: 'Bundles', value: 'bundles' }, { label: 'Buscar skills individuais', value: 'skills' },
       ]);
       if (mode === 'bundles') {
-        base.bundles = await selectMany('Escolha os bundles', Object.entries(inventory.catalog.bundles).map(([value, members]) => ({ value, label: `${value} (${members.length} ${members.length === 1 ? 'item direto' : 'itens diretos'})` })));
+        base.bundles = await selectMany('Escolha os bundles', Object.keys(inventory.catalog.bundles).map(value => {
+          const count = expandSelection(inventory.catalog, [], [value]).length;
+          return { value, label: `${value} (${count} ${count === 1 ? 'skill incluída' : 'skills incluídas'})` };
+        }));
         note('Bundles', base.bundles.join(', '));
       } else {
         const query = (await ask('Buscar por nome ou descrição (Enter mostra todas): ')).toLocaleLowerCase('pt-BR');
-        const choices = Object.values(inventory.catalog.skills).filter(skill => `${skill.id} ${skill.description}`.toLocaleLowerCase('pt-BR').includes(query)).map(skill => skillChoice(skill.id));
-        if (!choices.length) { process.stdout.write('Nenhuma skill corresponde à busca.\n'); return; }
+        const choices = Object.values(inventory.catalog.skills).filter(skill =>
+          `${skill.id} ${activeLanguage === 'pt-BR' ? ptDescriptions[skill.id] ?? '' : skill.description}`.toLocaleLowerCase('pt-BR').includes(query)).map(skill => skillChoice(skill.id));
+        if (!choices.length) { write('Nenhuma skill corresponde à busca.\n'); return; }
         base.skills = await selectMany('Escolha as skills', choices);
         note('Skills', base.skills.join(', '));
       }
     } else if (action === 'update' || action === 'remove') {
       heading('04', 'Seleção');
       const managed = [...new Set(inventory.state.managedSkills.filter(item => agents.includes(item.agent)).map(item => item.skillId))].sort();
-      if (!managed.length) { process.stdout.write('Nenhuma skill gerenciada neste escopo para os clientes escolhidos.\n'); return; }
+      if (!managed.length) { write('Nenhuma skill gerenciada neste escopo para os clientes escolhidos.\n'); return; }
       base.skills = await selectMany(action === 'update' ? 'Skills para atualizar' : 'Skills para remover', managed.map(skillChoice));
       note('Skills', base.skills.join(', '));
     }
@@ -134,41 +160,41 @@ export async function wizard(execute: Execute): Promise<void> {
         ...Object.keys(inventory.catalog.skills),
         ...inventory.state.managedSkills.filter(item => agents.includes(item.agent)).map(item => item.skillId),
       ])].sort();
-      process.stdout.write(`${visibleIds.length} skills · ${scope === 'project' ? 'projeto' : 'usuário'} · ${agents.map(agentName).join(' + ')}\n`);
+      write(`${visibleIds.length} skills · ${scope === 'project' ? 'projeto' : 'usuário'} · ${agents.map(agentName).join(' + ')}\n`);
       showChoices(visibleIds.map(skillChoice));
-      for (const diagnostic of inventory.plan.diagnostics) process.stdout.write(`  ${tone('33', 'Atenção:')} ${diagnostic}\n`);
+      for (const diagnostic of inventory.plan.diagnostics) write(`  ${tone('33', 'Atenção:')} ${humanReason(diagnostic, activeLanguage)}\n`);
       if (inventory.plan.diagnostics.length) process.exitCode = 5;
       return;
     }
     if (action === 'doctor') {
       heading('04', 'Diagnóstico');
       prompt.close();
-      await execute(action, { scope, cwd: scope === 'project' ? cwd : undefined, agent: agents });
+      await execute(action, { scope, cwd: scope === 'project' ? cwd : undefined, agent: agents, lang: activeLanguage });
       return;
     }
     const prepared = await prepare(base);
     const { plan } = prepared;
     heading('05', 'Revisão');
-    process.stdout.write(`${actionName[action]} · ${scope === 'project' ? 'projeto' : 'usuário'} · ${agents.map(agentName).join(' + ')}\n${tone('2', `Destino: ${plan.root}`)}\n`);
-    process.stdout.write(`${tone('1', `${plan.changes.length} ${plan.changes.length === 1 ? 'item' : 'itens'} na prévia`)}\n`);
+    write(`${actionName[action]} · ${scope === 'project' ? 'projeto' : 'usuário'} · ${agents.map(agentName).join(' + ')}\n${tone('2', `Destino: ${plan.root}`)}\n`);
+    write(`${tone('1', `${plan.changes.length} ${plan.changes.length === 1 ? 'item' : 'itens'} na prévia`)}\n`);
     for (const change of plan.changes) {
       const label = changeName[change.action];
-      process.stdout.write(`  ${tone(changeColor[change.action], changeSymbol[change.action])} ${label.padEnd(11)} ${agentName(change.agent)} / ${change.skillId}\n`);
-      process.stdout.write(`    ${tone('2', `${change.destination} · ${change.reason}`)}\n`);
+      write(`  ${tone(changeColor[change.action], changeSymbol[change.action])} ${label.padEnd(11)} ${agentName(change.agent)} / ${change.skillId}\n`);
+      write(`    ${tone('2', `${change.destination} · ${humanReason(change.reason, activeLanguage)}`)}\n`);
     }
-    for (const diagnostic of plan.diagnostics) process.stdout.write(`  ${tone('33', 'Atenção:')} ${diagnostic}\n`);
+    for (const diagnostic of plan.diagnostics) write(`  ${tone('33', 'Atenção:')} ${humanReason(diagnostic, activeLanguage)}\n`);
     if (plan.diagnostics.length || plan.changes.some(change => change.action === 'conflict')) {
-      process.stdout.write('Há conflitos ou recuperação pendente. Nada foi alterado.\n');
+      write('Há conflitos ou recuperação pendente. Nada foi alterado.\n');
       return;
     }
-    if ((await ask('Aplicar exatamente esta prévia? [s/N] ')).toLocaleLowerCase('pt-BR') !== 's') {
-      process.stdout.write('Cancelado. Nenhum arquivo foi alterado.\n');
+    if (!['s', 'y'].includes((await ask('Aplicar exatamente esta prévia? [s/N] ')).toLocaleLowerCase('pt-BR'))) {
+      write('Cancelado. Nenhum arquivo foi alterado.\n');
       return;
     }
     prompt.close();
-    await execute(action, { scope, cwd: scope === 'project' ? cwd : undefined, agent: agents, skill: base.skills, bundle: base.bundles, yes: true }, plan, prepared.oldState);
+    await execute(action, { scope, cwd: scope === 'project' ? cwd : undefined, agent: agents, skill: base.skills, bundle: base.bundles, yes: true, lang: activeLanguage }, plan, prepared.oldState);
   } catch (error) {
-    if (error instanceof Cancelled) { process.stdout.write('\nCancelado. Nenhum arquivo foi alterado.\n'); process.exitCode = 130; return; }
+    if (error instanceof Cancelled) { write('\nCancelado. Nenhum arquivo foi alterado.\n'); process.exitCode = 130; return; }
     throw error;
   } finally { prompt.close(); }
 }

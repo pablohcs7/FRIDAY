@@ -1,17 +1,17 @@
-# Aceite — {{featureId}}
+# Acceptance — {{featureId}}
 
-## Entrega e evidências
+## Delivery and evidence
 
-Resultado, contratos/arquivos, revisão correspondente e independência declarada, validações executadas, cobertura e limitações. Visual/manual pertinentes com roteiro e resultado.
+Outcome, contracts/files, corresponding review and declared independence, checks performed, coverage, and limits. Include applicable visual/manual walkthrough and result.
 
-## Pendências e ressalvas
+## Open items and qualifications
 
-Obrigação essencial aberta bloqueia fechamento; opcional tem impacto, esforço e escolha humana registrada. Não converter ambiente não validado em sucesso técnico.
+An open essential obligation blocks closure. Optional items have impact, effort, and a recorded human choice. Do not turn an unvalidated environment into technical success.
 
 ## HIL 3
 
-Pergunta sobre pacote concreto, fontes/hashes e decisão em decisions.md. Sem resposta válida, manter waiting_hil. Após aceite, coordenador arquiva planos e atualiza estado, preservando histórico.
+Ask about the concrete package, sources/hashes, and decision in decisions.md. Without a valid response, retain `waiting_hil`. After acceptance, the coordinator archives plans and updates state while preserving history.
 
-## Continuidade
+## Continuity
 
-Próximo escopo e autorizações separadas. Aceite não autoriza commit, push, publicação ou deploy.
+Next scope and separate authorizations. Acceptance does not authorize commit, push, publication, or deployment.

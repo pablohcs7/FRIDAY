@@ -1,49 +1,49 @@
 # friday-plan-refactor
 
-## Acionamento
+## Trigger
 
-Planejar mudança estrutural preservando comportamento com baseline, R-IDs e rede de segurança; não implementa refatoração nem adiciona feature.
+Plan a behavior-preserving structural change with a baseline, R-IDs, and a safety net. Do not implement the refactor or add a feature.
 
-- Exemplo positivo: “Planeje refatorar este módulo sem mudar o comportamento público.”
-- Fora deste contrato: “Reescreva o produto e acrescente novos fluxos sem escopo.”
+- Positive example: “Plan a refactor of this module without changing public behavior.”
+- Outside this contract: “Rewrite the product and add new flows without scope.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Alvo exato, comportamento atual, motivação, limites e evidências do código/testes.
+Exact target, current behavior, motivation, boundaries, and code/test evidence.
 
-PRD/TechSpec de refatoração com R-IDs, baseline, melhoria estrutural mensurável, validação, sequência e rollback.
+Own a refactoring PRD and TechSpec with R-IDs, baseline, measurable structural improvement, validation, sequence, and rollback.
 
-## Procedimento
+## Procedure
 
-1. Resolva alvo/operação e preserve documentos anteriores/IDs. Inspecione entradas, saídas, erros, efeitos, callers, persistência e bordas; planos de outra entrega não descrevem o runtime atual.
-2. Numere comportamentos R-01 em diante, com fonte e verificação. Separe intenção, defeito aparente e mudança solicitada; lacuna que muda aceite vai ao humano.
-3. Planeje caracterização onde falta proteção; baseline/snapshot exige revisão do comportamento capturado. Sequencie rede de segurança antes da mutação e fatias reversíveis antes de risco irreversível.
-4. Descreva melhoria estrutural mensurável, contratos que permanecem, dados/migrações pertinentes e rollback. Reuse PRD/TechSpec com seção de refatoração, sem novas funcionalidades ou reescrita total por preferência.
-5. Prepare produto/solução para gates pertinentes e encaminhe plan-tasks após decisões necessárias. Não implemente por efeito do plano; lacuna crítica permanece impedimento explícito.
+1. Identify target and operation and preserve prior documents and IDs. Inspect inputs, outputs, errors, effects, callers, persistence, and edge cases. Plans from another delivery do not describe current runtime.
+2. Number behaviors R-01 onward with source and check. Separate intent, apparent defect, and requested change; a gap that changes acceptance goes to the human.
+3. Plan characterization where protection is missing; a baseline or snapshot requires review of the captured behavior. Sequence the safety net before mutation and reversible slices before irreversible risk.
+4. Describe measurable structural improvement, contracts that remain, applicable data and migrations, and rollback. Reuse PRD and TechSpec with a refactoring section, without new features or a full rewrite by preference.
+5. Prepare product and solution for applicable gates and route to plan-tasks after necessary decisions. Planning does not implement; a critical gap remains an explicit blocker.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- tasks da solução autorizável: `friday-plan-tasks`.
+- Tasks for an authorizable solution: `friday-plan-tasks`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [prd.md](../assets/prd.md).
 - [techspec.md](../assets/techspec.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Todos os comportamentos do escopo têm R-ID, origem e proteção/pendência; melhoria verificável sem expansão funcional e execução condicionada à autorização.
+Every in-scope behavior has an R-ID, source, and protection or open item. Structural improvement is verifiable without feature expansion, and execution remains subject to authorization.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

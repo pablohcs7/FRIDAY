@@ -1,21 +1,21 @@
 # expo-mobile
 
-## Seleção e limites
+## Selection and limits
 
-Use quando o produto selecionar Expo/React Native. Inspecione `package.json`, lock, SDK, plataformas e arquitetura do consumidor. Preserve navegação, componentes e convenções existentes. Android nativo Kotlin/Compose e UI web são perfis separados; Mantine, styled-components e React Hook Form DOM não são componentes nativos.
+Use when the product chooses Expo/React Native. Inspect the consuming project's `package.json`, lockfile, SDK, platforms, and architecture. Preserve existing navigation, components, and conventions. Native Kotlin/Compose Android and web UI have separate profiles; Mantine, styled-components, and DOM React Hook Form are not native components.
 
-## Implementação
+## Implementation
 
-- Fixe versões coordenadas com o Expo SDK e confira `expo install --check`; não atualize React Native ou módulos nativos isoladamente.
-- Para navegação, use o router existente. Expo Router é opção quando selecionado; valide rotas, retorno, deep links relevantes e estados vazios/erro.
-- SQLite serve dados locais offline; migrações e atualização de schema exigem plano próprio. Use parâmetros para valores SQL, valide entrada e trate falha de leitura/escrita.
-- Preserve componentes acessíveis, rótulos, alvos de toque, foco, teclado e rolagem. Sem direção visual final, registre a aparência como provisória e limite-a ao recorte.
-- Expo Go, development build, EAS e lojas têm capacidades e efeitos distintos. Confirme módulos nativos necessários antes de escolher. Não instale serviços, credenciais ou CLI global por efeito deste perfil.
+- Pin coordinated versions for the Expo SDK and check `expo install --check`; do not update React Native or native modules in isolation.
+- Use the existing router for navigation. Expo Router is an option when selected; validate routes, back navigation, relevant deep links, and empty/error states.
+- SQLite supports local offline data; migrations and schema updates need their own plan. Parameterize SQL values, validate input, and handle read/write failure.
+- Preserve accessible components, labels, touch targets, focus, keyboard, and scrolling. Without final visual direction, record appearance as provisional and limit it to the current slice.
+- Expo Go, development builds, EAS, and app stores have different capabilities and effects. Check required native modules before choosing. Do not install services, credentials, or a global CLI because of this profile.
 
-## Verificação e evidência
+## Verification and evidence
 
-TypeScript strict, testes Jest/RNTL pertinentes, export e build local não substituem interação no dispositivo alvo. Verifique navegação, validação, teclado, CRUD, estados e persistência após reiniciar o app. Registre SDK, versões, OS, arquitetura, AVD/device, comandos, screenshots, falhas e teardown. Não extrapole Android para iOS ou web preview para nativo.
+Strict TypeScript, relevant Jest/RNTL tests, export, and local build do not replace interaction on the target device. Check navigation, validation, keyboard, CRUD, states, and persistence after restarting the app. Record SDK, versions, OS, architecture, AVD/device, commands, screenshots, failures, and teardown. Do not extrapolate Android to iOS or a web preview to native behavior.
 
-FRIDAY-015 validou no recorte local Expo 58.0.23, React Native 0.88.1, Expo Router 58.0.30 e expo-sqlite 58.0.15 em macOS arm64/AVD Android 17 arm64. Frozen install, strict TypeScript, quatro testes e export passaram após correções. O build e a interação Android foram observados antes dessas correções JavaScript; o follow-up independente as aprovou com notas sem repetir o AVD. O mantenedor aceitou esse alcance em HIL-015-ACCEPT-001. Consulte relatório e aceite para limites; iOS, Claude e produção não foram validados.
+FRIDAY-015 validated local Expo 58.0.23, React Native 0.88.1, Expo Router 58.0.30, and expo-sqlite 58.0.15 on macOS arm64 and an Android 17 arm64 AVD. Frozen install, strict TypeScript, four tests, and export passed after corrections. Android build and interaction were observed before those JavaScript corrections; the independent follow-up approved them with notes without repeating the AVD. The maintainer accepted that scope in HIL-015-ACCEPT-001. Consult the report and acceptance for limits; iOS, Claude, and production were not validated.
 
-Fontes: [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/), [Expo Router](https://docs.expo.dev/versions/v58.0.0/sdk/router/), [SQLite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/), [testes](https://docs.expo.dev/develop/unit-testing/), [development builds](https://docs.expo.dev/develop/development-builds/introduction/). Autoria própria FRIDAY conforme HIL-003/FRIDAY-015, MIT; sem código upstream incorporado.
+Sources: [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/), [Expo Router](https://docs.expo.dev/versions/v58.0.0/sdk/router/), [SQLite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/), [testing](https://docs.expo.dev/develop/unit-testing/), [development builds](https://docs.expo.dev/develop/development-builds/introduction/). Original FRIDAY content under HIL-003/FRIDAY-015, MIT; no upstream code incorporated.

@@ -1,49 +1,49 @@
 # friday-plan-fixes
 
-## Acionamento
+## Trigger
 
-Converter achados de uma revisão exata em tasks de correção rastreáveis; não aplica correções nem altera retroativamente o parecer.
+Turn findings from one exact review into traceable correction tasks. Do not apply fixes or retroactively change the verdict.
 
-- Exemplo positivo: “Planeje correções para os achados desta revisão específica.”
-- Fora deste contrato: “Corrija o código e declare os achados encerrados agora.”
+- Positive example: “Plan fixes for the findings in this specific review.”
+- Outside this contract: “Fix the code and declare the findings closed now.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Revisão exata/imutável, achados atuais, código/contratos pertinentes e seleção humana dos opcionais.
+An exact immutable review, current findings, relevant code and contracts, and human selection of optional items.
 
-Tasks de correção e DAG integrado ao manifesto canônico, ligados a caminho da revisão + ID.
+Own correction tasks and a DAG integrated into the canonical manifest, linked to review path and finding ID.
 
-## Procedimento
+## Procedure
 
-1. Resolva uma revisão inequívoca por caminho/ID; múltiplas candidatas exigem escolha. Preserve relatório emitido e identidade composta dos achados.
-2. Classifique cada item como acionável, informativo, resolvido comprovadamente ou pendente. Reconheça duplicatas pela identidade/causa; status desconhecido permite só acionáveis explícitos. Opcionais dependem de seleção humana.
-3. Reconfira evidência no estado atual e atribua destino a todos os itens. Agrupe mesma causa somente quando produzir resultado revisável; não reclassifique parecer nem edite relatório para removê-lo.
-4. Escreva tasks com arquivos, resultado, testes/pré-requisitos e DAG local de correções integrado à fonte única da entrega. Reutilize IDs/handoffs existentes; não crie plano concorrente.
-5. Prepare autorização de execução pertinente com efeitos e escopo. Planejamento não aplica correção; encaminhe apply-fixes somente após autorização válida.
+1. Identify one review by path and ID; multiple candidates require a choice. Preserve the issued report and composite finding identities.
+2. Classify each item as actionable, informational, proven resolved, or pending. Recognize duplicates by identity and cause; unknown status permits only explicit actionable work. Optional items require human selection.
+3. Recheck evidence against current state and give every item a destination. Group a common cause only when it yields a reviewable outcome. Do not reclassify the verdict or edit the report to remove a finding.
+4. Write tasks with files, outcome, tests and prerequisites, and a local correction DAG integrated into the delivery's single source. Reuse existing IDs and handoffs; do not create a competing plan.
+5. Prepare applicable execution authorization with effects and scope. Planning does not apply a fix; route to apply-fixes only after valid authorization.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- executar correções autorizadas: `friday-apply-fixes`.
+- Execute authorized fixes: `friday-apply-fixes`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [tasks.md](../templates/tasks.md).
 - [task.md](../templates/task.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Todo acionável tem destino sem duplicação; opcionais selecionados, DAG acíclico, parecer preservado e execução ainda condicionada ao gate pertinente.
+Every actionable finding has a destination without duplication, optional items are selected, the DAG is acyclic, the verdict is preserved, and execution remains subject to its gate.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

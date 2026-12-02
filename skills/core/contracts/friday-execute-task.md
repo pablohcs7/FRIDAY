@@ -1,52 +1,50 @@
 # friday-execute-task
 
-## Acionamento
+## Trigger
 
-Implementar uma única task exata com escopo e autorização válidos, registrando validação e handoff; não gerencia o DAG nem aprova a entrega.
+Implement one exact task with valid scope and authorization, recording validation and handoff. Do not manage the DAG or approve the delivery.
 
-- Exemplo positivo: “Execute somente T-03 conforme o contrato e os arquivos atribuídos.”
-- Fora deste contrato: “Escolha novas frentes e altere todas as dependências do plano.”
+- Positive example: “Execute only T-03 under its contract and assigned files.”
+- Outside this contract: “Choose new workstreams and change every plan dependency.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Task inequívoca, fontes pertinentes, dependências comprovadas, autorização e escopo de escrita.
+An unambiguous task, applicable sources, proven dependencies, authorization, and writing scope.
 
-Artefatos/código atribuídos, checks proporcionais e handoff na task; sem alteração de DAG/checkpoint global.
+Own assigned artifacts and code, proportional checks, and a handoff in the task. Do not change the global DAG or checkpoint.
 
-## Procedimento
+## Procedure
 
-1. Resolva uma task exata e fontes atuais, incluindo contrato curto equivalente quando o nível permitir. Ambiguidade ou fonte/dependência ausente bloqueia a unidade; task concluída só é reaberta com causa e autorização.
-2. Confira instruções locais, arquivos/manuais, callers e testes pertinentes. Preserve alterações preexistentes. Mapeie cada critério ao ponto de implementação e à evidência necessária.
-3. Implemente a menor mudança coerente nos arquivos atribuídos. Detalhes locais reversíveis podem ser resolvidos autonomamente; mudança material de produto, contrato, dados, arquitetura ou infraestrutura vai ao gate com proposta concreta.
-4. Execute checks que correspondem à mudança e registre comando, ambiente, resultado e falhas. Ausência de ferramenta/serviço mantém obrigação pendente com erro/comando/impacto; não marque teste não executado.
-5. Atualize documentação durável afetada dentro do escopo e grave handoff, incluindo parciais, riscos, recursos ativos e próxima ação. Retorne ao coordenador para integração; não mova tasks nem altere DAG global ou emita autoaceite.
+1. Identify one exact task and current sources, including an equivalent short contract where the process level permits it. Ambiguity or a missing source/dependency blocks that unit; reopen a completed task only with cause and authorization.
+2. Check local instructions, files and manual work, callers, and relevant tests. Preserve preexisting changes. Map each criterion to the implementation point and necessary evidence.
+3. Make the smallest coherent change in assigned files. Resolve reversible local details autonomously; a material product, contract, data, architecture, or infrastructure change goes to a gate with a concrete proposal.
+4. Run checks corresponding to the change and record command, environment, result, and failures. A missing tool or service leaves the obligation pending with error, command, and impact; do not mark an unrun test as passed.
+5. Update affected durable documentation within scope and write the handoff, including partial work, risks, active resources, and next action. Return to the coordinator for integration; do not move tasks, change the global DAG, or self-accept.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](../references/hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](../references/state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](../references/quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
+- Only when TypeScript, web, forms, backend, or data is in scope: [profile catalog](../profiles/catalog.md); load only applicable profiles. Reuse the consuming project's stack and do not treat fixtures as universal defaults.
+- When the contract chooses a NestJS API with MongoDB/Mongoose documents: also load [mongodb-mongoose](../profiles/mongodb-mongoose.md) with `nestjs-api`; do not assume fixture persistence or topology in consuming projects.
+- For Expo/React Native, load [expo-mobile](../profiles/expo-mobile.md); check SDK, native modules, and target platform without inferring web UI or Kotlin.
+- For native Kotlin/Jetpack Compose Android, load [android-native](../profiles/android-native.md); check Gradle, AGP, Kotlin, and SDK without inferring Expo or web UI.
 
-- Somente quando o escopo selecionar TypeScript/web/formulários/backend/dados: [catálogo de perfis](../profiles/catalog.md); carregue apenas os perfis pertinentes. Reuse a stack do consumidor e não trate as fixtures como default universal.
-- Quando o contrato selecionar API NestJS com documentos MongoDB/Mongoose: carregue também [mongodb-mongoose](../profiles/mongodb-mongoose.md) junto de `nestjs-api`; não presuma persistência ou topologia de fixture em projetos consumidores.
+## Supporting outputs
 
-- Quando o escopo selecionar Expo/React Native, carregue [expo-mobile](../profiles/expo-mobile.md); verifique SDK, módulos nativos e plataforma alvo sem inferir UI web ou Kotlin.
-- Quando o escopo selecionar Android nativo Kotlin/Jetpack Compose, carregue [android-native](../profiles/android-native.md); confira Gradle/AGP/Kotlin/SDK e não infira Expo ou UI web.
-
-## Saídas de apoio
-
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [task.md](../templates/task.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Critérios atendidos e evidência atual para cada obrigação ou bloqueio explícito; nenhuma task concluída apenas porque houve edição.
+Each criterion has current evidence or an explicit blocker. Editing a file alone does not complete a task.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

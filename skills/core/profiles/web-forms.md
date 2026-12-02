@@ -1,20 +1,20 @@
 # web-forms
 
-## Seleção
+## Selection
 
-Use quando houver formulário DOM no escopo. Reuse componentes/contratos do consumidor; preferência RHF + Zod + `@hookform/resolvers`, sem `@mantine/form` por padrão. Isso não define componentes nativos ou substitui autorização/validação do servidor.
+Use when a DOM form is in scope. Reuse the consuming project's components and contracts; prefer React Hook Form, Zod, and `@hookform/resolvers`, without `@mantine/form` by default. This does not define native components or replace server authorization and validation.
 
-## Contrato dos valores
+## Value contract
 
-- Defina entrada do controle, transformação e saída. Vazio, null, zero, número negativo/fracionário, trim e enum precisam de regras do produto; não usar coerção que transforme vazio em zero inadvertidamente.
-- `Controller`/`useController` conectam controles externos quando necessário: encaminhar `ref`, `name`, `value`, `onChange` e `onBlur` coerentemente. Evitar dupla inscrição e alternância uncontrolled/controlled. Defaults/reset devem ser explícitos, sem `undefined` para controles que o rejeitam.
-- Use `useForm<Input, Context, Output>` quando houver transformação pelo resolver. Valide `unknown` novamente na fronteira HTTP; cliente não estabelece confiança no servidor.
-- Durante submit, previna duplicação, preserve dados em falha e ofereça recuperação. Distinga erro de campo, erro de rede/servidor e sucesso real; não anunciar persistência que não existe.
+- Define control input, transformation, and output. Empty values, null, zero, negative or fractional numbers, trimming, and enums need product rules. Avoid coercion that inadvertently turns empty input into zero.
+- Use `Controller` or `useController` for external controls when needed; forward `ref`, `name`, `value`, `onChange`, and `onBlur` coherently. Avoid double registration and uncontrolled/controlled switching. Make defaults and reset explicit, without `undefined` for controls that reject it.
+- Use `useForm<Input, Context, Output>` when the resolver transforms data. Validate `unknown` again at the HTTP boundary; client validation does not establish server trust.
+- During submit, prevent duplicates, preserve data after failure, and offer recovery. Distinguish field errors, network/server errors, and real success; do not claim persistence that does not exist.
 
-## Verificação e alcance
+## Verification and scope
 
-Testar submit válido/inválido, foco no erro, blur/touched, defaults/reset, loading/disabled, preservação/retry e payload efetivo. Verificar teclado e aparência no perfil web. Interceptação de rede prova reação da UI, não integração com backend externo.
+Test valid and invalid submission, error focus, blur/touched, defaults/reset, loading/disabled, preservation/retry, and actual payload. Check keyboard use and appearance in the web profile. Network interception proves UI response, not integration with an external backend.
 
-A fixture FRIDAY-012 exercitou RHF 7.91.0, Zod 4.6.7 e resolvers 7.0.3 com controles Mantine 9.7.5 no macOS arm64/Chromium headless 158.0.8127.18. A suíte de 16 testes de schema/API/browser passou, incluindo os casos acima; revisão independente e aceite humano continuam etapas separadas. Fora da combinação/casos observados, manter estado documentado.
+The FRIDAY-012 fixture exercised React Hook Form 7.91.0, Zod 4.6.7, and resolvers 7.0.3 with Mantine 9.7.5 controls on macOS arm64 and headless Chromium 158.0.8127.18. The 16 schema/API/browser tests passed, including these cases; independent review and human acceptance remain separate. Keep the state documented outside the observed combination and cases.
 
-Fontes: [RHF Controller](https://react-hook-form.com/docs/usecontroller/controller), [resolvers/Zod e tipos](https://github.com/react-hook-form/resolvers), [Zod](https://zod.dev/). Autoria própria FRIDAY, MIT.
+Sources: [RHF Controller](https://react-hook-form.com/docs/usecontroller/controller), [resolvers/Zod and types](https://github.com/react-hook-form/resolvers), [Zod](https://zod.dev/). Original FRIDAY content, MIT.

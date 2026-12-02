@@ -1,53 +1,51 @@
 # friday-review
 
-## Acionamento
+## Trigger
 
-Revisar entrega, documentos ou diff contra contratos e evidências, com independência declarada; não corrige o alvo enquanto emite parecer.
+Review a delivery, document set, or diff against contracts and evidence with declared independence. Do not correct the target while issuing a verdict.
 
-- Exemplo positivo: “Revise este diff contra o PRD e as tasks e emita relatório.”
-- Fora deste contrato: “Implemente as correções enquanto faz a revisão.”
+- Positive example: “Review this diff against the PRD and tasks and issue a report.”
+- Outside this contract: “Implement fixes while reviewing.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Conjunto revisável/base, contratos/obrigações, tasks/handoffs e evidências correspondentes.
+Reviewable target and base, contracts and obligations, tasks and handoffs, and corresponding evidence.
 
-reviews/<id>/review.md novo, matriz de cobertura, achados, parecer e limitações; relatório emitido é imutável.
+Own a new `reviews/<id>/review.md`, coverage matrix, findings, verdict, and limits. An issued report is immutable.
 
-## Procedimento
+## Procedure
 
-1. Fixe alvo, inventário de arquivos, base resolvida ou null sem HEAD, fontes/hashes e ambiente. Não descarte arquivos não rastreados; liste o conjunto real sem inventar commit.
-2. Declare independência: contexto que escreveu alvo não satisfaz revisão independente. Sem delegação autorizada/disponível, prepare pacote para nova sessão; uma autoinspeção solicitada deve ser identificada como tal.
-3. Mapeie todas as obrigações a implementação/documentos e evidência atual. Verifique diffs, extras, limites, segurança pertinente e falhas preexistentes, sem mudar o alvo para esconder achado.
-4. Execute verificações proporcionais disponíveis e necessárias; resultado antigo só vale para o mesmo código/configuração/ambiente e obrigação. Teste opcional segundo contrato não vira requisito universal; verificação essencial ausente impede sucesso.
-5. Registre identidade caminho desta revisão + ID, causa, evidência, impacto e destino. Emita approved, approved_with_notes, rejected ou blocked conforme referência de qualidade; notas apenas opcionais.
-6. Encaminhe achados sem editar parecer emitido. Correções exigem plano e re-revisão nova por contexto independente, correspondente ao novo alvo; aprovação técnica não substitui HIL 3.
+1. Fix the target, file inventory, resolved base or null without HEAD, sources and hashes, and environment. Do not discard untracked files; list the actual set without inventing a commit.
+2. Declare independence. A context that wrote the target does not satisfy independent review. Without authorized and available delegation, prepare a package for another session; identify a requested self-review as such.
+3. Map all obligations to implementation or documents and current evidence. Check diffs, extras, limits, relevant security, and preexisting failures without changing the target to hide a finding.
+4. Run available and necessary proportional checks. An old result applies only to matching code, configuration, environment, and obligation. A contract-specific optional test is not universal; missing essential verification prevents success.
+5. Give each finding an identity of this review's path and ID, plus cause, evidence, impact, and destination. Issue `approved`, `approved_with_notes`, `rejected`, or `blocked` under the quality reference; notes are optional only.
+6. Route findings without editing the issued verdict. Corrections need a plan and a new independent review for the new target. Technical approval does not replace HIL 3.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
+- Only when TypeScript, web, forms, backend, or data is in scope: [profile catalog](profiles/catalog.md); load only applicable profiles. Reuse the consuming project's stack and do not treat fixtures as universal defaults.
+- When the contract chooses a NestJS API with MongoDB/Mongoose documents: also load [mongodb-mongoose](profiles/mongodb-mongoose.md) with `nestjs-api`; do not assume fixture persistence or topology in consuming projects.
+- For Expo/React Native, load [expo-mobile](profiles/expo-mobile.md); check SDK, native modules, and target platform without inferring web UI or Kotlin.
+- For native Kotlin/Jetpack Compose Android, load [android-native](profiles/android-native.md); check Gradle, AGP, Kotlin, and SDK without inferring Expo or web UI.
 
-- Somente quando o escopo selecionar TypeScript/web/formulários/backend/dados: [catálogo de perfis](profiles/catalog.md); carregue apenas os perfis pertinentes. Reuse a stack do consumidor e não trate as fixtures como default universal.
-- Quando o contrato selecionar API NestJS com documentos MongoDB/Mongoose: carregue também [mongodb-mongoose](profiles/mongodb-mongoose.md) junto de `nestjs-api`; não presuma persistência ou topologia de fixture em projetos consumidores.
+## Supporting outputs
 
-- Quando o escopo selecionar Expo/React Native, carregue [expo-mobile](profiles/expo-mobile.md); verifique SDK, módulos nativos e plataforma alvo sem inferir UI web ou Kotlin.
-- Quando o escopo selecionar Android nativo Kotlin/Jetpack Compose, carregue [android-native](profiles/android-native.md); confira Gradle/AGP/Kotlin/SDK e não infira Expo ou UI web.
-
-## Saídas de apoio
-
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [review.md](../assets/review.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Cobertura total, parecer/independência explícitos, fontes e limitações rastreáveis; nenhuma aprovação com obrigação essencial não verificada.
+Coverage is complete, verdict and independence are explicit, and sources and limits are traceable. No approval is issued with an unverified essential obligation.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

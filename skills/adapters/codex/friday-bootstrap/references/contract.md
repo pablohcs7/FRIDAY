@@ -1,58 +1,56 @@
 # friday-bootstrap
 
-## Acionamento
+## Trigger
 
-Implementar a fundação mínima de um produto novo após aprovação do produto e plano técnico; projeto existente usa adopt e preparação da máquina tem escopo separado.
+Implement the minimal foundation of a new product after product and technical-plan approval. Existing projects use adopt; machine preparation has separate scope.
 
-- Exemplo positivo: “Crie a fundação mínima deste produto conforme o bootstrap autorizado.”
-- Fora deste contrato: “Regenere meu projeto existente para trocar toda a stack.”
+- Positive example: “Create this product's minimal foundation under the authorized bootstrap.”
+- Outside this contract: “Regenerate my existing project to replace its entire stack.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Produto/recorte aprovado, solução/plano de bootstrap autorizado no HIL 2, destino inequívoco e pré-requisitos disponíveis.
+Approved product and slice, HIL 2-authorized bootstrap solution and plan, unambiguous destination, and available prerequisites.
 
-Fundação mínima, documentação real de setup/qualidade, evidência e próximas entregas; não é implementação do produto inteiro.
+Own the minimal foundation, actual setup and quality documentation, evidence, and next deliveries, not the whole product implementation.
 
-## Procedimento
+## Procedure
 
-1. Confira destino, instruções e arquivos/manuais presentes. Se houver aplicação existente, preserve-a e encaminhe adoção; não scaffold sobre conteúdo desconhecido.
-2. Exija produto e solução/plano concretos com autorização pertinente; pode usar contratos equivalentes do consumidor. Ausência de fonte ou HIL bloqueia somente a execução dependente.
-3. Reutilize ferramentas disponíveis; selecione perfil por necessidade e fonte oficial/versão. Scaffolder ausente exige proposta com efeito, sem instalar máquina por inferência. Não adote catálogo completo de plugins.
-4. Implemente somente fundação necessária ao resultado: arquitetura mínima, comandos e documentação que realmente existem. Reuse componentes/tokens e orientação técnica condicional; na ausência de design final, registre UI provisória e estados completos.
-5. Execute checks pertinentes e registre versões, arquivos, falhas e limitações. Serviço, biblioteca ou host não executado não recebe status integrado.
-6. Entregue mapa de próximos recortes e pacote para revisão/aceite, sem commit, publicação ou configuração externa por efeito do bootstrap.
+1. Check destination, instructions, and existing files or manual work. Preserve an existing application and route it to adoption; do not scaffold over unknown content.
+2. Require concrete product and solution or plan with applicable authorization; equivalent consuming-project contracts may be used. Missing sources or HIL block only dependent execution.
+3. Reuse available tools and select profiles by need, official source, and version. A missing scaffolder needs a proposal describing effects; do not infer machine installation or adopt a whole plugin catalog.
+4. Implement only the foundation needed for the outcome: minimal architecture, commands, and documentation that actually exist. Reuse components and tokens and conditional technical guidance; without final design, record provisional UI and complete states.
+5. Run relevant checks and record versions, files, failures, and limits. An unexecuted service, library, or host does not receive integrated status.
+6. Deliver the next-slice map and review/acceptance package. Bootstrap does not itself authorize commit, publication, or external configuration.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.
 
-- redigir produto ausente: `friday-specify-product`.
-- redigir solução ausente: `friday-design-solution`.
-- planejar unidades ausentes: `friday-plan-tasks`.
-- revisar fundação: `friday-review`.
+- Draft missing product: `friday-specify-product`.
+- Draft missing solution: `friday-design-solution`.
+- Plan missing units: `friday-plan-tasks`.
+- Review foundation: `friday-review`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
+- Only when TypeScript, web, forms, backend, or data is in scope: [profile catalog](profiles/catalog.md); load only applicable profiles. Reuse the consuming project's stack and do not treat fixtures as universal defaults.
+- When the contract chooses a NestJS API with MongoDB/Mongoose documents: also load [mongodb-mongoose](profiles/mongodb-mongoose.md) with `nestjs-api`; do not assume fixture persistence or topology in consuming projects.
+- For Expo/React Native, load [expo-mobile](profiles/expo-mobile.md); check SDK, native modules, and target platform without inferring web UI or Kotlin.
+- For native Kotlin/Jetpack Compose Android, load [android-native](profiles/android-native.md); check Gradle, AGP, Kotlin, and SDK without inferring Expo or web UI.
 
-- Somente quando o escopo selecionar TypeScript/web/formulários/backend/dados: [catálogo de perfis](profiles/catalog.md); carregue apenas os perfis pertinentes. Reuse a stack do consumidor e não trate as fixtures como default universal.
-- Quando o contrato selecionar API NestJS com documentos MongoDB/Mongoose: carregue também [mongodb-mongoose](profiles/mongodb-mongoose.md) junto de `nestjs-api`; não presuma persistência ou topologia de fixture em projetos consumidores.
+## Supporting outputs
 
-- Quando o escopo selecionar Expo/React Native, carregue [expo-mobile](profiles/expo-mobile.md); verifique SDK, módulos nativos e plataforma alvo sem inferir UI web ou Kotlin.
-- Quando o escopo selecionar Android nativo Kotlin/Jetpack Compose, carregue [android-native](profiles/android-native.md); confira Gradle/AGP/Kotlin/SDK e não infira Expo ou UI web.
-
-## Saídas de apoio
-
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [task.md](../assets/task.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Fundação delimitada e autorizada, setup reproduzível pelas evidências disponíveis e nenhuma capacidade fictícia anunciada.
+The foundation is bounded and authorized, setup is reproducible from available evidence, and no fictional capability is announced.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

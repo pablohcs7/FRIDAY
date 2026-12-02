@@ -4,7 +4,7 @@
 
 FRIDAY is a standalone AI skills kit. Current work implements and validates instructional content and conditional technical profiles. Read `README.md`, `docs/research/SOURCES.md`, `docs/plans/EXECUTION-STATE.md`, and the relevant task plan before implementation. Use the repository as the durable source of progress.
 
-The `skills/` directory contains instructional core/adapters; `installer/` still contains a purpose document only. Executable fixtures under `docs/validation/fixtures/` are validation artifacts, not a FRIDAY application runtime or installer. Do not claim commands, compatibility, a CLI, CI, or installation workflows exist before they are implemented and verified.
+The `skills/` directory contains instructional core/adapters. `installer/` contains a local TypeScript CLI and interactive menu. FRIDAY-017 accepted their macOS temporary-root scope; FRIDAY-018 accepted a separate bounded macOS/Linux Docker matrix after independent review 02 approved its corrective round with notes. Executable fixtures under `docs/validation/fixtures/` are validation artifacts, not a FRIDAY application runtime or installer. Do not generalize local evidence to real client installation, native Linux x64, Windows, Claude Code discovery, CI, or distribution.
 
 ## Confirmed direction
 
@@ -20,7 +20,8 @@ The `skills/` directory contains instructional core/adapters; `installer/` still
 
 ## Language and documentation
 
-- Write narrative documentation in Brazilian Portuguese. Keep `AGENTS.md` and `docs/plans/EXECUTION-STATE.md` in English.
+- Write canonical skill contracts, profiles, references, templates, and frontmatter in English. Keep current use and maintenance documentation paired in English and Brazilian Portuguese, with `README.md` as the English entry and `README.pt-BR.md` as its counterpart. Keep `AGENTS.md` and `docs/plans/EXECUTION-STATE.md` in English. Preserve historical records in their original language.
+- For user interaction and generated artifacts, follow the approved language precedence in `docs/specs/FRIDAY-020-language-contract.md`. Record an artifact language choice in the delivery plan or decision. Keep IDs, paths, JSON keys, quotations, and notices stable.
 - Use English for code, identifiers, filenames, and technical terminology. Use strict TypeScript when executable TypeScript is introduced.
 - Keep the README informal, direct, and inspired by a developer's workshop. Keep technical documents concise and precise.
 - Separate observed facts, approved decisions, proposals, and unverified integrations. Do not invent installation commands, validation evidence, or source authority.

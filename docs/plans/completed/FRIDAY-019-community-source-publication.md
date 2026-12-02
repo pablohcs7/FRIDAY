@@ -10,7 +10,7 @@ Publicar no repositório GitHub existente o código-fonte atual do instalador, c
 
 ## Fontes de verdade
 
-`AGENTS.md`, `README.md`, `docs/research/SOURCES.md`, `docs/research/KIT-SPECIFICATION.md`, `docs/plans/EXECUTION-STATE.md`, `docs/plans/TASK-TEMPLATE.md`, os planos/aceites FRIDAY-017, [matriz planejada](../active/FRIDAY-018-installer-platform-matrix.md), `installer/README.md`, `installer/package.json` e o índice Git exato preparado para publicação.
+`AGENTS.md`, `README.md`, `docs/research/SOURCES.md`, `docs/research/KIT-SPECIFICATION.md`, `docs/plans/EXECUTION-STATE.md`, `docs/plans/TASK-TEMPLATE.md`, os planos/aceites FRIDAY-017, [matriz planejada](FRIDAY-018-installer-platform-matrix.md), `installer/README.md`, `installer/package.json` e o índice Git exato preparado para publicação.
 
 ## Dependências e autorização
 

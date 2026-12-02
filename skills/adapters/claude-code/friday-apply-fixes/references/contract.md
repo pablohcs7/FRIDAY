@@ -1,48 +1,48 @@
 # friday-apply-fixes
 
-## Acionamento
+## Trigger
 
-Executar correções já planejadas e autorizadas, integrar evidências e encaminhar re-revisão independente; não cria ou reclassifica achados.
+Apply already planned and authorized fixes, integrate evidence, and route to another independent review. Do not create or reclassify findings.
 
-- Exemplo positivo: “Aplique as tasks de correção aprovadas para esta revisão.”
-- Fora deste contrato: “Inventar correções para melhorias opcionais ainda não selecionadas.”
+- Positive example: “Apply the approved correction tasks for this review.”
+- Outside this contract: “Invent fixes for optional improvements nobody selected.”
 
-## Entradas e propriedade
+## Inputs and ownership
 
-Plano de correção, revisão exata, escopo/autorização e dependências atuais.
+Correction plan, exact review, current scope and authorization, and dependencies.
 
-Correções, evidências/handoffs integrados e pacote para nova revisão independente; achados não fecham por movimento de arquivo.
+Own corrections, integrated evidence and handoffs, and the package for a new independent review. Findings do not close because a file moved.
 
-## Procedimento
+## Procedure
 
-1. Confira identidade da revisão, plano canônico de correções, seleção humana de opcionais e autorização válida. Fonte ausente bloqueia dependentes, sem modificar o parecer.
-2. Use run-tasks e execute-task para controle serial de unidades e integração de evidências. Sem essas capacidades necessárias, informe quais faltam; não replique coordenador concorrente.
-3. Mantenha rastreabilidade revisão + ID → task → mudança → verificação. Trate causa e efeitos integrados, preservando falhas preexistentes e obrigações pendentes.
-4. Ao terminar, prepare pacote de re-revisão com novo alvo/hashes e evidências atuais para friday-review em contexto que não escreveu as correções. Sem contexto autorizado, deixe pacote para nova sessão.
-5. Preserve relatórios e contadores; causa reaparecida é reabertura. Duas rodadas sem progresso vão a exceção; não encerre achado ou entrega só por mover task, aprovar o próprio código ou atingir teto.
+1. Check review identity, canonical correction plan, human selection of optional items, and valid authorization. A missing source blocks dependent work without modifying the verdict.
+2. Use run-tasks and execute-task for serial unit control and evidence integration. If these required capabilities are absent, report them; do not duplicate a competing coordinator.
+3. Preserve traceability from review path and finding ID to task, change, and verification. Address causes and integrated effects while preserving preexisting failures and pending obligations.
+4. On completion, prepare a new review package with current target, hashes, and evidence for `friday-review` in a context that did not write the fixes. Without an authorized context, leave the package for another session.
+5. Preserve reports and counters. A recurring cause is a reopened finding. Two rounds without progress go to exception; do not close a finding or delivery merely by moving a task, approving your own code, or reaching a ceiling.
 
-## Capacidades e ausência de recurso
+## Capabilities and missing resources
 
-Recursos locais deste contrato e suas entradas verificadas. Artefato existente válido pode satisfazer entrada sem recriar a skill autora. Para executar esta capacidade, requer `friday-run-tasks`, `friday-execute-task`.
+Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it. This capability requires `friday-run-tasks` and `friday-execute-task`.
 
-- emitir re-revisão: `friday-review`.
+- Another review: `friday-review`.
 
-Se uma fonte, capacidade, autorização ou ambiente necessário faltar, registre exatamente o que falta, o trabalho dependente e a próxima ação possível. Não instale ferramentas/configure clientes por inferência e não fabrique evidência. Preserve trabalho independente já autorizado.
+If a necessary source, capability, authorization, or environment is missing, record exactly what is missing, the dependent work, and the next possible action. Do not infer tool installation or client configuration, and do not fabricate evidence. Preserve independent authorized work.
 
-## Referências em contexto
+## Contextual references
 
-- Ao escolher nível, preservar autorização ou preparar decisão humana: [hil.md](hil.md).
-- Ao definir destinos/donos, gravar estado ou retomar trabalho: [state-and-recovery.md](state-and-recovery.md).
-- Ao selecionar perfil, validar, emitir parecer ou usar contextos/lentes independentes: [quality-and-independence.md](quality-and-independence.md).
+- For level selection, valid prior authorization, or a human decision: [hil.md](../references/hil.md).
+- For destinations, ownership, state, or resumption: [state-and-recovery.md](../references/state-and-recovery.md).
+- For profile selection, validation, verdicts, or independent contexts and lenses: [quality-and-independence.md](../references/quality-and-independence.md).
 
-## Saídas de apoio
+## Supporting outputs
 
-Adapte somente os templates necessários, respeitando os arquivos manuais e a convenção existente; não crie placeholders no consumidor.
+Adapt only necessary templates, respecting manual files and existing conventions. Do not create placeholders in the consuming project.
 
 - [task.md](../assets/task.md).
 
-## Aceite e handoff
+## Acceptance and handoff
 
-Correções autorizadas e integradas, causa/evidência ligadas aos achados e re-revisão nova encaminhada; fechamento depende de parecer/gates válidos.
+Authorized fixes and evidence are integrated, causes link to findings, and a new independent review is routed. Closure still depends on valid verdicts and gates.
 
-Informe artefatos, fontes, verificações realmente executadas, limitações e próxima ação ao papel responsável. As referências de origem são atribuição, não dependência de execução.
+Report artifacts, sources, checks actually run, limitations, and the next action to the responsible role. Source references provide attribution, not an execution dependency.

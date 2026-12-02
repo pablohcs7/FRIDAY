@@ -22,6 +22,10 @@ Own a brief with vision, hypothesis, options, questions, and decisions; evidence
 5. Consolidate questions with proposed answers, tradeoffs, and changes; present Brief HIL where applicable. Preserve brief state and prior decisions; material disagreement goes to the human.
 6. Route obligations and rejected alternatives to the PRD and solution, preserving IDs and traceability. A brief does not authorize implementation.
 
+For a new or materially uncertain product, conduct a proportional interview in rounds. Inspect available sources for facts first; do not ask the human to supply facts the agent can establish. Separate human preferences from assumptions. Ask independent questions together when useful, then wait for explicit answers before asking questions that depend on them. Explore concrete consequences and alternatives, summarize the resulting understanding, and record unresolved material questions with their impact and destination. Avoid reopening valid decisions.
+
+When relevant, clarify the user's expected form of delivery and operating context: for example, an installable mobile app, a browser site, or another form; target devices and operating systems; access to camera, offline behavior, sharing and distribution. Do not equate use on a phone, viewport size, or a missing native requirement with a decision for web or native. Ask only questions that can change the product or solution.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.

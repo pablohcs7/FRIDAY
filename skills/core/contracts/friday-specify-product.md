@@ -21,6 +21,8 @@ Own `prd.md` with stable obligations, journeys, acceptance, boundaries, assumpti
 4. At concept-design level, route product review with two independent lenses before HIL 1. Without the capability, prepare a package for a new session and keep the limitation explicit.
 5. Prepare the PRD and acceptance for HIL 1; send the proposal to the decision coordinator. A material change to an approved PRD invalidates affected derivatives and requires renewed acceptance only for that part.
 
+Before HIL 1, reconcile material open questions from discovery, including expected delivery form and device capabilities when relevant. Explain unresolved questions and their consequences in the package; do not replace an unanswered product preference with a technical proxy such as viewport size. Obtain an explicit decision before accepting an assumption that would materially constrain the product. Record the answer and its source, or leave the dependent decision pending.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.

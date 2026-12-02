@@ -22,6 +22,8 @@ Own `techspec.md` with decisions and alternatives, components, contracts and dat
 5. Define actual commands or blockers, baseline, and proportional tests, including applicable visual/manual checks. At concept-design level, detail changes by file and route a design review with tasks.
 6. Route to plan-tasks. HIL 2 receives a concrete TechSpec, DAG, and tasks. Do not implement or treat a standalone technical document as execution authorization.
 
+Before selecting a platform or profile, reconcile the product's expected delivery form, devices, installation and relevant capabilities against the brief, PRD and decisions. If a material preference is missing or ambiguous, present concrete alternatives and consequences to the human and wait for the decision before committing dependent work. A product approval or absence of a stated native requirement does not itself select a browser application. Include the selected delivery form and practical user experience in the HIL 2 summary.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.

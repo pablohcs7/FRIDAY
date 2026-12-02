@@ -22,6 +22,8 @@ Own the workflow index, decisions and gates, phase selection, and next action. T
 5. Before each branch, check that the capability is available or that a valid existing artifact satisfies the input. A missing phase blocks only dependent creation or update; report the required ID and how to route work to a suitable session or capability. Do not simulate a skill, lens, approval, or installation.
 6. Integrate handoffs and evidence from their owners before updating the index. Do not advance merely because a file moved. While awaiting a gate, record `waiting_hil` and the concrete decision package. When pausing, reconcile writers and processes; do not stop on a snapshot alone.
 
+Across handoffs, track material unresolved product questions and their dependencies. Route each to a human decision before a downstream choice would silently settle it. A gate approval covers the concrete package presented; it does not fill in an ambiguity that was not made clear. Preserve unaffected decisions and reopen only the affected scope when the human corrects the intended outcome.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.

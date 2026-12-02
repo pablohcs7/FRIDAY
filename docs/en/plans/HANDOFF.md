@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../../plans/HANDOFF.md)
 
-> **Current state:** 2026-12-02. FRIDAY-026 prepares the authorized commit/push of pending work after removing the Avengers Campus reference from both READMEs. FRIDAY-025 passed a bounded Codex/Orca retest and awaits independent review and HIL 3. The Inventory pilot has not demonstrated end-to-end MVP development in a real client.
+> **Current state:** 2026-12-02. FRIDAY-026 published pending work through an authorized commit/push after removing the Avengers Campus reference from both READMEs. FRIDAY-025 passed a bounded Codex/Orca retest and awaits independent review and HIL 3. The Inventory pilot has not demonstrated end-to-end MVP development in a real client.
 
 ## Resume
 
@@ -13,13 +13,13 @@
 
 ## Next authorized action
 
-Submit [FRIDAY-025](../../plans/active/FRIDAY-025-structured-user-questions.md) for the [prepared independent review](../../validation/evidence/FRIDAY-025-structured-user-questions/review-request.md). The [pilot retest](../../validation/evidence/FRIDAY-025-structured-user-questions/inventory-orca-diagnosis.md) observed generation 6 guidance in Codex/Orca: the agent kept its turn open with `clock.sleep`, received three answers through the box, and opened HIL 1 without inferring approval. HIL 1 is a pending Inventory decision; independent review and FRIDAY-025 HIL 3 are separate. Claude Code and other surfaces were not validated. No configuration, commit, push or publication changed.
+Submit [FRIDAY-025](../../plans/active/FRIDAY-025-structured-user-questions.md) for the [prepared independent review](../../validation/evidence/FRIDAY-025-structured-user-questions/review-request.md). The [pilot retest](../../validation/evidence/FRIDAY-025-structured-user-questions/inventory-orca-diagnosis.md) observed generation 6 guidance in Codex/Orca: the agent kept its turn open with `clock.sleep`, received three answers through the box, and opened HIL 1 without inferring approval. HIL 1 is a separate Inventory decision; independent review and FRIDAY-025 HIL 3 remain pending. Claude Code and other surfaces were not validated. [FRIDAY-026 source publication](../../plans/completed/FRIDAY-026-readme-and-pending-publication.md) does not replace those gates or constitute a release.
 
 The consumer pilot is in `../inventory/`. Its [handoff](../../../../inventory/docs/HANDOFF.md) and [discovery plan](../../../../inventory/docs/plans/active/INVENTORY-001-discovery.md) record the idea and open decisions. That local repository has no app, remote, or commit; installer state records 19 managed Codex skills at generation 6, and a previous session used `friday-flow`. The latest correction's behavior has not been observed in the Inventory agent. Resume discovery there before choosing the product slice, stack, and integration; other installations or configuration changes require specific authorization.
 
 The [FRIDAY-021 macOS flow](../../validation/FRIDAY-021-macos-installer-flow.md) passed against a compiled package: 27/27 Node tests, 21/21 CLI checks, and 13/13 menu scenarios both with and without `NO_COLOR`. It does not validate skill discovery by Codex or Claude Code or an MVP built with FRIDAY. That pilot needs its own task and evidence.
 
-Prepare a separate task and concrete proposal for the next chosen gap: Windows x64, native Linux x64, further real-client discovery, or packaging/distribution. [HIL-018-ACCEPT-001](../../validation/FRIDAY-018-acceptance.md), [review 02](../../validation/evidence/FRIDAY-018-installer-platform-matrix/review-independent-02.md), and the [completed plan](../../plans/completed/FRIDAY-018-installer-platform-matrix.md) define that platform matrix; the Codex installation in Inventory has separate evidence. [Review 01](../../validation/evidence/FRIDAY-018-installer-platform-matrix/review-independent-01.md) remains historically `rejected`. Windows and native Linux x64 are `not run`; the executed Linux amd64 environment was emulated. Commit, push, publication, and release are not authorized.
+Prepare a separate task and concrete proposal for the next chosen gap: Windows x64, native Linux x64, further real-client discovery, or packaging/distribution. [HIL-018-ACCEPT-001](../../validation/FRIDAY-018-acceptance.md), [review 02](../../validation/evidence/FRIDAY-018-installer-platform-matrix/review-independent-02.md), and the [completed plan](../../plans/completed/FRIDAY-018-installer-platform-matrix.md) define that platform matrix; the Codex installation in Inventory has separate evidence. [Review 01](../../validation/evidence/FRIDAY-018-installer-platform-matrix/review-independent-01.md) remains historically `rejected`. Windows and native Linux x64 are `not run`; the executed Linux amd64 environment was emulated. The FRIDAY-026 commit/push does not authorize a release, npm publish, or future publication without its own scope.
 
 ## Observed scope
 

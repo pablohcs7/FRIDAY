@@ -24,4 +24,4 @@ FRIDAY-025 segue sem parecer independente e sem HIL 3. O piloto de perguntas foi
 
 ## Publicação
 
-Commit inicial, push, verificação de SHA remoto e commit documental de fechamento: pendentes nesta versão do relatório.
+O commit principal `4928a009227d389c95ebf18807485f3868fef647` foi criado em `main` com 556 caminhos (428 modificados, 127 novos, uma remoção), 13.628 inserções e 8.037 remoções. `git push origin main` concluiu sem força; `git ls-remote origin refs/heads/main` retornou exatamente o mesmo SHA. A árvore ficou limpa após o push principal. Este fechamento documental será enviado em um segundo commit. Não houve npm publish, tag ou release.

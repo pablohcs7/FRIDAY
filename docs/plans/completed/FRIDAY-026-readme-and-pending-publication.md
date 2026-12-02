@@ -2,7 +2,7 @@
 
 [English](../../en/plans/FRIDAY-026-readme-and-pending-publication.md)
 
-> **Status:** IN_PROGRESS
+> **Status:** DONE — commit e push sem força verificados
 >
 > **Etapa:** revisão e publicação do worktree
 
@@ -58,9 +58,9 @@ O worktree amplo pode conter material local ou conteúdo ainda não aceito. A au
 - [x] Menção removida dos dois READMEs e links íntegros.
 - [x] Todos os arquivos candidatos auditados, sem segredo ou artefato gerado indevido.
 - [x] Validações aplicáveis concluídas e limites registrados.
-- [ ] Commit criado na branch correta, push sem força e SHA remoto conferido.
-- [ ] Plano concluído e estado de execução atualizado, com FRIDAY-025 ainda pendente.
+- [x] Commit criado na branch correta, push sem força e SHA remoto conferido.
+- [x] Plano concluído e estado de execução atualizado, com FRIDAY-025 ainda pendente.
 
 ## Resultado da execução
 
-Os dois READMEs foram editados e não contêm a referência removida. O [relatório local](../../validation/FRIDAY-026-readme-and-publication.md) registra auditoria do index, zero candidatos de credenciais, 1.967 links relativos sem destino ausente, 27 JSON válidos, paridade de 38 entradas/38 referências HIL/114 notices, typecheck/build, 27/27 testes Node e 13/13 cenários PTY em cada modo. O remoto correspondia ao HEAD local antes do commit. Commit e push permanecem pendentes nesta versão do plano; FRIDAY-025 continua aguardando revisão independente e HIL 3.
+Os dois READMEs foram editados e não contêm a referência removida. O [relatório local](../../validation/FRIDAY-026-readme-and-publication.md) registra auditoria do index, zero candidatos de credenciais, 1.967 links relativos sem destino ausente, 27 JSON válidos, paridade de 38 entradas/38 referências HIL/114 notices, typecheck/build, 27/27 testes Node e 13/13 cenários PTY em cada modo. O commit principal `4928a009227d389c95ebf18807485f3868fef647` foi criado em `main`, enviado sem força a `origin/main` e confirmado por `git ls-remote` com SHA idêntico. O fechamento documental deste plano entra em commit posterior. FRIDAY-025 continua aguardando revisão independente e HIL 3; não houve release, npm publish ou publicação do Inventory.

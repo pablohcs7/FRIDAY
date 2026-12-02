@@ -1,8 +1,8 @@
 # FRIDAY-026 — README and pending-work publication
 
-[Português (Brasil)](../../plans/active/FRIDAY-026-readme-and-pending-publication.md)
+[Português (Brasil)](../../plans/completed/FRIDAY-026-readme-and-pending-publication.md)
 
-> **Status:** IN_PROGRESS
+> **Status:** DONE — non-force commit and push verified
 >
 > **Stage:** worktree review and publication
 
@@ -54,9 +54,9 @@ The large worktree may include local or not-yet-accepted content. Audit before p
 - [x] Reference removed from both READMEs; links valid.
 - [x] Candidate files audited; no unintended secret or generated artifact.
 - [x] Applicable checks and limits recorded.
-- [ ] Commit on the correct branch, non-force push, remote SHA confirmed.
-- [ ] Plan completed and execution state updated with FRIDAY-025 still pending.
+- [x] Commit on the correct branch, non-force push, remote SHA confirmed.
+- [x] Plan completed and execution state updated with FRIDAY-025 still pending.
 
 ## Execution result
 
-Both READMEs were edited and no longer contain the requested reference. The [local report](../../validation/FRIDAY-026-readme-and-publication.md) records the index audit, zero credential candidates, 1,967 local Markdown links with no missing destination, 27 valid JSON files, parity for 38 entries/38 HIL references/114 notices, typecheck/build, 27/27 Node tests, and 13/13 PTY cases in each color mode. Remote and local HEAD matched before commit. Commit and push remain pending in this version; FRIDAY-025 still awaits independent review and HIL 3.
+Both READMEs were edited and no longer contain the requested reference. The [local report](../../validation/FRIDAY-026-readme-and-publication.md) records the index audit, zero credential candidates, 1,967 local Markdown links with no missing destination, 27 valid JSON files, parity for 38 entries/38 HIL references/114 notices, typecheck/build, 27/27 Node tests, and 13/13 PTY cases in each color mode. Main content commit `4928a009227d389c95ebf18807485f3868fef647` was pushed without force to `origin/main` and matched the remote SHA. This documentary closure goes in a later commit. FRIDAY-025 still awaits independent review and HIL 3; there was no release, npm publish, or Inventory publication.

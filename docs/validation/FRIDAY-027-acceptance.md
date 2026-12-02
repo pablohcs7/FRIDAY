@@ -4,6 +4,8 @@
 
 O mantenedor respondeu “vamos aprovar e commitar vou solicitar para um usuário validar” após receber o resumo da implementação e os limites do [relatório local](FRIDAY-027-gemini-support.md). A resposta aprova a entrega **no recorte observado** e autoriza commit nesta branch. Não autoriza push, publicação, release ou instalação pelo agente em projeto/home cliente real.
 
+Posteriormente, o mantenedor autorizou explicitamente push e merge na `main`; o [estado de execução](../plans/EXECUTION-STATE.md) registra o fast-forward remoto. Essa autorização posterior não altera o limite do aceite local nem representa resultado do teste por usuário.
+
 ## Escopo aceito
 
 - 19 entradas autocontidas para Gemini CLI com nomes distintos `friday-gemini-*`, sem alteração dos adapters Codex e Claude Code.

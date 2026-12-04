@@ -22,6 +22,8 @@ Own eligible selection, updated manifest and DAG, evidence integration, and task
 5. Continue among eligible tasks within the caller's limit. For a single-task request, return after its integration. On plan completion, prepare independent review and applicable visual verification without accepting your own work.
 6. Failures or two rounds without progress require diagnosis or exception. Pausing requires writer/process reconciliation and a consistent checkpoint; an inaccessible handle does not prove completion.
 
+Between task units and before large dependent work, check available host signals and apply context continuity in state and recovery. Preserve a partial unit at a consistent point if an urgent host signal prevents completion; the task remains incomplete until its evidence is integrated. Do not manufacture a usage percentage or interrupt a running writer without reconciling its state.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it. This capability requires `friday-execute-task`.

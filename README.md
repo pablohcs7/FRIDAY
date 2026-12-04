@@ -146,6 +146,8 @@ continue with the next authorized action.
 
 Completed specifications, plans, decisions, and evidence remain versionable. Current code, tests, and durable documentation establish implemented behavior; a checkpoint helps locate work. See [state and recovery](skills/core/references/state-and-recovery.md).
 
+When the client reports context pressure, FRIDAY prepares a verified checkpoint and can recommend continuing in a new session. It distinguishes measured or estimated signals from unavailable data and preserves pending decisions. Session reset and context telemetry depend on the client; this guidance does not install a monitor or claim automatic restart.
+
 ## 05 / What is available today
 
 The repository contains 19 contracts, 19 skill entries per client, references, templates, and license notices. Static checks cover metadata, parity, and local resources. The accepted [documentary Codex scope](docs/plans/EXECUTION-STATE.md#client-validation-status) recorded discovery, workflow, and a checkpoint retest; its historical failures and limits remain visible. Claude Code validation was deferred for lack of access.

@@ -6,6 +6,10 @@ FRIDAY-025 adds original FRIDAY guidance for native structured human questions t
 
 `SKILL.md`: FRIDAY description and routing derived from the approved contract; host-specific instruction follows [Codex documentation](https://learn.chatgpt.com/docs/build-skills). Minimal metadata, without preauthorized tools, hooks, forked context, or plugin dependency.
 
+FRIDAY-025 clarifies repeated bounded waits for asynchronous questions, subject to actual host limits; no client behavior is presumed.
+
+FRIDAY-029 adds original continuity guidance based on the Inventory workflow and the Colibri continuity protocol; upstream notices remain applicable.
+
 ## File-by-file map
 
 | Local file | Authorship in the FRIDAY core | Frozen source and adaptation |

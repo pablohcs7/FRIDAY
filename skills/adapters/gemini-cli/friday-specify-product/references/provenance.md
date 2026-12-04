@@ -8,6 +8,10 @@ FRIDAY-025 adds original FRIDAY guidance for native structured human questions t
 
 FRIDAY-028 adds original guidance based on the Inventory pilot. The discovery interview approach was informed by Matt Pocock’s [grilling](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md); no upstream text or tool was incorporated.
 
+FRIDAY-025 clarifies repeated bounded waits for asynchronous questions, subject to actual host limits; no client behavior is presumed.
+
+FRIDAY-029 adds original continuity guidance based on the Inventory workflow and the Colibri continuity protocol; upstream notices remain applicable.
+
 ## File-by-file map
 
 | Local file | Authorship in the FRIDAY core | Frozen source and adaptation |

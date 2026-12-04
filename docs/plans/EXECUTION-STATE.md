@@ -406,3 +406,19 @@ The maintainer subsequently explicitly requested cleanup. The Inventory preview 
 ## 82. FRIDAY-028 — reconciliation with Gemini — 2026-12-02
 
 The maintainer requested reconciliation and publication of all pending work. Main was fast-forwarded to the published Gemini commit before restoring local work. Inventory discovery was renumbered FRIDAY-028 to avoid the independent FRIDAY-027 Gemini task; its four changed core contracts were propagated to all three adapters. Installer typecheck, build and 32/32 tests passed, and all 12 contract copies matched the remapped core. This does not prove Gemini conversation behavior, independent review, FRIDAY-025 HIL 3, or FRIDAY-028 final acceptance. The Inventory installation was not updated by this reconciliation.
+
+## 83. FRIDAY-025 — bounded repeated question waits — 2026-12-03
+
+At the maintainer's request, the core HIL reference, 57 adapter copies and 57 entries clarify repeating bounded waits while an asynchronous form remains usable and the host permits, stopping for an answer, cancellation, user direction or host limits. Timeout never becomes consent; text fallback remains. Provenance maps were updated. Installer typecheck, build and 32/32 tests passed. Prolonged real-client behavior, independent review and HIL 3 remain pending; no client installation or configuration was changed.
+
+The maintainer subsequently authorized the Inventory update. The installer applied 19 managed Codex replacements after a clean preview; a second preview showed no changes and all 19 installed HIL references matched source. An Inventory conversation was awaiting a decision during the update, so reload in that session is unverified. Extended behavioral testing and FRIDAY-025 independent review and HIL 3 remain pending.
+
+## 84. FRIDAY-029 — context continuity guidance — 2026-12-03
+
+The maintainer authorized preparation and implementation of the discussed context-continuity guidance. The [active plan](active/FRIDAY-029-context-continuity.md), [assessment](../research/CONTEXT-CONTINUITY-ASSESSMENT.md) and [validation](../validation/FRIDAY-029-context-continuity.md) record scope and limits. Core flow, task coordination, checkpoint and recovery now respond to actual host signals, preserve partial work and human decisions, and offer a session choice without inventing telemetry or a reset capability. Three adapters and paired READMEs were reconciled; typecheck, build and 32 tests passed, with 57 state references and nine contracts checked for parity. No real-client behavior, integration with ContextBrake, independent review or HIL 3 has been established; no client installation, commit or push occurred in this task.
+
+At the maintainer's subsequent explicit request, 19 managed Codex skills were updated in Inventory. A follow-up preview showed all 19 unchanged and all 19 installed state references matched source. An Inventory session was active during the update; reload and continuity behavior remain unverified.
+
+## 85. FRIDAY-030 — publication and Inventory handoff — 2026-12-04
+
+The maintainer requested commits and pushes of all pending FRIDAY and Inventory work, including creation of an Inventory remote if absent. The [active plan](active/FRIDAY-030-publication-and-inventory-handoff.md) records the scope. Inventory had no commits or remote; local commit `a41305f` records source, decisions, skills and continuity guidance. Its 165,348,285-byte test APK exceeds the ordinary GitHub file limit and remains outside Git; its recorded hash and same-build transfer requirement are in Inventory `CONTINUITY.md`. GitHub CLI was unavailable and the HTTPS credential helper did not return a credential; SSH authentication was available. Remote creation and publication require an authenticated mechanism with repository-creation permission. FRIDAY-025 and FRIDAY-029 independent review, behavioral evidence and HIL 3 remain pending; a commit is not acceptance.

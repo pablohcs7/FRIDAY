@@ -22,6 +22,8 @@ Produce a selective snapshot, proposed index update, and resumption instruction.
 5. When loading, validate root and paths, hashes, sources, state, and snapshot triggers. A mismatch reduces the summary to a clue; current contract and evidence prevail. An independent reviewer receives only operational facts, without the author's narrative.
 6. Without Git/HEAD, use `base: null`, a limitation, and file evidence including manual and untracked files. Report the next authorized action or pending gate; a snapshot or hash does not create consent.
 
+For a context-pressure handoff, follow context continuity in state and recovery: preserve a consistent partial unit and pending human questions, distinguish measured, estimated, and unavailable host signals, verify persistence, and prepare an actionable resumption instruction. A checkpoint cannot create a new session or authorize a gate.
+
 ## Capabilities and missing resources
 
 Use this contract's local resources and verified inputs. An existing valid artifact can satisfy an input without recreating the skill that produced it.

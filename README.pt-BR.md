@@ -206,6 +206,8 @@ informe pendências e continue pela próxima ação autorizada.
 
 Especificações, planos concluídos, decisões e evidências permanecem versionáveis no projeto. O checkpoint ajuda a localizar o trabalho; código, testes e documentação durável atual estabelecem o comportamento implementado. [Estado e recuperação](skills/core/references/state-and-recovery.md).
 
+Quando o cliente sinaliza que o contexto está próximo do limite, a FRIDAY prepara um checkpoint verificado e pode recomendar a continuidade em uma nova sessão. Ela distingue medições, estimativas e dados indisponíveis e preserva decisões pendentes. Telemetria e reinício dependem do cliente; essa orientação não instala um monitor nem garante reinício automático.
+
 <a id="estado-e-documentacao"></a>
 
 ## 05 / O que está disponível hoje
